@@ -48,6 +48,106 @@ const BUILT_ON = DATA.generatedAt;
 const ORIGIN = `https://${DOMAIN}`;
 
 /* ========================================================================= *
+ * Per-page verification dates
+ *
+ * Before this pass, `dateModified` was the data file's `generatedAt` on every
+ * page in the site, and the sitemap carried the same value on every entry.
+ * That is one number standing in for nineteen, which is precisely the thing
+ * a citation engine cannot check: it makes a page claim a currency it may not
+ * have, and it makes the sitemap's `lastmod` meaningless as a freshness signal.
+ *
+ * The value a page may claim is the date its own content was last verified.
+ * That is per page, and it is evidenced:
+ *
+ *   - A page that renders price figures takes the latest `verified_date`
+ *     among the rows it renders. Every row in `public/data/pricing.json`
+ *     carries the date it was read from a primary source beside the URL it
+ *     was read from, so the date is the evidence, not a stamp applied over
+ *     the top of it. Re-read one figure on one drug page and that page's
+ *     date moves; no other page's date moves with it.
+ *   - A page that renders the whole dataset (the tool, the methodology) takes
+ *     the latest verification date in the dataset.
+ *   - A page that renders no figures (the legal and editorial pages) has no
+ *     figure to verify. It carries the date the dataset it was generated
+ *     against was last verified, which is also the date its own content was
+ *     last changed -- see the per-page commit SHAs cited in the pull request
+ *     that introduced this.
+ * ========================================================================= */
+
+/**
+ * The latest verification date among a set of price rows.
+ *
+ * Returns null when the set is empty, so a caller must decide what an empty
+ * set means rather than inherit a global default by accident.
+ *
+ * @param {Array<{verified_date?: string}>} rows
+ * @returns {string|null} YYYY-MM-DD
+ */
+function latestVerified(rows) {
+  let latest = null;
+  for (const row of rows) {
+    const date = row?.verified_date;
+    if (typeof date !== 'string' || date === '') continue;
+    if (latest === null || date > latest) latest = date;
+  }
+  return latest;
+}
+
+/** The date this site's price data was last verified against a primary source. */
+const DATASET_VERIFIED = latestVerified(DATA.prices) ?? BUILT_ON;
+
+/** The dated log of every change this site has made to a figure. */
+const CHANGELOG = JSON.parse(readFileSync(join(PUBLIC, 'data/changelog.json'), 'utf8'));
+
+/**
+ * The date of the newest change the changelog records.
+ *
+ * The changelog's own currency is the date of the last entry in it: a log that
+ * stops recording is not current, and a log whose newest entry is old is not
+ * claiming to be current either.
+ */
+const CHANGELOG_VERIFIED = CHANGELOG.reduce(
+  (latest, entry) => (typeof entry.date === 'string' && entry.date > latest ? entry.date : latest),
+  DATASET_VERIFIED
+);
+
+/**
+ * The verification date of the page at a path.
+ *
+ * ONE function, so the date a page claims in its structured data and the date
+ * the sitemap gives that page are the same value by construction rather than
+ * by two pieces of code agreeing today. A page that drifts from its own
+ * sitemap entry is a bug this makes impossible.
+ *
+ * @param {string} path e.g. '/wegovy-cost/'
+ * @returns {string} YYYY-MM-DD
+ */
+function lastVerifiedFor(path) {
+  // The tool and the methodology render the whole dataset.
+  if (path === '/' || path === '/methodology/') return DATASET_VERIFIED;
+
+  // The changelog's currency is the newest change it records.
+  if (path === '/changelog/') return CHANGELOG_VERIFIED;
+
+  // A drug page carries the figures for one medication.
+  for (const [id, drug] of Object.entries(DATA.drugs)) {
+    if (`/${drug.slug}/` !== path) continue;
+    return latestVerified(DATA.prices.filter((p) => p.drug === id)) ?? DATASET_VERIFIED;
+  }
+
+  // A pathway page carries the figures for one payment pathway.
+  for (const page of PATHWAY_PAGES) {
+    if (`/${page.slug}/` !== path) continue;
+    return latestVerified(DATA.prices.filter((p) => p.pathway === page.pathway)) ?? DATASET_VERIFIED;
+  }
+
+  // A page that renders no figures of its own: the legal and editorial pages.
+  // It carries the date of the dataset it was generated against, which is also
+  // the date its own content was last changed.
+  return DATASET_VERIFIED;
+}
+
+/* ========================================================================= *
  * Layout
  * ========================================================================= */
 
@@ -101,11 +201,21 @@ function affiliateSlot(placement) {
   return `<aside class="affiliate-slot" data-affiliate-slot="${placement}"></aside>`;
 }
 
-function dataStamp(extra = '') {
+/**
+ * The visible currency stamp.
+ *
+ * The date is the page's own, not the site's. A page that renders figures
+ * older than the newest figure in the dataset says so, rather than claiming
+ * the currency of the whole site on behalf of data it does not show.
+ *
+ * @param {string} date YYYY-MM-DD, the page's own verification date
+ * @param {string} [extra] trailing sentence
+ */
+function dataStamp(date, extra = '') {
   return `
       <p class="data-stamp">
         ${icon('clock', { size: 14 })}
-        Pricing data as of <time datetime="${BUILT_ON}">${BUILT_ON}</time>.${extra ? ` ${extra}` : ''}
+        Pricing data as of <time datetime="${date}">${date}</time>.${extra ? ` ${extra}` : ''}
       </p>`;
 }
 
@@ -159,10 +269,11 @@ const ORG_NODE = {
 
 /**
  * Every page is a WebPage published by the Organization above and modified on
- * the data date. `dateModified` is the build date rather than a hand-typed
- * value, so it cannot drift from the figures it describes.
+ * the date its own content was last verified. That date is the page's, not the
+ * data file's: see the per-page verification dates section at the top of this
+ * file for how it is derived and what evidence stands behind it.
  */
-function pageNode({ title, description, canonical, image }) {
+function pageNode({ title, description, canonical, image, lastVerified }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -172,7 +283,7 @@ function pageNode({ title, description, canonical, image }) {
     description,
     inLanguage: 'en-US',
     isPartOf: { '@id': `${ORIGIN}/#website` },
-    dateModified: BUILT_ON,
+    dateModified: lastVerified,
     publisher: { '@id': ORG_ID },
     license: `${ORIGIN}/terms/`,
     primaryImageOfPage: {
@@ -181,6 +292,71 @@ function pageNode({ title, description, canonical, image }) {
       width: 1200,
       height: 630,
     },
+  };
+}
+
+/**
+ * The page-fitting node: the one type that says what this page IS.
+ *
+ * A search engine and a citation engine both ask the same question of a page
+ * before they quote it -- is this a dataset, an article, a procedure, a
+ * recipe? -- and the answer has to be in the markup, because the markup is
+ * what they read. Before this, seven of the nineteen pages did not answer
+ * that question at all, and the other twelve answered it only by accident,
+ * through the FAQPage block they happened to carry.
+ *
+ * `name` is the page's own <h1> and `description` is the page's own meta
+ * description. Nothing here is written for the schema: the node says the
+ * same thing the page says, so the two cannot disagree.
+ *
+ * @param {'Dataset'|'Article'} type
+ * @param {{name: string, description: string, canonical: string, lastVerified: string}} fields
+ */
+function pageFittingNode(type, { name, description, canonical, lastVerified }) {
+  if (type === 'Dataset') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      '@id': `${canonical}#dataset`,
+      name,
+      description,
+      url: canonical,
+      dateModified: lastVerified,
+      isAccessibleForFree: true,
+      creator: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      license: `${ORIGIN}/terms/`,
+      spatialCoverage: { '@type': 'Place', name: 'United States' },
+      measurementTechnique:
+        'Direct read of a primary manufacturer or government source, recorded with the date of the read.',
+      variableMeasured: [
+        {
+          '@type': 'PropertyValue',
+          name: 'Monthly out-of-pocket cost',
+          unitText: 'USD per month',
+        },
+      ],
+      distribution: {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: `${ORIGIN}/data/pricing.json`,
+      },
+    };
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    headline: name,
+    description,
+    url: canonical,
+    dateModified: lastVerified,
+    inLanguage: 'en-US',
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': `${ORIGIN}/#website` },
+    mainEntityOfPage: { '@id': `${canonical}#webpage` },
   };
 }
 
@@ -231,12 +407,69 @@ function truncateAtWord(text, max) {
   return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.\s]+$/, '')}...`;
 }
 
-function layout({ title, description, path, body, jsonLd = [], script = '', variant = 'interior' }) {
+/**
+ * A JSON-LD block, serialised for a `<script>` element.
+ *
+ * `JSON.stringify` does not escape `<`, and a `<` inside a script element is
+ * how a string closes the element early. Every `<` is written as the JSON
+ * escape for that codepoint instead, which JSON parses back to the same
+ * character, so the block cannot be terminated by its own content however
+ * that content was sourced. Nothing on this site currently puts a `<` in
+ * its structured data, so this changes no byte of today's output; it is
+ * here so that a drug label, a headline or a description that carries one
+ * cannot break the block.
+ *
+ * @param {object} node
+ * @returns {string}
+ */
+function jsonLdBlock(node) {
+  return JSON.stringify(node, null, 2).replace(/</g, '\\u003c');
+}
+
+/**
+ * The page shell.
+ *
+ * `lastVerified` is this page's own verification date. It is written into the
+ * page's structured data AND into the visible currency stamp, so the two
+ * cannot disagree -- a citation engine that reads the markup and a reader who
+ * reads the screen are told the same date.
+ *
+ * `pageType` is the type that fits the page: 'Dataset' for a page that
+ * publishes price figures, 'Article' for a page that explains a programme or
+ * states the site's position. Every page on this site is one or the other;
+ * there is no procedural page here, so no page claims to be a HowTo.
+ *
+ * `h1` is the page's visible heading, as plain text. It is declared once by
+ * the page builder and used twice -- as the <h1> in the body and as the
+ * structured data's name -- so the markup cannot drift from the page. It is
+ * plain text rather than markup, so nothing has to be unescaped to read it.
+ */
+function layout({
+  title,
+  description,
+  path,
+  body,
+  jsonLd = [],
+  script = '',
+  variant = 'interior',
+  lastVerified,
+  pageType = null,
+  h1 = title,
+}) {
   const canonical = `${ORIGIN}${path}`;
   // Share cards are generated per page by tools/build-images.mjs, keyed by the
   // same slug the path produces. The home card covers '/'.
   const ogSlug = path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
   const ogImage = `${ORIGIN}/assets/img/og/${ogSlug}.png`;
+
+  const fitting = pageType
+    ? pageFittingNode(pageType, {
+        name: h1,
+        description,
+        canonical,
+        lastVerified,
+      })
+    : null;
 
   // The doctype and the language were both absent before the design pass, which
   // put all 19 pages in quirks mode and failed WCAG 3.1.1 (Level A). A design
@@ -263,7 +496,7 @@ function layout({ title, description, path, body, jsonLd = [], script = '', vari
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(`${SITE_NAME}: ${title}. Pricing data as of ${BUILT_ON}.`)}">
+<meta property="og:image:alt" content="${esc(`${SITE_NAME}: ${title}. Pricing data as of ${lastVerified}.`)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(ogImage)}">
 <link rel="icon" href="/favicon.ico" sizes="32x32 16x16">
@@ -274,7 +507,7 @@ function layout({ title, description, path, body, jsonLd = [], script = '', vari
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-v23-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-black-v23-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/base.css">
-${[ORG_NODE, WEBSITE_NODE, pageNode({ title, description, canonical, image: ogImage }), ...jsonLd].map((b) => `<script type="application/ld+json">${JSON.stringify(b, null, 2)}</script>`).join('\n')}
+${[ORG_NODE, WEBSITE_NODE, pageNode({ title, description, canonical, image: ogImage, lastVerified }), ...(fitting ? [fitting] : []), ...jsonLd].map((b) => `<script type="application/ld+json">${jsonLdBlock(b)}</script>`).join('\n')}
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -313,7 +546,7 @@ ${body}
     <ul class="footer-nav">
       ${FOOTER_NAV.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('\n      ')}
     </ul>
-    <p>Pricing data as of <time datetime="${BUILT_ON}">${BUILT_ON}</time>.</p>
+    <p>Pricing data as of <time datetime="${DATASET_VERIFIED}">${DATASET_VERIFIED}</time>.</p>
   </div>
 </footer>
 ${script}
@@ -410,7 +643,18 @@ function priceTable(rows, { showDrug = false } = {}) {
  * FAQ JSON-LD, generated from the data the page renders
  * ========================================================================= */
 
-function faqFor(drugId) {
+/**
+ * The FAQ block for one drug page.
+ *
+ * The answers are generated from the same rows the page renders, so a figure
+ * in an answer and the figure in the table cannot disagree. The "as of" date
+ * in the answers is the page's own date, so a reader who compares the answer
+ * with the stamp at the top of the page sees the same date twice.
+ *
+ * @param {string} drugId
+ * @param {string} lastVerified the page's own verification date
+ */
+function faqFor(drugId, lastVerified) {
   const meta = DATA.drugs[drugId];
   const rows = pricesFor(drugId);
   const confirmed = rows.filter((r) => r.confidence === 'confirmed' && typeof r.value === 'number');
@@ -426,7 +670,7 @@ function faqFor(drugId) {
     q: `How much does ${meta.label} cost per month without insurance in 2026?`,
     a: cheapest
       ? `The lowest verified cash price we hold for ${meta.label} is ${cheapest.startingPrice ? 'From ' : ''}$${cheapest.value.toLocaleString('en-US')} per month via ${DATA.pathways[cheapest.pathway]?.label}, verified ${cheapest.verified_date}.`
-      : `We do not currently publish a verified monthly price for ${meta.label}. Every figure in circulation failed our verification standard, which requires confirmation against a primary manufacturer or government source. We show the pathways and link you to each official page rather than printing a number we cannot stand behind. Data as of ${BUILT_ON}.`,
+      : `We do not currently publish a verified monthly price for ${meta.label}. Every figure in circulation failed our verification standard, which requires confirmation against a primary manufacturer or government source. We show the pathways and link you to each official page rather than printing a number we cannot stand behind. Data as of ${lastVerified}.`,
   });
 
   qa.push({
@@ -450,7 +694,7 @@ function faqFor(drugId) {
 
   qa.push({
     q: `Is this ${meta.label} price up to date?`,
-    a: `Every figure carries the date we last verified it. A figure older than ${STALENESS_WARN_DAYS} days is flagged as possibly outdated, and one older than ${STALENESS_URGENT_DAYS} days raises a prominent warning. Prices in this category have moved repeatedly, so we publish a changelog of every change we record. Current data is as of ${BUILT_ON}.`,
+    a: `Every figure carries the date we last verified it. A figure older than ${STALENESS_WARN_DAYS} days is flagged as possibly outdated, and one older than ${STALENESS_URGENT_DAYS} days raises a prominent warning. Prices in this category have moved repeatedly, so we publish a changelog of every change we record. Current data is as of ${lastVerified}.`,
   });
 
   return {
@@ -560,6 +804,10 @@ function introPricingWarning(match) {
 }
 
 function buildIndex() {
+  const lastVerified = lastVerifiedFor('/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Every legal way to pay for your GLP-1, with the receipts';
   const body = `
   ${/* The cinematic one-sheet opening. The composition is the one the design
         pass specified; the photograph it specified is NOT here. .hero__media is
@@ -570,12 +818,20 @@ function buildIndex() {
     <div class="hero__media" aria-hidden="true"></div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__content wrap">
-      <h1>Every legal way to pay for your GLP-1, with the receipts</h1>
+      <h1>${esc(H1)}</h1>
       <p class="lede">
         Three questions. Every payment pathway for Zepbound, Wegovy, Ozempic,
         Mounjaro, Wegovy tablets and Foundayo, each with the source it came from and
         the date we last checked it.
       </p>
+      ${/* The page's main question -- what a GLP-1 costs, and which pathway is
+            cheapest for the reader's own situation -- has no one-sentence answer
+            above the fold. The lede describes the tool; the tool answers the
+            question. The marker marks where that sentence goes. It is emitted as
+            nothing so the deployed page carries no placeholder text; see
+            COPY-SLOTS.md. [[COPY: one-sentence answer to what a GLP-1 medication
+            costs without insurance, and which payment pathway is cheapest for
+            the reader's own situation]] */ ''}
     </div>
   </section>
 
@@ -618,7 +874,7 @@ function buildIndex() {
         and up it moves beside the form rather than above it, which changes
         nothing about the order a screen reader or a phone sees. */ ''}
   <div class="page-grid__aside">
-    ${dataStamp()}
+    ${dataStamp(lastVerified)}
     ${verificationState()}
   </div>
   </div>
@@ -722,6 +978,12 @@ function buildIndex() {
       path: '/',
       variant: 'home',
       body,
+      lastVerified: lastVerifiedFor('/'),
+      h1: H1,
+      // The tool ranks the whole price dataset live, so the page publishes a
+      // dataset. It keeps the WebApplication node as well: it is an
+      // application first and a dataset second, and both are true.
+      pageType: 'Dataset',
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -750,14 +1012,28 @@ function buildDrugPage(drugId) {
   const confirmed = rows.filter((r) => r.confidence === 'confirmed' && typeof r.value === 'number');
   const tiered = Object.keys(meta.doseTiers ?? {}).length > 0;
 
+  // This page's own verification date: the latest read among the rows it
+  // renders. See the per-page verification dates section at the top of this file.
+  const lastVerified = lastVerifiedFor(`/${meta.slug}/`);
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = `${meta.label} cost without insurance, 2026`;
+
   const body = `
-  <h1>${esc(meta.label)} cost without insurance, 2026</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     Every way to pay for ${esc(meta.label)} (${esc(meta.genericName)}), with the source
     and verification date for each figure. ${esc(meta.label)} is made by
     ${esc(meta.manufacturer)} and is approved for ${esc(meta.indication)}.
   </p>
-  ${dataStamp()}
+  ${/* The heading poses the page's main question and the lede describes the
+        page, but nothing above the table answers "how much does it cost". The
+        answer this page already carries is generated at the foot of it, in the
+        FAQ block below; the marker marks where the one-sentence version belongs
+        at the top. Emitted as nothing so the deployed page carries no
+        placeholder text; see COPY-SLOTS.md.
+        [[COPY: one-sentence answer to how much ${esc(meta.label)} costs without insurance in 2026]] */ ''}
+  ${dataStamp(lastVerified)}
   ${introPricingWarning((r) => r.drug === drugId)}
   ${adSlot('leaderboard')}
 
@@ -862,7 +1138,7 @@ function buildDrugPage(drugId) {
   </p>
 
   <h2>Questions people ask about ${esc(meta.label)} pricing</h2>
-  ${faqFor(drugId)
+  ${faqFor(drugId, lastVerified)
     .mainEntity.map(
       (item) => `
   <h3>${esc(item.name)}</h3>
@@ -878,8 +1154,12 @@ function buildDrugPage(drugId) {
       description: `What ${meta.label} (${meta.genericName}) costs per month on every payment pathway, with a source link and verification date on every figure. No telehealth referrals.`,
       path: `/${meta.slug}/`,
       body,
+      lastVerified,
+      h1: H1,
+      // A live price table: the page publishes figures, so it is a Dataset.
+      pageType: 'Dataset',
       jsonLd: [
-        faqFor(drugId),
+        faqFor(drugId, lastVerified),
         {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -1175,10 +1455,17 @@ function eligibilityAndCaveats(pathwayId) {
 function buildPathwayPage(page) {
   const rows = DATA.prices.filter((p) => p.pathway === page.pathway);
 
+  // This page's own verification date: the latest read among the rows it
+  // renders. See the per-page verification dates section at the top of this file.
+  const lastVerified = lastVerifiedFor(`/${page.slug}/`);
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = page.h1;
+
   const body = `
   <h1>${esc(page.h1)}</h1>
   <p class="lede">${esc(page.intro)}</p>
-  ${dataStamp()}
+  ${dataStamp(lastVerified)}
   ${introPricingWarning((r) => r.pathway === page.pathway)}
   ${eligibilityAndCaveats(page.pathway)}
   ${adSlot('leaderboard')}
@@ -1219,6 +1506,12 @@ function buildPathwayPage(page) {
       description: page.description ?? PATHWAY_DESCRIPTIONS[page.slug] ?? truncateAtWord(page.intro, 155),
       path: `/${page.slug}/`,
       body,
+      lastVerified,
+      h1: H1,
+      // An explainer: it describes a programme and what we can and cannot
+      // confirm about it. It is not a procedure the reader performs, so it
+      // does not claim to be a HowTo.
+      pageType: 'Article',
       jsonLd: [
         ...((PATHWAY_FAQS[page.slug] ?? []).length
           ? [
@@ -1296,6 +1589,10 @@ function verificationPipeline() {
 }
 
 function buildMethodology() {
+  const lastVerified = lastVerifiedFor('/methodology/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Methodology';
   const total = DATA.prices.length;
   const byConfidence = DATA.prices.reduce((acc, p) => {
     acc[p.confidence] = (acc[p.confidence] ?? 0) + 1;
@@ -1331,13 +1628,13 @@ function buildMethodology() {
   ];
 
   const body = `
-  <h1>Methodology</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     This page is the receipt. Every figure this site holds is below, with where it
     came from, what kind of source that is, when we last checked it, and whether we
     were able to confirm it. Nothing is aggregated away.
   </p>
-  ${dataStamp()}
+  ${dataStamp(lastVerified)}
 
   ${verificationPipeline()}
 
@@ -1387,7 +1684,7 @@ function buildMethodology() {
     ${icon('alertTriangle', { size: 20 })}
     <span>
       <strong>${byConfidence.confirmed ?? 0} of ${total} figures are confirmed against a primary source.</strong>
-      On ${BUILT_ON} we read trumprx.gov, medicare.gov, novocare.com, ozempic.com,
+      On ${DATASET_VERIFIED} we read trumprx.gov, medicare.gov, novocare.com, ozempic.com,
       aspe.hhs.gov, fda.gov, cms.gov and investor.lilly.com directly, and the Eli Lilly
       pages in a browser, because our automated requests to those pages were refused.
       The other ${total - (byConfidence.confirmed ?? 0)} figures are not confirmed. They
@@ -1548,6 +1845,10 @@ function buildMethodology() {
         'Every price figure, its source, its source type, its verification date and its confidence level. The complete evidence table, including what we could not confirm.',
       path: '/methodology/',
       body,
+      lastVerified: lastVerifiedFor('/methodology/'),
+      h1: H1,
+      // This page already carries its own Dataset node, below, with the full
+      // tally in it. It is the one page whose page-fitting type is the page.
       jsonLd: [
         crumbs('Methodology', '/methodology/'),
         {
@@ -1567,7 +1868,7 @@ function buildMethodology() {
           isAccessibleForFree: true,
           creator: { '@id': ORG_ID },
           publisher: { '@id': ORG_ID },
-          dateModified: BUILT_ON,
+          dateModified: DATASET_VERIFIED,
           license: `${ORIGIN}/terms/`,
           spatialCoverage: { '@type': 'Place', name: 'United States' },
           measurementTechnique:
@@ -1614,16 +1915,24 @@ function buildMethodology() {
  * ========================================================================= */
 
 function buildChangelog() {
-  const entries = JSON.parse(readFileSync(join(PUBLIC, 'data/changelog.json'), 'utf8'));
+  const entries = CHANGELOG;
+
+  // This page's own verification date: the date of the newest change it
+  // records, which is the last time the log was written. See the per-page
+  // verification dates section at the top of this file.
+  const lastVerified = lastVerifiedFor('/changelog/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'GLP-1 price changes';
 
   const body = `
-  <h1>GLP-1 price changes</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     Every change we make to a figure on this site, with the date and the source. In a
     market where prices have moved at least five times in nine months, a site that
     cannot show you its edit history is asking you to take its freshness on trust.
   </p>
-  ${dataStamp()}
+  ${dataStamp(lastVerified)}
   ${adSlot('leaderboard')}
 
   ${entries
@@ -1664,6 +1973,11 @@ function buildChangelog() {
         'Every price change we record, with the date and the source. Proof that this site updates rather than a claim that it does.',
       path: '/changelog/',
       body,
+      lastVerified,
+      h1: H1,
+      // A dated edit log: it records what changed and when, which is what an
+      // Article is.
+      pageType: 'Article',
       jsonLd: [crumbs('Price changes', '/changelog/')],
     })
   );
@@ -1674,8 +1988,12 @@ function buildChangelog() {
  * ========================================================================= */
 
 function buildAlerts() {
+  const lastVerified = lastVerifiedFor('/alerts/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Price-change alerts';
   const body = `
-  <h1>Price-change alerts</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     GLP-1 prices have moved repeatedly and without warning. Tell us which medication
     you take and we will email you when a figure for it changes, with the source.
@@ -1731,6 +2049,10 @@ function buildAlerts() {
         'Email alerts when the price of your GLP-1 medication changes, with the source. No newsletter, no product offers.',
       path: '/alerts/',
       body,
+      lastVerified,
+      h1: H1,
+      // What the page is: an explanation of the alert list and how to join it.
+      pageType: 'Article',
       jsonLd: [crumbs('Price-change alerts', '/alerts/')],
       script: '<script type="module" src="/assets/js/alerts.js"></script>',
     })
@@ -1738,8 +2060,12 @@ function buildAlerts() {
 }
 
 function buildAbout() {
+  const lastVerified = lastVerifiedFor('/about/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'About this site';
   const body = `
-  <h1>About this site</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     ${esc(SITE_NAME)} answers one question: what is the cheapest legitimate way for you
     to pay for your GLP-1 medication this month. It sells nothing and recommends no
@@ -1837,6 +2163,10 @@ function buildAbout() {
         'Why this GLP-1 pricing site sells nothing, takes no pharmaceutical or telehealth money, and shows a source and verification date on every figure.',
       path: '/about/',
       body,
+      lastVerified,
+      h1: H1,
+      // What the page is: the publisher's statement of what the site is for.
+      pageType: 'Article',
       jsonLd: [crumbs('About', '/about/')],
     })
   );
@@ -1856,14 +2186,18 @@ function buildAbout() {
  * ========================================================================= */
 
 function buildPrivacy() {
+  const lastVerified = lastVerifiedFor('/privacy/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Privacy policy';
   const body = `
-  <h1>Privacy policy</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     ${esc(SITE_NAME)} is published by ${esc(PUBLISHER.legalName)}. This policy
     describes exactly what we collect, which is very little, and what we do with
     it, which is one thing.
   </p>
-  ${dataStamp()}
+  ${dataStamp(lastVerified)}
 
   <h2>The price tool collects nothing</h2>
   <p>
@@ -1998,19 +2332,27 @@ function buildPrivacy() {
         'alerts list, where it is stored, how long it is kept, and how to have it deleted.',
       path: '/privacy/',
       body,
+      lastVerified,
+      h1: H1,
+      // What the page is: the publisher's privacy policy.
+      pageType: 'Article',
       jsonLd: [crumbs('Privacy policy', '/privacy/')],
     })
   );
 }
 
 function buildTerms() {
+  const lastVerified = lastVerifiedFor('/terms/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Terms of use';
   const body = `
-  <h1>Terms of use</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     Plain terms for a site that sells nothing. Using ${esc(SITE_NAME)} means you
     accept these.
   </p>
-  ${dataStamp()}
+  ${dataStamp(lastVerified)}
 
   <h2>What this site is</h2>
   <p>
@@ -2091,19 +2433,27 @@ function buildTerms() {
         'its accuracy, how you may quote its figures, and who publishes it.',
       path: '/terms/',
       body,
+      lastVerified,
+      h1: H1,
+      // What the page is: the publisher's terms of use.
+      pageType: 'Article',
       jsonLd: [crumbs('Terms of use', '/terms/')],
     })
   );
 }
 
 function buildContact() {
+  const lastVerified = lastVerifiedFor('/contact/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Contact and corrections';
   const body = `
-  <h1>Contact and corrections</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     If a figure here is wrong, we would rather fix it than defend it. This is how
     to tell us.
   </p>
-  ${dataStamp()}
+  ${dataStamp(lastVerified)}
 
   <h2>Report a price error</h2>
   <p>
@@ -2162,6 +2512,11 @@ function buildContact() {
         'write, and how to make a privacy request.',
       path: '/contact/',
       body,
+      lastVerified,
+      h1: H1,
+      // What the page is: how to reach the publisher, and how a correction is
+      // handled.
+      pageType: 'Article',
       jsonLd: [crumbs('Contact and corrections', '/contact/')],
     })
   );
@@ -2192,7 +2547,7 @@ ${routes
   .map(
     (r) => `  <url>
     <loc>${ORIGIN}${r.path}</loc>
-    <lastmod>${BUILT_ON}</lastmod>
+    <lastmod>${lastVerifiedFor(r.path)}</lastmod>
     <changefreq>${r.freq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`
@@ -2203,10 +2558,47 @@ ${routes
     )
   );
 
+  /**
+   * The crawler rules.
+   *
+   * `User-agent: *` with `Allow: /` is a blanket permission: Googlebot,
+   * Bingbot, GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot are all
+   * covered by it, because every one of them is a `*` user-agent and none of
+   * them is singled out for exclusion. This site has nothing to hide from a
+   * citation engine -- it is a published price table with the sources
+   * attached -- and blocking the AI crawlers would be the one change that
+   * would make it look like it had something to hide.
+   *
+   * Named explicitly as well, because a rule that depends on a reader knowing
+   * what `*` means is a rule that decays. The named blocks below are all
+   * "Allow", so the effective policy for every one of those crawlers is the
+   * same as the blanket one: they may fetch every public page.
+   */
   written.push(
     write(
       'robots.txt',
       `User-agent: *
+Allow: /
+
+# Named AI and search crawlers, allowed explicitly. Same policy as the
+# blanket rule above: every public page is crawlable. Nothing here blocks
+# Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot or PerplexityBot.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 Sitemap: ${ORIGIN}/sitemap.xml
@@ -2294,5 +2686,5 @@ const written = [
   ...buildInfra(),
 ];
 
-console.log(`Generated ${written.length} files from data as of ${BUILT_ON}:`);
+console.log(`Generated ${written.length} files from data verified as of ${DATASET_VERIFIED}:`);
 for (const path of written) console.log(`  public/${path}`);

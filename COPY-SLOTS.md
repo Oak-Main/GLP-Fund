@@ -37,6 +37,76 @@ verification — max 140 characters]]
 
 ---
 
+### COPY-02 — the homepage has no one-sentence answer above the fold
+
+```
+[[COPY: one-sentence answer to what a GLP-1 medication costs without insurance,
+and which payment pathway is cheapest for the reader's own situation]]
+```
+
+- **Where:** `public/index.html`, immediately after the hero lede, generated from
+  `tools/build-pages.mjs` → `buildIndex()`.
+- **Why it is needed:** the page's main question is what a GLP-1 costs and
+  which pathway is cheapest. The hero says the site has the receipts; the tool
+  answers the question interactively, one page of markup later. A citation
+  engine reading top-down gets no sentence to quote.
+- **Constraint:** this sits in the hero. The hero has a measured fold contract
+  at 390x844 — three inputs, one screen, no scrolling to start
+  (`tools/qa.mjs`). Keep the sentence to one line and re-run the QA harness.
+- **Note:** the marker is emitted as nothing. The deployed page carries no
+  placeholder text, so nothing here can reach a reader or a crawler before it
+  is written.
+
+### COPY-03 — each drug page has no one-sentence answer above the table
+
+One slot per drug page, all the same shape. The generator carries the
+template once, in `tools/build-pages.mjs` → `buildDrugPage()`; the resolved
+text for each page is:
+
+```
+[[COPY: one-sentence answer to how much Zepbound costs without insurance in 2026]]
+[[COPY: one-sentence answer to how much Mounjaro costs without insurance in 2026]]
+[[COPY: one-sentence answer to how much Wegovy costs without insurance in 2026]]
+[[COPY: one-sentence answer to how much Ozempic costs without insurance in 2026]]
+[[COPY: one-sentence answer to how much Wegovy tablets costs without insurance in 2026]]
+[[COPY: one-sentence answer to how much Foundayo costs without insurance in 2026]]
+```
+
+- **Where:** each drug page (`public/<drug>-cost/index.html`), immediately
+  after the lede and before the currency stamp, generated from
+  `tools/build-pages.mjs` → `buildDrugPage()`.
+- **Why it is needed:** the heading poses the page's main question and the
+  lede describes the page, but nothing above the table answers it. The
+  answer this page already carries is generated at the foot of it, in the FAQ
+  block, from the same data: "The lowest verified cash price we hold for
+  <drug> is <figure> per month via <pathway>, verified <date>." Promoting
+  that line, or writing a new one, is the owner's call.
+- **Note:** the marker is emitted as nothing, for the reason given in COPY-02.
+
+---
+
+## Direct-answer slots deliberately not opened
+
+Pages that already answer their own main question in their lede, so a marker
+there would be a slot nobody needs to close:
+
+| Page | The answer it already opens with |
+| --- | --- |
+| `/lillydirect/` | "LillyDirect is Eli Lilly's direct-to-patient pharmacy." |
+| `/novocare/` | "NovoCare Pharmacy is Novo Nordisk's direct-to-patient channel." |
+| `/trumprx/` | "TrumpRx is the federal direct-purchase platform." |
+| `/medicare-glp1-bridge/` | "Medicare's GLP-1 Bridge is a temporary program that covers certain GLP-1 drugs." |
+| `/patient-assistance/` | "Both manufacturers run assistance programs that can reduce or eliminate the cost of medication." |
+| `/methodology/` | "This page is the receipt." |
+| `/changelog/` | "Every change we make to a figure on this site, with the date and the source." |
+| `/alerts/` | "Tell us which medication you take and we will email you when a figure for it changes." |
+| `/about/` | "answers one question: what is the cheapest legitimate way for you to pay for your GLP-1 medication this month." |
+| `/contact/` | "If a figure here is wrong, we would rather fix it than defend it." |
+| `/privacy/` | "describes exactly what we collect, which is very little." |
+| `/terms/` | "Plain terms for a site that sells nothing." |
+
+---
+
 ## Slots deliberately not opened
 
 Components the Lovable file carried that would have required new words. Each was

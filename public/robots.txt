@@ -1,4 +1,25 @@
 User-agent: *
 Allow: /
 
+# Named AI and search crawlers, allowed explicitly. Same policy as the
+# blanket rule above: every public page is crawlable. Nothing here blocks
+# Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot or PerplexityBot.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://glp1-fund.com/sitemap.xml
