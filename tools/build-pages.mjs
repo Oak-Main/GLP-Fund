@@ -361,30 +361,6 @@ function pageFittingNode(type, { name, description, canonical, lastVerified }) {
 }
 
 /**
- * The page's own <h1>, read out of the body that is about to be rendered.
- *
- * Reading it back out of the markup rather than passing it in twice is what
- * keeps the structured data honest: there is one <h1> per page, and the node
- * cannot drift away from it.
- *
- * @param {string} body
- * @param {string} fallback used when the page has no <h1>
- * @returns {string}
- */
-function firstH1(body, fallback) {
-  const match = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  if (!match) return fallback;
-  return match[1]
-    .replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .trim();
-}
-
-/**
  * A two-level breadcrumb for any page that hangs directly off the root. The
  * drug and pathway builders construct their own; this covers the utility pages
  * that previously emitted no breadcrumb at all.
@@ -432,6 +408,25 @@ function truncateAtWord(text, max) {
 }
 
 /**
+ * A JSON-LD block, serialised for a `<script>` element.
+ *
+ * `JSON.stringify` does not escape `<`, and a `<` inside a script element is
+ * how a string closes the element early. Every `<` is written as the JSON
+ * escape for that codepoint instead, which JSON parses back to the same
+ * character, so the block cannot be terminated by its own content however
+ * that content was sourced. Nothing on this site currently puts a `<` in
+ * its structured data, so this changes no byte of today's output; it is
+ * here so that a drug label, a headline or a description that carries one
+ * cannot break the block.
+ *
+ * @param {object} node
+ * @returns {string}
+ */
+function jsonLdBlock(node) {
+  return JSON.stringify(node, null, 2).replace(/</g, '\\u003c');
+}
+
+/**
  * The page shell.
  *
  * `lastVerified` is this page's own verification date. It is written into the
@@ -443,6 +438,11 @@ function truncateAtWord(text, max) {
  * publishes price figures, 'Article' for a page that explains a programme or
  * states the site's position. Every page on this site is one or the other;
  * there is no procedural page here, so no page claims to be a HowTo.
+ *
+ * `h1` is the page's visible heading, as plain text. It is declared once by
+ * the page builder and used twice -- as the <h1> in the body and as the
+ * structured data's name -- so the markup cannot drift from the page. It is
+ * plain text rather than markup, so nothing has to be unescaped to read it.
  */
 function layout({
   title,
@@ -454,6 +454,7 @@ function layout({
   variant = 'interior',
   lastVerified,
   pageType = null,
+  h1 = title,
 }) {
   const canonical = `${ORIGIN}${path}`;
   // Share cards are generated per page by tools/build-images.mjs, keyed by the
@@ -463,7 +464,7 @@ function layout({
 
   const fitting = pageType
     ? pageFittingNode(pageType, {
-        name: firstH1(body, title),
+        name: h1,
         description,
         canonical,
         lastVerified,
@@ -506,7 +507,7 @@ function layout({
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-v23-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/archivo-black-v23-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/base.css">
-${[ORG_NODE, WEBSITE_NODE, pageNode({ title, description, canonical, image: ogImage, lastVerified }), ...(fitting ? [fitting] : []), ...jsonLd].map((b) => `<script type="application/ld+json">${JSON.stringify(b, null, 2)}</script>`).join('\n')}
+${[ORG_NODE, WEBSITE_NODE, pageNode({ title, description, canonical, image: ogImage, lastVerified }), ...(fitting ? [fitting] : []), ...jsonLd].map((b) => `<script type="application/ld+json">${jsonLdBlock(b)}</script>`).join('\n')}
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -804,6 +805,9 @@ function introPricingWarning(match) {
 
 function buildIndex() {
   const lastVerified = lastVerifiedFor('/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Every legal way to pay for your GLP-1, with the receipts';
   const body = `
   ${/* The cinematic one-sheet opening. The composition is the one the design
         pass specified; the photograph it specified is NOT here. .hero__media is
@@ -814,7 +818,7 @@ function buildIndex() {
     <div class="hero__media" aria-hidden="true"></div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__content wrap">
-      <h1>Every legal way to pay for your GLP-1, with the receipts</h1>
+      <h1>${esc(H1)}</h1>
       <p class="lede">
         Three questions. Every payment pathway for Zepbound, Wegovy, Ozempic,
         Mounjaro, Wegovy tablets and Foundayo, each with the source it came from and
@@ -975,6 +979,7 @@ function buildIndex() {
       variant: 'home',
       body,
       lastVerified: lastVerifiedFor('/'),
+      h1: H1,
       // The tool ranks the whole price dataset live, so the page publishes a
       // dataset. It keeps the WebApplication node as well: it is an
       // application first and a dataset second, and both are true.
@@ -1010,9 +1015,12 @@ function buildDrugPage(drugId) {
   // This page's own verification date: the latest read among the rows it
   // renders. See the per-page verification dates section at the top of this file.
   const lastVerified = lastVerifiedFor(`/${meta.slug}/`);
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = `${meta.label} cost without insurance, 2026`;
 
   const body = `
-  <h1>${esc(meta.label)} cost without insurance, 2026</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     Every way to pay for ${esc(meta.label)} (${esc(meta.genericName)}), with the source
     and verification date for each figure. ${esc(meta.label)} is made by
@@ -1147,6 +1155,7 @@ function buildDrugPage(drugId) {
       path: `/${meta.slug}/`,
       body,
       lastVerified,
+      h1: H1,
       // A live price table: the page publishes figures, so it is a Dataset.
       pageType: 'Dataset',
       jsonLd: [
@@ -1449,6 +1458,9 @@ function buildPathwayPage(page) {
   // This page's own verification date: the latest read among the rows it
   // renders. See the per-page verification dates section at the top of this file.
   const lastVerified = lastVerifiedFor(`/${page.slug}/`);
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = page.h1;
 
   const body = `
   <h1>${esc(page.h1)}</h1>
@@ -1495,6 +1507,7 @@ function buildPathwayPage(page) {
       path: `/${page.slug}/`,
       body,
       lastVerified,
+      h1: H1,
       // An explainer: it describes a programme and what we can and cannot
       // confirm about it. It is not a procedure the reader performs, so it
       // does not claim to be a HowTo.
@@ -1577,6 +1590,9 @@ function verificationPipeline() {
 
 function buildMethodology() {
   const lastVerified = lastVerifiedFor('/methodology/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Methodology';
   const total = DATA.prices.length;
   const byConfidence = DATA.prices.reduce((acc, p) => {
     acc[p.confidence] = (acc[p.confidence] ?? 0) + 1;
@@ -1612,7 +1628,7 @@ function buildMethodology() {
   ];
 
   const body = `
-  <h1>Methodology</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     This page is the receipt. Every figure this site holds is below, with where it
     came from, what kind of source that is, when we last checked it, and whether we
@@ -1830,6 +1846,7 @@ function buildMethodology() {
       path: '/methodology/',
       body,
       lastVerified: lastVerifiedFor('/methodology/'),
+      h1: H1,
       // This page already carries its own Dataset node, below, with the full
       // tally in it. It is the one page whose page-fitting type is the page.
       jsonLd: [
@@ -1904,9 +1921,12 @@ function buildChangelog() {
   // records, which is the last time the log was written. See the per-page
   // verification dates section at the top of this file.
   const lastVerified = lastVerifiedFor('/changelog/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'GLP-1 price changes';
 
   const body = `
-  <h1>GLP-1 price changes</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     Every change we make to a figure on this site, with the date and the source. In a
     market where prices have moved at least five times in nine months, a site that
@@ -1954,6 +1974,7 @@ function buildChangelog() {
       path: '/changelog/',
       body,
       lastVerified,
+      h1: H1,
       // A dated edit log: it records what changed and when, which is what an
       // Article is.
       pageType: 'Article',
@@ -1968,8 +1989,11 @@ function buildChangelog() {
 
 function buildAlerts() {
   const lastVerified = lastVerifiedFor('/alerts/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Price-change alerts';
   const body = `
-  <h1>Price-change alerts</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     GLP-1 prices have moved repeatedly and without warning. Tell us which medication
     you take and we will email you when a figure for it changes, with the source.
@@ -2026,6 +2050,7 @@ function buildAlerts() {
       path: '/alerts/',
       body,
       lastVerified,
+      h1: H1,
       // What the page is: an explanation of the alert list and how to join it.
       pageType: 'Article',
       jsonLd: [crumbs('Price-change alerts', '/alerts/')],
@@ -2036,8 +2061,11 @@ function buildAlerts() {
 
 function buildAbout() {
   const lastVerified = lastVerifiedFor('/about/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'About this site';
   const body = `
-  <h1>About this site</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     ${esc(SITE_NAME)} answers one question: what is the cheapest legitimate way for you
     to pay for your GLP-1 medication this month. It sells nothing and recommends no
@@ -2136,6 +2164,7 @@ function buildAbout() {
       path: '/about/',
       body,
       lastVerified,
+      h1: H1,
       // What the page is: the publisher's statement of what the site is for.
       pageType: 'Article',
       jsonLd: [crumbs('About', '/about/')],
@@ -2158,8 +2187,11 @@ function buildAbout() {
 
 function buildPrivacy() {
   const lastVerified = lastVerifiedFor('/privacy/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Privacy policy';
   const body = `
-  <h1>Privacy policy</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     ${esc(SITE_NAME)} is published by ${esc(PUBLISHER.legalName)}. This policy
     describes exactly what we collect, which is very little, and what we do with
@@ -2301,6 +2333,7 @@ function buildPrivacy() {
       path: '/privacy/',
       body,
       lastVerified,
+      h1: H1,
       // What the page is: the publisher's privacy policy.
       pageType: 'Article',
       jsonLd: [crumbs('Privacy policy', '/privacy/')],
@@ -2310,8 +2343,11 @@ function buildPrivacy() {
 
 function buildTerms() {
   const lastVerified = lastVerifiedFor('/terms/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Terms of use';
   const body = `
-  <h1>Terms of use</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     Plain terms for a site that sells nothing. Using ${esc(SITE_NAME)} means you
     accept these.
@@ -2398,6 +2434,7 @@ function buildTerms() {
       path: '/terms/',
       body,
       lastVerified,
+      h1: H1,
       // What the page is: the publisher's terms of use.
       pageType: 'Article',
       jsonLd: [crumbs('Terms of use', '/terms/')],
@@ -2407,8 +2444,11 @@ function buildTerms() {
 
 function buildContact() {
   const lastVerified = lastVerifiedFor('/contact/');
+  // The page's heading, declared once and used twice: as the visible <h1>
+  // and as the structured data's name.
+  const H1 = 'Contact and corrections';
   const body = `
-  <h1>Contact and corrections</h1>
+  <h1>${esc(H1)}</h1>
   <p class="lede">
     If a figure here is wrong, we would rather fix it than defend it. This is how
     to tell us.
@@ -2473,6 +2513,7 @@ function buildContact() {
       path: '/contact/',
       body,
       lastVerified,
+      h1: H1,
       // What the page is: how to reach the publisher, and how a correction is
       // handled.
       pageType: 'Article',
