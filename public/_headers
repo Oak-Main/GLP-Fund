@@ -31,3 +31,74 @@
 
 /data/changelog.json
   Cache-Control: public, max-age=300, must-revalidate
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300, must-revalidate
+
+/aeo/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300, must-revalidate
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300, must-revalidate
+
+/
+  Link: <https://glp1-fund.com/index.md>; rel="alternate"; type="text/markdown"
+/methodology/
+  Link: <https://glp1-fund.com/methodology.md>; rel="alternate"; type="text/markdown"
+
+/changelog/
+  Link: <https://glp1-fund.com/changelog.md>; rel="alternate"; type="text/markdown"
+
+/zepbound-cost/
+  Link: <https://glp1-fund.com/zepbound-cost.md>; rel="alternate"; type="text/markdown"
+
+/mounjaro-cost/
+  Link: <https://glp1-fund.com/mounjaro-cost.md>; rel="alternate"; type="text/markdown"
+
+/wegovy-cost/
+  Link: <https://glp1-fund.com/wegovy-cost.md>; rel="alternate"; type="text/markdown"
+
+/ozempic-cost/
+  Link: <https://glp1-fund.com/ozempic-cost.md>; rel="alternate"; type="text/markdown"
+
+/wegovy-pill-cost/
+  Link: <https://glp1-fund.com/wegovy-pill-cost.md>; rel="alternate"; type="text/markdown"
+
+/foundayo-cost/
+  Link: <https://glp1-fund.com/foundayo-cost.md>; rel="alternate"; type="text/markdown"
+
+/trumprx/
+  Link: <https://glp1-fund.com/trumprx.md>; rel="alternate"; type="text/markdown"
+
+/lillydirect/
+  Link: <https://glp1-fund.com/lillydirect.md>; rel="alternate"; type="text/markdown"
+
+/novocare/
+  Link: <https://glp1-fund.com/novocare.md>; rel="alternate"; type="text/markdown"
+
+/medicare-glp1-bridge/
+  Link: <https://glp1-fund.com/medicare-glp1-bridge.md>; rel="alternate"; type="text/markdown"
+
+/patient-assistance/
+  Link: <https://glp1-fund.com/patient-assistance.md>; rel="alternate"; type="text/markdown"
+
+/alerts/
+  Link: <https://glp1-fund.com/alerts.md>; rel="alternate"; type="text/markdown"
+
+/about/
+  Link: <https://glp1-fund.com/about.md>; rel="alternate"; type="text/markdown"
+
+/contact/
+  Link: <https://glp1-fund.com/contact.md>; rel="alternate"; type="text/markdown"
+
+/privacy/
+  Link: <https://glp1-fund.com/privacy.md>; rel="alternate"; type="text/markdown"
+
+/terms/
+  Link: <https://glp1-fund.com/terms.md>; rel="alternate"; type="text/markdown"

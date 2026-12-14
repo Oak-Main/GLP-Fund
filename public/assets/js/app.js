@@ -114,6 +114,73 @@ function syncDoseOptions() {
   el.dose.value = 'any';
 }
 
+/**
+ * Build a deterministic structured JSON payload for WebMCP agent invocation.
+ * Reads from the exact same pure engine functions as the visible DOM render so
+ * numbers, suppressions, caveats, and verification dates can never drift.
+ *
+ * @param {{ drug: string, dose: string, insurance: string }} input
+ */
+function buildAgentResponse(input) {
+  const evaluatedOn = today();
+  if (!dataset) {
+    return { status: 'loading', evaluatedOn, pathways: [], suppressed: [] };
+  }
+  if (!input.drug || !input.insurance || !dataset.drugs?.[input.drug]) {
+    return {
+      status: 'incomplete',
+      asOf: dataset.generatedAt ?? evaluatedOn,
+      evaluatedOn,
+      message: 'Select a medication and insurance situation to compare verified GLP-1 payment pathways.',
+      pathways: [],
+      suppressed: [],
+    };
+  }
+  const options = { today: evaluatedOn };
+  const results = rankPathways(input, dataset, options);
+  const hidden = suppressedPathways(input, dataset, options);
+  const summary = savingsSummary(results, dataset, { drug: input.drug });
+  const drugMeta = dataset.drugs[input.drug];
+  return {
+    status: 'ok',
+    asOf: dataset.generatedAt ?? evaluatedOn,
+    evaluatedOn,
+    medication: {
+      id: input.drug,
+      label: drugMeta.label,
+      genericName: drugMeta.genericName,
+      manufacturer: drugMeta.manufacturer,
+      indication: drugMeta.indication,
+    },
+    insurance: input.insurance,
+    dose: input.dose || 'any',
+    overallStaleness: overallStaleness(results),
+    pathways: results.map((r) => ({
+      pathway: r.pathway,
+      label: r.pathwayLabel,
+      doseOrTier: r.doseOrTier,
+      monthlyCost: r.monthlyCost,
+      annualCost: r.annualCost,
+      displayCost: r.displayCost,
+      displayAnnualCost: r.displayAnnualCost,
+      confidence: r.confidence,
+      verifiedDate: r.verifiedDate,
+      staleness: r.staleness,
+      sourceUrl: r.sourceUrl,
+      officialUrl: r.officialUrl,
+      caveats: r.caveats,
+      eligibilityNotes: r.eligibilityNotes,
+    })),
+    suppressed: hidden.map((h) => ({
+      pathway: h.pathway,
+      label: h.pathwayLabel,
+      suppressedBy: h.suppressedBy,
+      reason: h.suppressionReason,
+    })),
+    savingsSummary: summary,
+  };
+}
+
 function bind() {
   if (!el.form) return;
 
@@ -135,7 +202,27 @@ function bind() {
 
   // The form has no server action. It is a grouping element for three selects,
   // and a stray Enter keypress must not navigate away from a filled-in result.
-  el.form.addEventListener('submit', (event) => event.preventDefault());
+  // When invoked explicitly by a WebMCP agent, return deterministic JSON via
+  // SubmitEvent.respondWith() matching the exact rendered results.
+  el.form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (el.drug && el.drug.value !== selection.drug) {
+      selection.drug = el.drug.value;
+      syncDoseOptions();
+    }
+    if (el.insurance) selection.insurance = el.insurance.value;
+    if (el.dose && el.dose.value) selection.dose = el.dose.value;
+    render();
+
+    if (event.agentInvoked && typeof event.respondWith === 'function') {
+      const payload = buildAgentResponse({
+        drug: selection.drug,
+        dose: selection.dose || 'any',
+        insurance: selection.insurance,
+      });
+      event.respondWith(Promise.resolve(payload));
+    }
+  });
 }
 
 async function init() {

@@ -305,6 +305,23 @@ main {
 main > * { grid-column: content; }
 main > .full-bleed { grid-column: full; }
 
+/* CITABLE semantic wrapper: <main><article class="page-article"> inherits the
+   exact three-track grid so full-bleed bands and wide evidence tables stay
+   aligned without altering visual layout or introducing horizontal scroll. */
+main > article.page-article {
+  grid-column: full;
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [content-start] min(100% - (var(--gutter) * 2), var(--container)) [content-end]
+    minmax(var(--gutter), 1fr) [full-end];
+  row-gap: 0;
+  min-width: 0;
+}
+
+main > article.page-article > * { grid-column: content; min-width: 0; }
+main > article.page-article > .full-bleed { grid-column: full; }
+
 /* Prose holds a reading measure even though the content track is wide. The wide
    track exists for tables: the methodology price table needs 935px and was
    being clipped at 640px on every desktop up to 2560px. */
@@ -314,17 +331,25 @@ main > ol,
 main > h2,
 main > h3,
 main > .lede,
-main > .link-list {
+main > .link-list,
+.page-article > p,
+.page-article > ul,
+.page-article > ol,
+.page-article > h2,
+.page-article > h3,
+.page-article > .lede,
+.page-article > .link-list,
+.page-article > section:not(.full-bleed) > p,
+.page-article > section:not(.full-bleed) > ul,
+.page-article > section:not(.full-bleed) > ol,
+.page-article > section:not(.full-bleed) > h2,
+.page-article > section:not(.full-bleed) > h3,
+.page-article > section:not(.full-bleed) > .link-list,
+.page-article > .changelog-log > p,
+.page-article > .changelog-log > ul,
+.page-article > .changelog-log > h2,
+.page-article > .changelog-log > h3 {
   max-width: var(--measure);
-}
-
-/* A changelog entry names the exact page a figure was read from, so its prose
-   carries full URLs. A URL is one unbreakable word, and a word longer than the
-   line is what pushes a page sideways on a phone: the changelog was 419px wide
-   in a 390px viewport. break-word lets a long URL wrap instead, and it is
-   scoped to the changelog so no other page's typography moves. */
-.changelog__changes li {
-  overflow-wrap: break-word;
 }
 
 /* Panels carry prose too, just more of it per line. Wider than the measure,
@@ -335,7 +360,20 @@ main > .eligibility,
 main > .banner,
 main > .receipt,
 main > .pipeline,
-main > .alerts-form {
+main > .alerts-form,
+.page-article > .verification-state,
+.page-article > .intro-warning,
+.page-article > .eligibility,
+.page-article > .banner,
+.page-article > .receipt,
+.page-article > .pipeline,
+.page-article > .alerts-form,
+.page-article > section > .banner,
+.page-article > section > .receipt,
+.page-article > section > .pipeline,
+.page-article > section > .alerts-form,
+.aeo-key-facts,
+.aeo-decision-grid {
   max-width: 52rem;
 }
 
@@ -497,7 +535,13 @@ main > .alerts-form {
 
 .hero__content {
   position: relative;
-  padding-block: var(--gap-lg) var(--gap-xl);
+  padding-block: 0.85rem var(--gap-lg);
+}
+
+.hero__updated {
+  margin: 0.35rem 0 0;
+  font-size: var(--step--1);
+  color: var(--text-muted);
 }
 
 .hero h1 {
@@ -534,15 +578,75 @@ main.interior {
   padding-top: var(--gap-xl);
 }
 
-main.interior > h1 {
+main.interior h1 {
   max-width: 22ch;
   margin-bottom: var(--gap);
 }
 
+main.interior .page-header > .lede,
 main.interior > .lede {
   padding-bottom: var(--gap);
   border-bottom: 1px solid var(--rule);
   max-width: 44rem;
+}
+
+/* CITABLE key facts aside and conditional decision panels. Strictly oklch(). */
+.changelog__changes li {
+  overflow-wrap: break-word;
+}
+
+.aeo-key-facts {
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--confirmed);
+  background: var(--surface);
+  padding: var(--gap) var(--gap-lg);
+  margin: var(--gap) 0;
+}
+
+.aeo-key-facts h2 {
+  font-size: var(--step-1);
+  margin: 0 0 var(--gap-sm);
+  color: var(--text);
+}
+
+.aeo-key-facts ul {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.aeo-key-facts li {
+  overflow-wrap: break-word;
+}
+
+.aeo-decision-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  margin: var(--gap) 0;
+}
+
+.aeo-decision-card {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  padding: var(--gap) var(--gap-lg);
+}
+
+.aeo-decision-card--use {
+  border-left: 3px solid var(--confirmed);
+}
+
+.aeo-decision-card--defer {
+  border-left: 3px solid var(--warn);
+}
+
+.aeo-decision-card h3 {
+  margin: 0 0 var(--gap-sm);
+  font-size: var(--step-1);
+}
+
+.aeo-decision-card ul {
+  margin: 0;
+  color: var(--text-muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -1031,6 +1135,15 @@ td.num {
   white-space: nowrap;
 }
 
+/* Standalone links inside data-table cells meet the 44px touch target floor. */
+td a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
 tbody tr:last-child td { border-bottom: 0; }
 
 /**
@@ -1463,6 +1576,7 @@ tbody tr:last-child td { border-bottom: 0; }
   main.interior { padding-top: var(--gap-2xl); }
 
   .editorial-grid { grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); }
+  .aeo-decision-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .card { padding: var(--gap-lg) var(--gap-xl); }
 

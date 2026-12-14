@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Working notes for Claude
 
 Read this before changing anything. It is the short version; the long versions
