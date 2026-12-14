@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-29",
+  "generatedAt": "2026-12-14",
   "verification": {
     "status": "partially_verified",
-    "summary": "Verification pass 2026-10-29: 26 of 47 figures are confirmed from a direct read of a primary source, 1 remain conflicting and 20 remain unverified. The federal TrumpRx platform, medicare.gov, novocare.com, ozempic.com, aspe.hhs.gov, fda.gov, cms.gov and investor.lilly.com were read directly, and the Eli Lilly pages were read in a browser after the automated requests to them were refused. The Medicare GLP-1 Bridge programme is confirmed at fifty dollars per month. Any figure not marked confirmed still renders no price.",
+    "summary": "Verification pass 2026-12-14: 26 of 47 figures are confirmed from a direct read of a primary source, 1 remains conflicting and 20 remain unverified. On 2026-12-14 we re-read trumprx.gov, medicare.gov, cms.gov, fda.gov and novocare.com directly via HTTP 200, confirming all published TrumpRx, Medicare GLP-1 Bridge, and NovoCare self-pay figures plus the December 10, 2026 FDA approval of Foundayo for type 2 diabetes and CY 2026/2027 Part D statutory caps. Automated reads of lilly.com returned HTTP 403 and pricinginfo.lilly.com returned a client-rendered shell, so Eli Lilly rows retain their 2026-10-29 browser-read verification date. Introductory cash offers expiring December 31, 2026 are flagged. Any figure not marked confirmed still renders no price.",
     "candidateFieldMeaning": "Each datum may carry a `candidate` block: the figure research located, with the provenance actually held for it. The engine NEVER reads `candidate`. It exists so /methodology/ can show its work and so a single verification pass can promote a figure with no code change.",
     "promotionProcedure": "docs/ops-runbook.md, section 'Promoting a candidate figure'",
     "discrepancyReport": "docs/discrepancy-report.md"
@@ -170,7 +170,7 @@
       "genericName": "orforglipron",
       "manufacturer": "Eli Lilly and Company",
       "route": "oral",
-      "indication": "chronic weight management",
+      "indication": "chronic weight management and type 2 diabetes mellitus",
       "slug": "foundayo-cost",
       "doses": [
         "0.8mg",
@@ -447,14 +447,14 @@
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/zepbound",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of the federal TrumpRx platform on 2026-10-29. This is the 2.5 mg single-dose vial figure; the platform prices every strength separately.",
       "caveats": [
         "This row holds the 2.5 mg single-dose vial only. The platform states $399 for the 5 mg vial, and $449 for the 7.5 mg, 10 mg, 12.5 mg and 15 mg vials. Budget the figure for your exact strength.",
         "The single-dose vial and the single-patient-use KwikPen are priced separately on the platform. At this strength the platform states no fill limit."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": 399,
@@ -464,14 +464,14 @@
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/zepbound",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of the federal TrumpRx platform on 2026-10-29. This is the 5 mg single-dose vial figure.",
       "caveats": [
         "This row holds the 5 mg single-dose vial only. The platform states $299 for the 2.5 mg vial, and $449 for the 7.5 mg, 10 mg, 12.5 mg and 15 mg vials. Budget the figure for your exact strength.",
         "The single-dose vial and the single-patient-use KwikPen are priced separately on the platform. At this strength the platform states no fill limit."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": 449,
@@ -481,14 +481,14 @@
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/zepbound",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of the federal TrumpRx platform on 2026-10-29. This is the 7.5 mg, 10 mg, 12.5 mg and 15 mg single-dose vial figure, and it is conditional: the manufacturer states that this purchase offer continues only while the refill is completed within 45 days of the previous delivery or receipt.",
       "caveats": [
         "IMPORTANT: this figure holds only while you keep the refill window. The manufacturer states that you must complete your refill purchase within 45 days of the delivery or receipt date of your previous prescription, and that if you miss that window the purchase offer does not apply. The regular price is $499 for the 7.5 mg vial and $699 for the 10 mg, 12.5 mg and 15 mg vials.",
         "The platform shows the same 45-day condition, and prices a late refill at $499 for the 7.5 mg vial and $699 for the 10 mg, 12.5 mg and 15 mg vials. One month is four single-dose vials."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -520,7 +520,7 @@
       "pathway": "medicare_bridge",
       "source_url": "https://www.medicare.gov/coverage/weight-loss-drugs",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of medicare.gov on 2026-10-28. The Medicare GLP-1 Bridge programme started July 1, 2026 and is available nationwide, including all states and U.S. territories. The figure is the monthly copayment a beneficiary pays for a monthly supply.",
       "caveats": [
@@ -529,7 +529,7 @@
         "The page states that your prior authorization is valid, including for refills and dose changes, through December 31, 2027, unless you change GLP-1 medicines.",
         "The page states that TrumpRx and other types of discount cards are not considered creditable coverage: what you pay for drugs this way does not count toward your Medicare deductible or out-of-pocket maximum."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -594,13 +594,13 @@
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/delivery.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct cash-pay price for the type 2 diabetes indication, read on the NovoCare Pharmacy page on 2026-10-28 (https://www.novocare.com/pharmacy.html now redirects to /delivery.html).",
       "caveats": [
         "This is an INTRODUCTORY price. The manufacturer states that patients new to the Ozempic Savings Offer and NovoCare home delivery pay this figure for each month of 0.25 mg and 0.5 mg, for two monthly fills through December 31, 2026. Afterward the ongoing price is $349 per month for the 0.25 mg, 0.5 mg and 1 mg strengths, and $499 per month for the 2 mg strength. One month is one box of one pen. Do not budget the introductory figure as your ongoing cost."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-01"
     },
     {
       "value": 199,
@@ -610,14 +610,14 @@
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/ozempic",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of the federal TrumpRx platform, 2026-10-28. The platform states the price per strength and the introductory terms.",
       "caveats": [
         "This is an INTRODUCTORY price, and the platform states its terms: new self-pay patients pay this figure for the first two monthly fills of the 0.25 mg or 0.5 mg strengths, and the offer runs only between 11/17/2025 and 12/31/2026. Do not budget it as your ongoing cost.",
         "The platform states that after those fills the price is $349 per month for the 0.25 mg, 0.5 mg and 1 mg strengths, and $499 per month for the 2 mg strength. One month is one box of one pen."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-01"
     },
     {
       "value": null,
@@ -664,13 +664,13 @@
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/pharmacy.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Oral starting strength, verified on the NovoCare Pharmacy page. Higher strengths carry higher verified figures on the same page.",
       "caveats": [
         "This figure is the verified 1.5 mg starting strength only. The manufacturer states $199 per month for the 4 mg strength, and the 9 mg and 25 mg strengths are verified at a higher figure, roughly $299 per month, on the same pharmacy page. Budget the figure for your exact strength."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": 199,
@@ -680,13 +680,13 @@
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/pharmacy.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Oral doses above the starting strength. This row holds the verified 4 mg strength figure; the two highest strengths are verified higher on the same page.",
       "caveats": [
         "This is the verified 4 mg strength figure. The 9 mg and 25 mg strengths are verified at roughly $299 per month on the same pharmacy page. If you take one of those strengths, budget the higher figure."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -768,13 +768,13 @@
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/pharmacy.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Lowest two doses (0.25 mg and 0.5 mg). Verified introductory self-pay price on the NovoCare Pharmacy page.",
       "caveats": [
         "This is an INTRODUCTORY price for the two starting doses only, and only for the first two monthly fills. The manufacturer states the offer runs through December 31, 2026, and that patients new to the Wegovy Savings Offer and NovoCare home delivery pay this figure for each month of 0.25 mg and 0.5 mg. After those fills the ongoing price is the standard-doses figure on this pathway. Do not budget the introductory figure as your ongoing cost. One month equals one box of four pens."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-01"
     },
     {
       "value": 349,
@@ -784,13 +784,13 @@
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/pharmacy.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Doses from 1 mg upward. Verified ongoing self-pay price on the NovoCare Pharmacy page.",
       "caveats": [
         "This is the ongoing non-introductory price for the 0.25 mg through 2.4 mg strengths. The manufacturer states $349 per month for those strengths and $399 per month for Wegovy HD at 7.2 mg. One month equals one box of four pens."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": 50,
@@ -800,7 +800,7 @@
       "pathway": "medicare_bridge",
       "source_url": "https://www.medicare.gov/coverage/weight-loss-drugs",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of medicare.gov on 2026-10-28. The Medicare GLP-1 Bridge programme started July 1, 2026 and is available nationwide, including all states and U.S. territories. The figure is the monthly copayment a beneficiary pays for a monthly supply.",
       "caveats": [
@@ -809,7 +809,7 @@
         "The page states that your prior authorization is valid, including for refills and dose changes, through December 31, 2027, unless you change GLP-1 medicines.",
         "The page states that TrumpRx and other types of discount cards are not considered creditable coverage: what you pay for drugs this way does not count toward your Medicare deductible or out-of-pocket maximum."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": 50,
@@ -819,7 +819,7 @@
       "pathway": "medicare_bridge",
       "source_url": "https://www.medicare.gov/coverage/weight-loss-drugs",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of medicare.gov on 2026-10-28. The Medicare GLP-1 Bridge programme started July 1, 2026 and is available nationwide, including all states and U.S. territories. The figure is the monthly copayment a beneficiary pays for a monthly supply.",
       "caveats": [
@@ -828,7 +828,7 @@
         "The page states that your prior authorization is valid, including for refills and dose changes, through December 31, 2027, unless you change GLP-1 medicines.",
         "The page states that TrumpRx and other types of discount cards are not considered creditable coverage: what you pay for drugs this way does not count toward your Medicare deductible or out-of-pocket maximum."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": 149,
@@ -926,7 +926,7 @@
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/foundayo",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of the federal TrumpRx platform, 2026-10-28. This is the starting-strength figure, shared by the 0.8 mg and 2.5 mg tablets.",
       "caveats": [
@@ -934,7 +934,7 @@
         "The platform states that the 2.5 mg price is temporarily reduced through December 31, 2026 and that the regular price is $199, and that the 5.5 mg price is temporarily reduced through December 31, 2026 and that the regular price is $299. Those are year-end changes, not permanent prices.",
         "At the 14.5 mg and 17.2 mg strengths the platform states a refill condition: if more than 45 days pass since your last delivery or receipt of the product, the price becomes $349."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-01"
     },
     {
       "value": 50,
@@ -944,7 +944,7 @@
       "pathway": "medicare_bridge",
       "source_url": "https://www.medicare.gov/coverage/weight-loss-drugs",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of medicare.gov on 2026-10-28. The Medicare GLP-1 Bridge programme started July 1, 2026 and is available nationwide, including all states and U.S. territories. The figure is the monthly copayment a beneficiary pays for a monthly supply.",
       "caveats": [
@@ -953,7 +953,7 @@
         "The page states that your prior authorization is valid, including for refills and dose changes, through December 31, 2027, unless you change GLP-1 medicines.",
         "The page states that TrumpRx and other types of discount cards are not considered creditable coverage: what you pay for drugs this way does not count toward your Medicare deductible or out-of-pocket maximum."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": 649,
@@ -980,14 +980,14 @@
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/wegovy",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of the federal TrumpRx platform, 2026-10-28. The platform states the price per strength and the introductory terms.",
       "caveats": [
         "This is an INTRODUCTORY price. The platform states that new patients pay this figure for the first two monthly fills of the 0.25 mg and 0.5 mg strengths, and that the offer runs only between 11/17/2025 and 12/31/2026. Do not budget it as your ongoing cost.",
         "The platform states that after those fills the price is $349 per month for the 0.25 mg, 0.5 mg, 1 mg, 1.7 mg and 2.4 mg strengths, and $399 per month for the 7.2 mg Wegovy HD strength. One month is one box of four pens."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-01"
     },
     {
       "value": 349,
@@ -997,14 +997,14 @@
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/wegovy",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "confirmed",
       "notes": "Direct read of the federal TrumpRx platform, 2026-10-28. The platform states this figure for the 1 mg, 1.7 mg and 2.4 mg strengths.",
       "caveats": [
         "IMPORTANT: the lower figure advertised for this pathway does NOT apply to this dose. It covers only the two starting strengths, and only for the first two monthly fills. At this dose the higher price applies from your FIRST fill, not after a promotional period. Arriving at the counter expecting the advertised figure could mean a difference of roughly 150 dollars on day one. Confirm your dose price before you fill.",
         "The platform also states $399 per month for the 7.2 mg Wegovy HD strength, which is a separate tier from this one."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -1036,7 +1036,7 @@
       "pathway": "medicare_part_d",
       "source_url": "https://www.medicare.gov/drug-coverage-part-d",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "unverified",
       "notes": "Standard Part D coverage where your plan covers the indication. There is no single national figure: what you pay depends on your plan, its formulary tier, and which phase of the benefit year you are in.",
       "caveats": [
@@ -1048,7 +1048,7 @@
         "basis": "not_a_publishable_figure",
         "needs": "Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS."
       },
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -1080,7 +1080,7 @@
       "pathway": "medicare_part_d",
       "source_url": "https://www.medicare.gov/drug-coverage-part-d",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "unverified",
       "notes": "Standard Part D coverage where your plan covers the indication. There is no single national figure: what you pay depends on your plan, its formulary tier, and which phase of the benefit year you are in.",
       "caveats": [
@@ -1092,7 +1092,7 @@
         "basis": "not_a_publishable_figure",
         "needs": "Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS."
       },
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -1124,7 +1124,7 @@
       "pathway": "medicare_part_d",
       "source_url": "https://www.medicare.gov/drug-coverage-part-d",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "unverified",
       "notes": "Standard Part D coverage where your plan covers the indication. There is no single national figure: what you pay depends on your plan, its formulary tier, and which phase of the benefit year you are in.",
       "caveats": [
@@ -1136,7 +1136,7 @@
         "basis": "not_a_publishable_figure",
         "needs": "Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS."
       },
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -1168,7 +1168,7 @@
       "pathway": "medicare_part_d",
       "source_url": "https://www.medicare.gov/drug-coverage-part-d",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "unverified",
       "notes": "Standard Part D coverage where your plan covers the indication. There is no single national figure: what you pay depends on your plan, its formulary tier, and which phase of the benefit year you are in.",
       "caveats": [
@@ -1180,7 +1180,7 @@
         "basis": "not_a_publishable_figure",
         "needs": "Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS."
       },
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -1212,7 +1212,7 @@
       "pathway": "medicare_part_d",
       "source_url": "https://www.medicare.gov/drug-coverage-part-d",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "unverified",
       "notes": "Standard Part D coverage where your plan covers the indication. There is no single national figure: what you pay depends on your plan, its formulary tier, and which phase of the benefit year you are in.",
       "caveats": [
@@ -1224,7 +1224,7 @@
         "basis": "not_a_publishable_figure",
         "needs": "Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS."
       },
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     },
     {
       "value": null,
@@ -1256,7 +1256,7 @@
       "pathway": "medicare_part_d",
       "source_url": "https://www.medicare.gov/drug-coverage-part-d",
       "source_type": "primary_government",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-14",
       "confidence": "unverified",
       "notes": "Standard Part D coverage where your plan covers the indication. There is no single national figure: what you pay depends on your plan, its formulary tier, and which phase of the benefit year you are in.",
       "caveats": [
@@ -1268,7 +1268,7 @@
         "basis": "not_a_publishable_figure",
         "needs": "Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS."
       },
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-13"
     }
   ]
 }

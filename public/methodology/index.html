@@ -7,6 +7,7 @@
 <title>Methodology: how every GLP-1 price on this site is sourced</title>
 <meta name="description" content="Every price figure, its source, its source type, its verification date and its confidence level. The complete evidence table, including what we could not confirm.">
 <link rel="canonical" href="https://glp1-fund.com/methodology/">
+<link rel="alternate" type="text/markdown" href="https://glp1-fund.com/methodology.md">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Methodology: how every GLP-1 price on this site is sourced">
@@ -18,7 +19,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="GLP-1 Price Check: Methodology: how every GLP-1 price on this site is sourced. Pricing data as of 2026-10-29.">
+<meta property="og:image:alt" content="GLP-1 Price Check: Methodology: how every GLP-1 price on this site is sourced. Pricing data as of 2026-12-14.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://glp1-fund.com/assets/img/og/methodology.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32 16x16">
@@ -85,7 +86,7 @@
   "isPartOf": {
     "@id": "https://glp1-fund.com/#website"
   },
-  "dateModified": "2026-10-29",
+  "dateModified": "2026-12-14",
   "publisher": {
     "@id": "https://glp1-fund.com/#organization"
   },
@@ -129,7 +130,7 @@
   "publisher": {
     "@id": "https://glp1-fund.com/#organization"
   },
-  "dateModified": "2026-10-29",
+  "dateModified": "2026-12-14",
   "license": "https://glp1-fund.com/terms/",
   "spatialCoverage": {
     "@type": "Place",
@@ -216,20 +217,44 @@
 </header>
 
 <main id="main" class="interior">
+<article id="methodology" class="page-article">
 
-  <h1>Methodology</h1>
-  <p class="lede">
-    This page is the receipt. Every figure this site holds is below, with where it
-    came from, what kind of source that is, when we last checked it, and whether we
-    were able to confirm it. Nothing is aggregated away.
-  </p>
-  
+  <header class="page-header">
+    <h1>Methodology</h1>
+    <p class="lede aeo-bluf">
+      GLP-1 Price Check publishes only monthly prices read directly from primary
+      manufacturer or federal government pages, with 26 of 47
+      tracked figures confirmed and 21 withheld as unverified or
+      conflicting as of 2026-12-14. Every row, eligibility rule, and source date is
+      audited below.
+    </p>
+    
       <p class="data-stamp">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.75"/><path d="M12 7.25V12l3.4 2.1"/></svg>
-        Pricing data as of <time datetime="2026-10-29">2026-10-29</time>.
+        Last updated: <time datetime="2026-12-14">2026-12-14</time> &middot; Pricing data as of <time datetime="2026-12-14">2026-12-14</time>.
       </p>
+    
+      <aside class="aeo-key-facts" aria-label="Key facts">
+        <h2>Key facts</h2>
+        <ul>
+          <li><strong>Live verification tally:</strong> 26 of 47 tracked figures are confirmed from direct primary-source reads as of 2026-12-14, 1 remain conflicting, and 20 remain unverified (<a href="/changelog/">Price changelog</a>).</li>
+          <li><strong>December 10, 2026 FDA Foundayo T2D approval:</strong> FDA approved Foundayo (orforglipron) tablets for type 2 diabetes mellitus; a T2D diagnosis routes Medicare beneficiaries to standard Part D rather than the Medicare GLP-1 Bridge (<a href="https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus" rel="noopener nofollow" target="_blank">FDA Announcement</a>).</li>
+          <li><strong>CMS Medicare GLP-1 Bridge rules:</strong> Operates July 1, 2026 through December 31, 2027 at $50/month for eligible weight-management beneficiaries covering Foundayo, Wegovy injection/tablets, and Zepbound KwikPen ONLY (excluding single-dose vials and pens) (<a href="https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans" rel="noopener nofollow" target="_blank">CMS Part D Bridge Guidance</a>).</li>
+          <li><strong>Standard Medicare Part D statutory caps:</strong> Annual out-of-pocket cap is $2,100 ($615 max deductible) in CY 2026, rising to $2,400 ($700 max deductible) on January 1, 2027, with $0-fee monthly smoothing via the Medicare Prescription Payment Plan (<a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" rel="noopener nofollow" target="_blank">Medicare.gov Part D Costs</a>).</li>
+        </ul>
+      </aside>
+  </header>
 
-  
+  <section id="verification-pipeline">
+    <h2>Verification pipeline and live tally</h2>
+    <p>
+      Every monthly figure tracked by GLP-1 Price Check moves through a five-step
+      verification pipeline before rendering as a dollar amount, and the live tally
+      below is generated from the exact same pricing dataset that drives the
+      interactive tool and Dataset JSON-LD. Figures that fail direct primary-source
+      confirmation remain withheld rather than estimated or averaged.
+    </p>
+    
   <figure class="pipeline">
     <figcaption>How a figure becomes a published price</figcaption>
     <ol class="pipeline__steps">
@@ -280,257 +305,290 @@
       a direct read is a rumour with a dollar sign in front of it.
     </p>
   </figure>
+    <h3>The tally</h3>
+    <dl class="receipt">
+      <div class="receipt__row"><dt>Price figures tracked</dt><dd>47</dd></div>
+      <div class="receipt__row"><dt>Confirmed against a primary source</dt><dd>26</dd></div>
+      <div class="receipt__row"><dt>Sources conflict</dt><dd>1</dd></div>
+      <div class="receipt__row"><dt>Not verified</dt><dd>20</dd></div>
+      <div class="receipt__row"><dt>Eligibility rules applied</dt><dd>17</dd></div>
+      <div class="receipt__row"><dt>Rules that remove a pathway</dt><dd>5</dd></div>
+      <div class="receipt__row"><dt>Rules awaiting a verbatim source quote</dt><dd>0</dd></div>
+      <div class="receipt__row receipt__total"><dt>Figures rendered as a number</dt><dd>26</dd></div>
+    </dl>
+  </section>
 
-  
-  <h2>The tally</h2>
-  <dl class="receipt">
-    <div class="receipt__row"><dt>Price figures tracked</dt><dd>47</dd></div>
-    <div class="receipt__row"><dt>Confirmed against a primary source</dt><dd>26</dd></div>
-    <div class="receipt__row"><dt>Sources conflict</dt><dd>1</dd></div>
-    <div class="receipt__row"><dt>Not verified</dt><dd>20</dd></div>
-    <div class="receipt__row"><dt>Eligibility rules applied</dt><dd>17</dd></div>
-    <div class="receipt__row"><dt>Rules that remove a pathway</dt><dd>5</dd></div>
-    <div class="receipt__row"><dt>Rules awaiting a verbatim source quote</dt><dd>0</dd></div>
-    <div class="receipt__row receipt__total"><dt>Figures rendered as a number</dt><dd>26</dd></div>
-  </dl>
+  <section id="rules-of-evidence">
+    <h2>Our rules of evidence</h2>
+    <p>
+      Only a primary source can confirm a GLP-1 price on this site: the
+      manufacturer&rsquo;s own pricing or terms page, investor disclosure, or an
+      official federal government domain including fda.gov, cms.gov, medicare.gov,
+      hhs.gov, and trumprx.gov. Secondary press articles, price aggregators, and
+      wire copies may locate a potential change, but they can never confirm a
+      published dollar figure.
+    </p>
+    <p>
+      We do not reconcile conflicting figures into a midpoint. If two sources disagree,
+      we mark the figure as conflicting and show you both positions, because the average
+      of two prices is a price that nobody charges.
+    </p>
+    <p>
+      <strong>Any figure we cannot confirm against a primary source does not render as a
+      number anywhere on this site.</strong> It renders as &ldquo;price not currently verified&rdquo;
+      with a link to the pathway&rsquo;s official page. That rule is enforced in our code by
+      a single function and asserted by a test that tries to break it, not by editorial
+      discipline.
+    </p>
+  </section>
 
-  <h2>Our rules of evidence</h2>
-  <p>
-    Only a primary source can confirm a figure. For us that means the manufacturer’s
-    own site or investor relations, or a government source: fda.gov, cms.gov,
-    medicare.gov, hhs.gov, trumprx.gov.
-  </p>
-  <p>
-    A secondary source may <em>locate</em> a fact. It may never <em>confirm</em> one.
-    Press coverage, price aggregators and drug databases are how we find out that a
-    price may have changed; they are not how we establish what it is. A press-release
-    wire copy of a company announcement is secondary. The company’s own page is
-    primary.
-  </p>
-  <p>
-    We do not reconcile conflicting figures into a midpoint. If two sources disagree,
-    we mark the figure as conflicting and show you both positions, because the average
-    of two prices is a price that nobody charges.
-  </p>
-  <p>
-    <strong>Any figure we cannot confirm against a primary source does not render as a
-    number anywhere on this site.</strong> It renders as "price not currently verified"
-    with a link to the pathway’s official page. That rule is enforced in our code by
-    a single function and asserted by a test that tries to break it, not by editorial
-    discipline.
-  </p>
+  <section id="current-verification-status">
+    <h2>Current verification status: what has been read, and what has not</h2>
+    <p>
+      As of 2026-12-14, 26 of 47 tracked GLP-1 figures are
+      confirmed from direct reads of primary manufacturer or federal government
+      pages, while 21 figures remain withheld as unverified or
+      conflicting. On 2026-12-14, automated HTTP 200 reads re-confirmed TrumpRx,
+      Medicare.gov, CMS, FDA, and NovoCare; Eli Lilly pages refused automated reads
+      and therefore preserve their 2026-10-29 browser-read verification date.
+    </p>
+    <div class="banner banner--urgent" role="alert">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 21.5 20H2.5Z"/><line x1="12" y1="9.75" x2="12" y2="14"/><line x1="12" y1="16.75" x2="12" y2="16.85"/></svg>
+      <span>
+        <strong>26 of 47 figures are confirmed against a primary source.</strong>
+        On 2026-12-14 we re-read trumprx.gov, medicare.gov, cms.gov, fda.gov and
+        novocare.com directly. Automated requests to lilly.com returned HTTP 403 and
+        pricinginfo.lilly.com returned a client-rendered shell, so Eli Lilly rows keep
+        their 2026-10-29 browser-read verification date (within the 60-day urgent
+        window). The other 21 figures remain
+        unverified or conflicting and render no number.
+      </span>
+    </div>
+    <p>
+      We also flag introductory manufacturer cash offers expiring December 31, 2026
+      (NovoCare and TrumpRx $199 starting-dose offers for Ozempic and Wegovy,
+      temporary Foundayo 2.5 mg and 5.5 mg reductions, and the Zepbound commercial
+      savings card) so readers do not budget a temporary promotional rate as an
+      ongoing 2027 cost.
+    </p>
+  </section>
 
-  <h2>Current verification status: what has been read, and what has not</h2>
-  <div class="banner banner--urgent" role="alert">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5 21.5 20H2.5Z"/><line x1="12" y1="9.75" x2="12" y2="14"/><line x1="12" y1="16.75" x2="12" y2="16.85"/></svg>
-    <span>
-      <strong>26 of 47 figures are confirmed against a primary source.</strong>
-      On 2026-10-29 we read trumprx.gov, medicare.gov, novocare.com, ozempic.com,
-      aspe.hhs.gov, fda.gov, cms.gov and investor.lilly.com directly, and the Eli Lilly
-      pages in a browser, because our automated requests to those pages were refused.
-      The other 21 figures are not confirmed. They
-      render as no price at all, and each one records what we did find and what a
-      confirmation would take. A search result summarising a page is still not a read
-      of it, so nothing is published on that basis.
-    </span>
+  <section id="december-2026-statutory-updates">
+    <h2>December 2026 regulatory and Medicare Part D updates</h2>
+    <p>
+      Three federal regulatory parameters govern Medicare GLP-1 pathways entering
+      2027 and were directly verified from FDA, CMS, and Medicare.gov pages on
+      2026-12-14. First, FDA approved Foundayo (orforglipron) tablets for type 2
+      diabetes on December 10, 2026, routing Medicare beneficiaries with type 2
+      diabetes to standard Part D rather than the weight-management Bridge.
+    </p>
+    <ul>
+      <li><strong>FDA Foundayo T2D approval (December 10, 2026):</strong> <a href="https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus" rel="noopener nofollow" target="_blank">FDA approved Foundayo (orforglipron)</a> for glycemic control in adults with type 2 diabetes mellitus in addition to chronic weight management. Under CMS exclusions, beneficiaries with type 2 diabetes obtain GLP-1 drugs through standard Part D rather than the Medicare GLP-1 Bridge.</li>
+      <li><strong>CMS Medicare GLP-1 Bridge (July 1, 2026 &ndash; December 31, 2027):</strong> Per <a href="https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans" rel="noopener nofollow" target="_blank">CMS Part D Bridge Guidance</a>, the temporary $50/month weight-management Bridge covers Foundayo tablets, Wegovy injection/tablets, and <strong>Zepbound KwikPen ONLY</strong> (excluding single-dose Zepbound vials and single-dose pens).</li>
+      <li><strong>Standard Medicare Part D statutory caps:</strong> Per <a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" rel="noopener nofollow" target="_blank">Medicare.gov</a>, standard Part D carries a $2,100 annual out-of-pocket cap ($615 max deductible) in CY 2026, rising to $2,400 ($700 max deductible) on January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan.</li>
+    </ul>
+  </section>
+
+  <section id="staleness-and-neutrality">
+    <h2>Staleness thresholds, neutrality, and compounded product exclusion</h2>
+    <p>
+      Every figure carries the date we last confirmed it against its primary source,
+      and our staleness engine flags figures older than 30 days
+      as possibly outdated and raises an urgent warning past 60
+      days. GLP-1 Price Check sells nothing, keeps affiliate slots switched off,
+      collects zero health PII, and excludes compounded GLP-1 products entirely from
+      ranked results.
+    </p>
+    <ul>
+      <li>No telehealth links, pharmaceutical affiliate links, or compounding-pharmacy links anywhere on the site (enforced by an automated outbound-host allowlist test).</li>
+      <li>Compounded semaglutide and tirzepatide are excluded from ranked results because regulatory and litigation posture cannot be confirmed as equivalent to FDA-approved brand products.</li>
+      <li>Zero health-information persistence: medication, insurance, and dose selections never leave browser memory.</li>
+    </ul>
+  </section>
+
+  <section id="eligibility-rules-overview">
+    <h2>Every eligibility rule we apply</h2>
+    <p>
+      GLP-1 Price Check stores all 17 pathway exclusions,
+      insurance prerequisites, and coverage notes as structured data evaluated by the
+      engine on every query. Every hard rule that removes a pathway carries a verbatim
+      quote from primary manufacturer or federal government terms, split below into
+      compact evidence tables of nine or fewer rows each.
+    </p>
+  </section>
+  <div class="evidence-tables">
+    
+    <div class="table-scroll">
+      <table>
+        <caption>GLP-1 Price Check structured eligibility rules and primary-source quotes (part 1 of 2)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rule</th>
+            <th scope="col">Pathway</th>
+            <th scope="col">Effect</th>
+            <th scope="col">Status</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>Manufacturer savings cards exclude anyone enrolled in a federal healthcare program, including Medicare, Medicaid, TRICARE and VA coverage. This pathway is not available to you.</td>
+            <td>Manufacturer savings card</td>
+            <td>suppress</td>
+            <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
+            <td><a href="https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+          </tr>
+          <tr>
+            <td>A manufacturer savings card requires commercial insurance. It cannot be used without coverage.</td>
+            <td>Manufacturer savings card</td>
+            <td>require</td>
+            <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
+            <td><a href="https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+          </tr>
+          <tr>
+            <td>This pathway is available only to Medicare beneficiaries.</td>
+            <td>Medicare GLP-1 Bridge</td>
+            <td>require</td>
+            <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
+            <td><a href="https://www.medicare.gov/coverage/weight-loss-drugs" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+          </tr>
+          <tr>
+            <td>Requires a valid prescription from a licensed healthcare provider.</td>
+            <td>All</td>
+            <td>caveat</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Paying cash bypasses your insurance, so what you spend here does not count toward your deductible or your out-of-pocket maximum.</td>
+            <td>LillyDirect Self Pay</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Paying cash bypasses your insurance, so what you spend here does not count toward your deductible or your out-of-pocket maximum.</td>
+            <td>NovoCare Pharmacy</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Patient assistance programs are income-gated and require an application, usually with proof of income and a prescriber&#39;s involvement. Approval is not immediate.</td>
+            <td>Patient assistance program</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Patient assistance is limited to applicants below an income threshold.</td>
+            <td>Patient assistance program</td>
+            <td>require</td>
+            <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
+            <td><a href="https://www.lillycares.com/how-to-apply" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+          </tr>
+          <tr>
+            <td>Figures for this pathway were read directly from trumprx.gov on 2026-10-28, so they are no longer hand-curated from an unreachable page. They still carry the date they were read, and prices in this market move without announcement, so check trumprx.gov directly before relying on a price.</td>
+            <td>TrumpRx</td>
+            <td>caveat</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <caption>GLP-1 Price Check structured eligibility rules and primary-source quotes (part 2 of 2)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rule</th>
+            <th scope="col">Pathway</th>
+            <th scope="col">Effect</th>
+            <th scope="col">Status</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>Mounjaro is approved for type 2 diabetes, not for weight management. Coverage and program eligibility follow the diabetes indication.</td>
+            <td>All</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Ozempic is approved for type 2 diabetes, not for weight management. Coverage and program eligibility follow the diabetes indication.</td>
+            <td>All</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Medicare states that you are not eligible for this program if you already get GLP-1 drugs covered through your Medicare Part D plan, or if you have type 2 diabetes, moderate-to-severe sleep apnea, or fatty liver disease. Your Part D plan might cover your GLP-1 instead. Confirm your own position with Medicare.</td>
+            <td>Medicare GLP-1 Bridge</td>
+            <td>suppress</td>
+            <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
+            <td><a href="https://www.medicare.gov/coverage/weight-loss-drugs" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+          </tr>
+          <tr>
+            <td>This programme requires a BMI of 35 or higher, or a BMI of 30 or higher with diastolic heart failure, uncontrolled high blood pressure, or chronic kidney disease at stage 3a or higher, or a BMI of 27 or higher with prediabetes, a previous heart attack or stroke, or peripheral artery disease with symptoms. It covers Foundayo tablets, Wegovy injection and tablets, and the Zepbound KwikPen specifically rather than Zepbound vials, and it is available nationwide. Read from medicare.gov on 2026-10-28.</td>
+            <td>Medicare GLP-1 Bridge</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Medicaid GLP-1 coverage is state-by-state. A federal program for 2026 negotiates terms on behalf of state Medicaid agencies, but participation is voluntary and what you pay depends on your own state. There is no national Medicaid price for these medications and this site does not publish one.</td>
+            <td>All</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>IMPORTANT AND UNRESOLVED: sources disagree about whether Medicare and Medicaid beneficiaries may buy through this cash-pay program at all. One reading excludes government-programme beneficiaries outright; another permits anyone with a prescription who chooses to pay cash. We could not settle it, so we are neither hiding this pathway from you nor telling you it is available. Call the program and ask before you rely on it.</td>
+            <td>LillyDirect Self Pay</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>This cash-pay pharmacy appears to be open to people who have Medicare or other government coverage but choose to pay cash and not use it. That is a different rule from the manufacturer savings card, which bars government-programme beneficiaries outright. We have not confirmed it directly, so verify before you rely on it.</td>
+            <td>NovoCare Pharmacy</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Patient assistance programmes generally require that you have Medicare or no insurance at all. If you have commercial insurance you are typically not eligible, even if your plan does not cover the medication. Income thresholds also vary by product and we have not confirmed which applies here.</td>
+            <td>Patient assistance program</td>
+            <td>note</td>
+            <td><span class="pill pill--unverified">Editorial</span></td>
+            <td>&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <p>
-    We could have printed the figures anyway. Every competitor does, and most readers
-    would not have noticed. We would rather show you an empty column than a number we
-    have not seen with our own eyes, because the cost of being wrong here is somebody
-    at a pharmacy counter who cannot pay for their medication.
-  </p>
-  <p>
-    Alongside each unverified figure we record what our research located and the
-    provenance we actually hold for it, so that a single verification pass can promote
-    it. That data is in the site’s price file and is summarised in the table below.
-  </p>
-  <p>
-    A figure that is confirmed is still only as good as the day it was read. Every
-    published figure therefore carries the date we read it, and the freshness of the
-    whole set is visible on the same page.
-  </p>
 
-  <h2>Staleness</h2>
-  <p>
-    Every figure carries the date we last verified it, and every rendered price passes
-    through the same check. Past 30 days a figure is flagged as
-    possibly outdated. Past 60 days a prominent warning appears
-    above all results. Prices in this market have moved repeatedly, so age is part of
-    the price, not a footnote to it.
-  </p>
-
-  <h2>What we do not do</h2>
-  <ul>
-    <li>We sell nothing, and there is nothing to buy here.</li>
-    <li>No telehealth links. No pharmaceutical affiliate links. No compounding-pharmacy links. Anywhere. This is enforced by an allowlist test that fails our build if an outbound link is not a primary source.</li>
-    <li>No compounded GLP-1 products appear in our ranked results. See below.</li>
-    <li>We collect no health information. Your medication, insurance situation and dose are never stored or transmitted.</li>
-    <li>We take no money from any manufacturer or government program.</li>
-  </ul>
-
-  <h2>Compounded GLP-1 products</h2>
-  <p>
-    Compounded semaglutide and tirzepatide are excluded from this tool. The regulatory
-    position has shifted with FDA shortage-list resolutions and subsequent litigation,
-    and we were unable to establish the current lawful status against FDA sources
-    directly. Our default in that situation is exclusion.
-  </p>
-  <p>
-    This is also where the competitive conflict in this market is most acute: much of
-    the GLP-1 cost content that ranks well is published by companies selling compounded
-    products. We are not going to rank a product category we cannot verify the legality
-    of, and we would not rank it alongside approved products even if we could.
-  </p>
-
-  <h2>Every eligibility rule we apply</h2>
-  <p>
-    These rules decide which pathways you are shown. A rule that removes a pathway is a
-    claim about what you may legally do, so each one carries its source. Where we could
-    not retrieve the verbatim terms, the rule is marked pending and the basis we are
-    relying on is stated, rather than a quote being invented.
-  </p>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Rule</th>
-          <th scope="col">Pathway</th>
-          <th scope="col">Effect</th>
-          <th scope="col">Status</th>
-          <th scope="col">Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        
-        <tr>
-          <td>Manufacturer savings cards exclude anyone enrolled in a federal healthcare program, including Medicare, Medicaid, TRICARE and VA coverage. This pathway is not available to you.</td>
-          <td>Manufacturer savings card</td>
-          <td>suppress</td>
-          <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
-          <td><a href="https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-        </tr>
-        <tr>
-          <td>A manufacturer savings card requires commercial insurance. It cannot be used without coverage.</td>
-          <td>Manufacturer savings card</td>
-          <td>require</td>
-          <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
-          <td><a href="https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-        </tr>
-        <tr>
-          <td>This pathway is available only to Medicare beneficiaries.</td>
-          <td>Medicare GLP-1 Bridge</td>
-          <td>require</td>
-          <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
-          <td><a href="https://www.medicare.gov/coverage/weight-loss-drugs" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-        </tr>
-        <tr>
-          <td>Requires a valid prescription from a licensed healthcare provider.</td>
-          <td>All</td>
-          <td>caveat</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Paying cash bypasses your insurance, so what you spend here does not count toward your deductible or your out-of-pocket maximum.</td>
-          <td>LillyDirect Self Pay</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Paying cash bypasses your insurance, so what you spend here does not count toward your deductible or your out-of-pocket maximum.</td>
-          <td>NovoCare Pharmacy</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Patient assistance programs are income-gated and require an application, usually with proof of income and a prescriber&#39;s involvement. Approval is not immediate.</td>
-          <td>Patient assistance program</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Patient assistance is limited to applicants below an income threshold.</td>
-          <td>Patient assistance program</td>
-          <td>require</td>
-          <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
-          <td><a href="https://www.lillycares.com/how-to-apply" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-        </tr>
-        <tr>
-          <td>Figures for this pathway were read directly from trumprx.gov on 2026-10-28, so they are no longer hand-curated from an unreachable page. They still carry the date they were read, and prices in this market move without announcement, so check trumprx.gov directly before relying on a price.</td>
-          <td>TrumpRx</td>
-          <td>caveat</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Mounjaro is approved for type 2 diabetes, not for weight management. Coverage and program eligibility follow the diabetes indication.</td>
-          <td>All</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Ozempic is approved for type 2 diabetes, not for weight management. Coverage and program eligibility follow the diabetes indication.</td>
-          <td>All</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Medicare states that you are not eligible for this program if you already get GLP-1 drugs covered through your Medicare Part D plan, or if you have type 2 diabetes, moderate-to-severe sleep apnea, or fatty liver disease. Your Part D plan might cover your GLP-1 instead. Confirm your own position with Medicare.</td>
-          <td>Medicare GLP-1 Bridge</td>
-          <td>suppress</td>
-          <td><span class="pill pill--confirmed">Quoted verbatim</span></td>
-          <td><a href="https://www.medicare.gov/coverage/weight-loss-drugs" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-        </tr>
-        <tr>
-          <td>This programme requires a BMI of 35 or higher, or a BMI of 30 or higher with diastolic heart failure, uncontrolled high blood pressure, or chronic kidney disease at stage 3a or higher, or a BMI of 27 or higher with prediabetes, a previous heart attack or stroke, or peripheral artery disease with symptoms. It covers Foundayo tablets, Wegovy injection and tablets, and the Zepbound KwikPen specifically rather than Zepbound vials, and it is available nationwide. Read from medicare.gov on 2026-10-28.</td>
-          <td>Medicare GLP-1 Bridge</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Medicaid GLP-1 coverage is state-by-state. A federal program for 2026 negotiates terms on behalf of state Medicaid agencies, but participation is voluntary and what you pay depends on your own state. There is no national Medicaid price for these medications and this site does not publish one.</td>
-          <td>All</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>IMPORTANT AND UNRESOLVED: sources disagree about whether Medicare and Medicaid beneficiaries may buy through this cash-pay program at all. One reading excludes government-programme beneficiaries outright; another permits anyone with a prescription who chooses to pay cash. We could not settle it, so we are neither hiding this pathway from you nor telling you it is available. Call the program and ask before you rely on it.</td>
-          <td>LillyDirect Self Pay</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>This cash-pay pharmacy appears to be open to people who have Medicare or other government coverage but choose to pay cash and not use it. That is a different rule from the manufacturer savings card, which bars government-programme beneficiaries outright. We have not confirmed it directly, so verify before you rely on it.</td>
-          <td>NovoCare Pharmacy</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-        <tr>
-          <td>Patient assistance programmes generally require that you have Medicare or no insurance at all. If you have commercial insurance you are typically not eligible, even if your plan does not cover the medication. Income thresholds also vary by product and we have not confirmed which applies here.</td>
-          <td>Patient assistance program</td>
-          <td>note</td>
-          <td><span class="pill pill--unverified">Editorial</span></td>
-          <td>&mdash;</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>The complete price table</h2>
-  <p>Every figure, every source, every date. 47 rows.</p>
-  
+  <section id="complete-price-table-overview">
+    <h2>The complete price table (47 rows)</h2>
+    <p>
+      The evidence tables below enumerate all 47 tracked monthly GLP-1 pricing
+      rows across all 6 FDA-approved medications,
+      grouped by medication into compact tables of nine or fewer rows so every
+      figure, confidence badge, source type, verification date, and primary URL can
+      be inspected without aggregation or truncation as of 2026-12-14.
+    </p>
+  </section>
+  <div class="evidence-tables">
+    
       <div class="table-scroll">
         <table>
+          <caption>Zepbound (tirzepatide) tracked monthly pathways as of 2026-12-14 (part 1 of 2)</caption>
           <thead>
             <tr>
               <th scope="col">Medication</th>
@@ -582,7 +640,7 @@
               <td class="num">$299</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://trumprx.gov/p/zepbound" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
@@ -592,7 +650,7 @@
               <td class="num">$399</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://trumprx.gov/p/zepbound" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
@@ -602,7 +660,7 @@
               <td class="num">$449</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://trumprx.gov/p/zepbound" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
@@ -622,7 +680,7 @@
               <td class="num">$50</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://www.medicare.gov/coverage/weight-loss-drugs" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
@@ -635,96 +693,68 @@
               <td class="num">2026-10-29</td>
               <td><a href="https://pricinginfo.lilly.com/zepbound" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Zepbound (tirzepatide) tracked monthly pathways as of 2026-12-14 (part 2 of 2)</caption>
+          <thead>
             <tr>
-              <td>Wegovy</td>
-              <td>Manufacturer savings card</td>
+              <th scope="col">Medication</th>
+              <th scope="col">Pathway</th>
+              <th scope="col">Dose or tier</th>
+              <th scope="col">Monthly</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Source type</th>
+              <th scope="col">Verified</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Zepbound</td>
+              <td>Patient assistance program</td>
               <td>any</td>
               <td class="num">Not verified</td>
               <td><span class="pill pill--unverified">Not verified</span></td>
               <td><span class="pill pill--primary">Primary, manufacturer</span></td>
               <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+              <td><a href="https://www.lillycares.com/available-medications" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
-              <td>Wegovy</td>
-              <td>List price, no program</td>
+              <td>Zepbound</td>
+              <td>Medicare Part D</td>
               <td>any</td>
               <td class="num">Not verified</td>
               <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Ozempic</td>
-              <td>NovoCare Pharmacy</td>
-              <td>any</td>
-              <td class="num">$199</td>
-              <td><span class="pill pill--confirmed">Confirmed</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/delivery.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Ozempic</td>
-              <td>TrumpRx</td>
-              <td>any</td>
-              <td class="num">$199</td>
-              <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://trumprx.gov/p/ozempic" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Mounjaro (tirzepatide) tracked monthly pathways as of 2026-12-14</caption>
+          <thead>
             <tr>
-              <td>Ozempic</td>
-              <td>Manufacturer savings card</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+              <th scope="col">Medication</th>
+              <th scope="col">Pathway</th>
+              <th scope="col">Dose or tier</th>
+              <th scope="col">Monthly</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Source type</th>
+              <th scope="col">Verified</th>
+              <th scope="col">Source</th>
             </tr>
-            <tr>
-              <td>Ozempic</td>
-              <td>List price, no program</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--conflicting">Sources conflict</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/content/dam/novonordisk/novocare/redesign/pdf/Ozempic_Price_Guide.pdf" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Wegovy tablets</td>
-              <td>NovoCare Pharmacy</td>
-              <td>1.5mg</td>
-              <td class="num">$149</td>
-              <td><span class="pill pill--confirmed">Confirmed</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/pharmacy.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Wegovy tablets</td>
-              <td>NovoCare Pharmacy</td>
-              <td>higher doses</td>
-              <td class="num">$199</td>
-              <td><span class="pill pill--confirmed">Confirmed</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/pharmacy.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Wegovy tablets</td>
-              <td>List price, no program</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
+          </thead>
+          <tbody>
+            
             <tr>
               <td>Mounjaro</td>
               <td>LillyDirect Self Pay</td>
@@ -756,13 +786,74 @@
               <td><a href="https://pricinginfo.lilly.com/mounjaro" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
+              <td>Mounjaro</td>
+              <td>Patient assistance program</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.lillycares.com/available-medications" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Mounjaro</td>
+              <td>Medicare Part D</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, government</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Wegovy (semaglutide) tracked monthly pathways as of 2026-12-14</caption>
+          <thead>
+            <tr>
+              <th scope="col">Medication</th>
+              <th scope="col">Pathway</th>
+              <th scope="col">Dose or tier</th>
+              <th scope="col">Monthly</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Source type</th>
+              <th scope="col">Verified</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Wegovy</td>
+              <td>Manufacturer savings card</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Wegovy</td>
+              <td>List price, no program</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
               <td>Wegovy</td>
               <td>NovoCare Pharmacy</td>
               <td>low doses</td>
               <td class="num">$199</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://www.novocare.com/pharmacy.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
@@ -772,7 +863,7 @@
               <td class="num">$349</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://www.novocare.com/pharmacy.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
@@ -782,8 +873,180 @@
               <td class="num">$50</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://www.medicare.gov/coverage/weight-loss-drugs" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Wegovy</td>
+              <td>TrumpRx</td>
+              <td>low doses</td>
+              <td class="num">$199</td>
+              <td><span class="pill pill--confirmed">Confirmed</span></td>
+              <td><span class="pill pill--primary">Primary, government</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://trumprx.gov/p/wegovy" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Wegovy</td>
+              <td>TrumpRx</td>
+              <td>standard doses</td>
+              <td class="num">$349</td>
+              <td><span class="pill pill--confirmed">Confirmed</span></td>
+              <td><span class="pill pill--primary">Primary, government</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://trumprx.gov/p/wegovy" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Wegovy</td>
+              <td>Patient assistance program</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.novocare.com/diabetes/help-with-costs/pap.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Wegovy</td>
+              <td>Medicare Part D</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, government</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Ozempic (semaglutide) tracked monthly pathways as of 2026-12-14</caption>
+          <thead>
+            <tr>
+              <th scope="col">Medication</th>
+              <th scope="col">Pathway</th>
+              <th scope="col">Dose or tier</th>
+              <th scope="col">Monthly</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Source type</th>
+              <th scope="col">Verified</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Ozempic</td>
+              <td>NovoCare Pharmacy</td>
+              <td>any</td>
+              <td class="num">$199</td>
+              <td><span class="pill pill--confirmed">Confirmed</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.novocare.com/delivery.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Ozempic</td>
+              <td>TrumpRx</td>
+              <td>any</td>
+              <td class="num">$199</td>
+              <td><span class="pill pill--confirmed">Confirmed</span></td>
+              <td><span class="pill pill--primary">Primary, government</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://trumprx.gov/p/ozempic" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Ozempic</td>
+              <td>Manufacturer savings card</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Ozempic</td>
+              <td>List price, no program</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--conflicting">Sources conflict</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.novocare.com/content/dam/novonordisk/novocare/redesign/pdf/Ozempic_Price_Guide.pdf" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Ozempic</td>
+              <td>Patient assistance program</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.novocare.com/diabetes/help-with-costs/pap.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Ozempic</td>
+              <td>Medicare Part D</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, government</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Wegovy tablets (oral semaglutide) tracked monthly pathways as of 2026-12-14</caption>
+          <thead>
+            <tr>
+              <th scope="col">Medication</th>
+              <th scope="col">Pathway</th>
+              <th scope="col">Dose or tier</th>
+              <th scope="col">Monthly</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Source type</th>
+              <th scope="col">Verified</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Wegovy tablets</td>
+              <td>NovoCare Pharmacy</td>
+              <td>1.5mg</td>
+              <td class="num">$149</td>
+              <td><span class="pill pill--confirmed">Confirmed</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.novocare.com/pharmacy.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Wegovy tablets</td>
+              <td>NovoCare Pharmacy</td>
+              <td>higher doses</td>
+              <td class="num">$199</td>
+              <td><span class="pill pill--confirmed">Confirmed</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.novocare.com/pharmacy.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Wegovy tablets</td>
+              <td>List price, no program</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
               <td>Wegovy tablets</td>
@@ -792,9 +1055,50 @@
               <td class="num">$50</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://www.medicare.gov/coverage/weight-loss-drugs" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
+            <tr>
+              <td>Wegovy tablets</td>
+              <td>Patient assistance program</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
+              <td class="num">2026-10-29</td>
+              <td><a href="https://www.novocare.com/diabetes/help-with-costs/pap.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+            <tr>
+              <td>Wegovy tablets</td>
+              <td>Medicare Part D</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, government</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Foundayo (orforglipron) tracked monthly pathways as of 2026-12-14 (part 1 of 2)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Medication</th>
+              <th scope="col">Pathway</th>
+              <th scope="col">Dose or tier</th>
+              <th scope="col">Monthly</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Source type</th>
+              <th scope="col">Verified</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            
             <tr>
               <td>Foundayo</td>
               <td>LillyDirect Self Pay</td>
@@ -852,7 +1156,7 @@
               <td class="num">$149</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://trumprx.gov/p/foundayo" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
@@ -862,7 +1166,7 @@
               <td class="num">$50</td>
               <td><span class="pill pill--confirmed">Confirmed</span></td>
               <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
+              <td class="num">2026-12-14</td>
               <td><a href="https://www.medicare.gov/coverage/weight-loss-drugs" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
@@ -876,126 +1180,6 @@
               <td><a href="https://pricinginfo.lilly.com/foundayo" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
             <tr>
-              <td>Wegovy</td>
-              <td>TrumpRx</td>
-              <td>low doses</td>
-              <td class="num">$199</td>
-              <td><span class="pill pill--confirmed">Confirmed</span></td>
-              <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://trumprx.gov/p/wegovy" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Wegovy</td>
-              <td>TrumpRx</td>
-              <td>standard doses</td>
-              <td class="num">$349</td>
-              <td><span class="pill pill--confirmed">Confirmed</span></td>
-              <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://trumprx.gov/p/wegovy" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Zepbound</td>
-              <td>Patient assistance program</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.lillycares.com/available-medications" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Zepbound</td>
-              <td>Medicare Part D</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Wegovy</td>
-              <td>Patient assistance program</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/diabetes/help-with-costs/pap.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Wegovy</td>
-              <td>Medicare Part D</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Ozempic</td>
-              <td>Patient assistance program</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/diabetes/help-with-costs/pap.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Ozempic</td>
-              <td>Medicare Part D</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Mounjaro</td>
-              <td>Patient assistance program</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.lillycares.com/available-medications" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Mounjaro</td>
-              <td>Medicare Part D</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Wegovy tablets</td>
-              <td>Patient assistance program</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, manufacturer</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.novocare.com/diabetes/help-with-costs/pap.html" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Wegovy tablets</td>
-              <td>Medicare Part D</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
               <td>Foundayo</td>
               <td>Patient assistance program</td>
               <td>any</td>
@@ -1004,221 +1188,293 @@
               <td><span class="pill pill--primary">Primary, manufacturer</span></td>
               <td class="num">2026-10-29</td>
               <td><a href="https://www.lillycares.com/available-medications" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
-            </tr>
-            <tr>
-              <td>Foundayo</td>
-              <td>Medicare Part D</td>
-              <td>any</td>
-              <td class="num">Not verified</td>
-              <td><span class="pill pill--unverified">Not verified</span></td>
-              <td><span class="pill pill--primary">Primary, government</span></td>
-              <td class="num">2026-10-29</td>
-              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-  <h2>What our research located but could not confirm</h2>
-  <p>
-    For transparency, these are the figures our research surfaced together with the
-    provenance we hold. <strong>None of these is a price we are publishing.</strong>
-    They are shown so you can see the gap between what is in circulation and what has
-    actually been verified.
-  </p>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Medication</th>
-          <th scope="col">Pathway</th>
-          <th scope="col">Tier</th>
-          <th scope="col">Figure located</th>
-          <th scope="col">What we hold</th>
-          <th scope="col">What would confirm it</th>
-        </tr>
-      </thead>
-      <tbody>
-        
-        <tr>
-          <td>Zepbound</td>
-          <td>Manufacturer savings card</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Zepbound savings card terms were read directly and state three separate figures, each as a bound rather than a price. With commercial insurance that covers the single-dose pen: &quot;pay as little as $25 for a 1-month, 2-month, or 3-month prescription fill&quot;, capped at $100 a month and $1,300 a year. With commercial insurance that does NOT cover the pen: &quot;pay as low as $499&quot;. For the KwikPen where insurance does not cover it: $299 at 2.5 mg, $399 at 5 mg, $449 at 7.5 mg, and $449 at 10, 12.5 and 15 mg, each capped by a stated maximum monthly saving. Every one of those is &quot;as little as&quot; or &quot;as low as&quot;, so none of them is a price and the value stays null. The card also states that it expires and savings end on 12/31/2026.</td>
-          <td>A single copay figure. The manufacturer publishes a set of bounds, each with its own monthly savings cap and its own coverage condition, and a bound is not a price.</td>
-        </tr>
-        <tr>
-          <td>Zepbound</td>
-          <td>List price, no program</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: pricinginfo.lilly.com was read directly and states the list price (WAC) of Zepbound as &quot;$499 - $1,086.37 per fill&quot;, with the wholesale acquisition cost accessed from AnalySource on January 1, 2026. That single authoritative statement supersedes the four circulating figures previously recorded here (1086, 1059, 1059.87, 1087), which were never reconciled. The statement is a range, so no single price can be published and the row stays null.</td>
-          <td>A per-dose list price from the manufacturer. The disclosure page publishes a range for the product line and does not map each end of the range to a dose.</td>
-        </tr>
-        <tr>
-          <td>Wegovy</td>
-          <td>Manufacturer savings card</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Direct read of novocare.com on 2026-10-28 confirms the insured offer as a bound, not a price: &quot;Pay as little as $25, subject to a maximum savings of $100/month. Government beneficiaries excluded. One month is defined as 1 box of 4 pens of Wegovy® and 1 bottle of 30 tablets of Wegovy®.&quot; Value stays null because a bound is not a price.</td>
-          <td>A single copay figure from the manufacturer terms. The offer is expressed as a bound with a maximum monthly saving, so no single price is defensible.</td>
-        </tr>
-        <tr>
-          <td>Wegovy</td>
-          <td>List price, no program</td>
-          <td>any</td>
-          <td class="num">$1,349</td>
-          <td>Re-checked 2026-10-28: novocare.com was read directly and states no list price for this product. TrumpRx (read 2026-10-28 at trumprx.gov/p/wegovy) displays &quot;Original Price $1,349.02&quot; beside the offer, but the platform does not label that figure a list price, so it is not promoted and no manufacturer list price is adopted.</td>
-          <td>A list price from a Novo Nordisk source. The federal platform shows a reference price but does not label it as a list price.</td>
-        </tr>
-        <tr>
-          <td>Ozempic</td>
-          <td>Manufacturer savings card</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-read 2026-10-28 on ozempic.com/savings-and-resources/save-on-ozempic.html, read directly: &quot;Pay as little as $25, subject to a maximum savings of $100/month. Eligibility and restrictions apply. Government beneficiaries excluded.&quot; and &quot;Commercially insured patients with Ozempic® coverage can pay as little as $25/month, saving up to $100/month for up to 48 months&quot;. Value stays null because &quot;as little as&quot; is a bound, not a price.</td>
-          <td>A single copay figure from the manufacturer terms. The offer is expressed as a bound with a maximum monthly saving, so no single price is defensible.</td>
-        </tr>
-        <tr>
-          <td>Ozempic</td>
-          <td>List price, no program</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: Novo Nordisk publishes its own Ozempic price guide, and it was read. It publishes the self-pay and savings prices and says nothing about a list price or a wholesale acquisition cost, so the two circulating figures are still unreconciled and no value is adopted. For the record, the federal platform states in its own payload that its &quot;Original Price&quot; represents the wholesale acquisition cost, and it shows $1,027.51 beside the Ozempic offer, but that is a platform display and not a disclosure by the manufacturer.</td>
-          <td>A list price published by Novo Nordisk itself. The manufacturer price guide does not carry one.</td>
-        </tr>
-        <tr>
-          <td>Wegovy tablets</td>
-          <td>List price, no program</td>
-          <td>any</td>
-          <td class="num">$1,349</td>
-          <td>Re-checked 2026-10-28: novocare.com was read directly and states no list price for the oral product. TrumpRx (read 2026-10-28 at trumprx.gov/p/wegovy-pill) displays &quot;Original Price $1,349.02&quot; beside the offer, but the platform does not label that figure a list price, so it is not promoted.</td>
-          <td>A list price for the oral product from a Novo Nordisk pricing source. The federal platform shows a reference price but does not label it as a list price.</td>
-        </tr>
-        <tr>
-          <td>Mounjaro</td>
-          <td>Manufacturer savings card</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Mounjaro price-disclosure page was read directly and states &quot;Patients with Medicaid, Medicare, Medigap, DoD, VA, TRICARE®/CHAMPUS, or any state patient or pharmaceutical assistance program are not eligible for the Mounjaro Savings Program.&quot; The page publishes no copay figure at all, so the value stays null.</td>
-          <td>The Mounjaro Savings Card copay figure, from the savings card terms themselves.</td>
-        </tr>
-        <tr>
-          <td>Foundayo</td>
-          <td>Manufacturer savings card</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Foundayo price-disclosure page was read directly and states &quot;If you have commercial drug insurance with coverage for Foundayo, you may be eligible to pay as little as $25 for a 1-month, 2-month, or 3-month prescription fill of Foundayo. Governmental beneficiaries excluded.&quot; The figure is a bound, so the value stays null.</td>
-          <td>A single copay figure. The manufacturer publishes a bound with a monthly and annual savings cap.</td>
-        </tr>
-        <tr>
-          <td>Zepbound</td>
-          <td>Patient assistance program</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Lilly Cares pages were read directly. The programme publishes its income limits, at 300%, 400% or 500% of the 2026 federal poverty guidelines depending on the medication group, and it lists the products in each group. The published groups do not include this medication, so this programme does not cover it. Nothing about the programme is published that would confirm a figure for this medicine, so the row stays null.</td>
-          <td>A patient assistance programme that covers this medicine, and its income threshold and coverage conditions, read from that programme.</td>
-        </tr>
-        <tr>
-          <td>Zepbound</td>
-          <td>Medicare Part D</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
-          <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
-        </tr>
-        <tr>
-          <td>Wegovy</td>
-          <td>Patient assistance program</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Novo Nordisk Patient Assistance Program page was read directly. It states the income limits: an uninsured patient on Ozempic must have household income at or below 200% of the federal poverty level, and an uninsured patient on any other medicine at or below 400%. It states that you must have Medicare or no insurance, that private or commercial insurance makes you ineligible, and that you must not be enrolled in Medicaid, Medicare Extra Help or VA benefits. It gives no price, because the medicine is free to a qualifying applicant, so the row stays null. The host previously cited for this row, novonordiskpap.com, does not resolve; this programme page is where the terms now live.</td>
-          <td>A price for the medicine, or the list of medicines still covered by the programme for 2026, which the page links but does not reproduce.</td>
-        </tr>
-        <tr>
-          <td>Wegovy</td>
-          <td>Medicare Part D</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
-          <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
-        </tr>
-        <tr>
-          <td>Ozempic</td>
-          <td>Patient assistance program</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Novo Nordisk Patient Assistance Program page was read directly. It states the income limits: an uninsured patient on Ozempic must have household income at or below 200% of the federal poverty level, and an uninsured patient on any other medicine at or below 400%. It states that you must have Medicare or no insurance, that private or commercial insurance makes you ineligible, and that you must not be enrolled in Medicaid, Medicare Extra Help or VA benefits. It gives no price, because the medicine is free to a qualifying applicant, so the row stays null. The host previously cited for this row, novonordiskpap.com, does not resolve; this programme page is where the terms now live.</td>
-          <td>A price for the medicine, or the list of medicines still covered by the programme for 2026, which the page links but does not reproduce.</td>
-        </tr>
-        <tr>
-          <td>Ozempic</td>
-          <td>Medicare Part D</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
-          <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
-        </tr>
-        <tr>
-          <td>Mounjaro</td>
-          <td>Patient assistance program</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Lilly Cares pages were read directly. The programme publishes its income limits, at 300%, 400% or 500% of the 2026 federal poverty guidelines depending on the medication group, and it lists the products in each group. The published groups do not include this medication, so this programme does not cover it. Nothing about the programme is published that would confirm a figure for this medicine, so the row stays null.</td>
-          <td>A patient assistance programme that covers this medicine, and its income threshold and coverage conditions, read from that programme.</td>
-        </tr>
-        <tr>
-          <td>Mounjaro</td>
-          <td>Medicare Part D</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
-          <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
-        </tr>
-        <tr>
-          <td>Wegovy tablets</td>
-          <td>Patient assistance program</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Novo Nordisk Patient Assistance Program page was read directly. It states the income limits: an uninsured patient on Ozempic must have household income at or below 200% of the federal poverty level, and an uninsured patient on any other medicine at or below 400%. It states that you must have Medicare or no insurance, that private or commercial insurance makes you ineligible, and that you must not be enrolled in Medicaid, Medicare Extra Help or VA benefits. It gives no price, because the medicine is free to a qualifying applicant, so the row stays null. The host previously cited for this row, novonordiskpap.com, does not resolve; this programme page is where the terms now live.</td>
-          <td>A price for the medicine, or the list of medicines still covered by the programme for 2026, which the page links but does not reproduce.</td>
-        </tr>
-        <tr>
-          <td>Wegovy tablets</td>
-          <td>Medicare Part D</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
-          <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
-        </tr>
-        <tr>
-          <td>Foundayo</td>
-          <td>Patient assistance program</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-29: the Lilly Cares pages were read directly. The programme publishes its income limits, at 300%, 400% or 500% of the 2026 federal poverty guidelines depending on the medication group, and it lists the products in each group. The published groups do not include this medication, so this programme does not cover it. Nothing about the programme is published that would confirm a figure for this medicine, so the row stays null.</td>
-          <td>A patient assistance programme that covers this medicine, and its income threshold and coverage conditions, read from that programme.</td>
-        </tr>
-        <tr>
-          <td>Foundayo</td>
-          <td>Medicare Part D</td>
-          <td>any</td>
-          <td class="num">none</td>
-          <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
-          <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
-        </tr>
-      </tbody>
-    </table>
+      <div class="table-scroll">
+        <table>
+          <caption>Foundayo (orforglipron) tracked monthly pathways as of 2026-12-14 (part 2 of 2)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Medication</th>
+              <th scope="col">Pathway</th>
+              <th scope="col">Dose or tier</th>
+              <th scope="col">Monthly</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Source type</th>
+              <th scope="col">Verified</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>Foundayo</td>
+              <td>Medicare Part D</td>
+              <td>any</td>
+              <td class="num">Not verified</td>
+              <td><span class="pill pill--unverified">Not verified</span></td>
+              <td><span class="pill pill--primary">Primary, government</span></td>
+              <td class="num">2026-12-14</td>
+              <td><a href="https://www.medicare.gov/drug-coverage-part-d" rel="noopener nofollow" target="_blank">Open <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 4.5H19.5V10.5"/><line x1="19.5" y1="4.5" x2="11.5" y2="12.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></svg></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
   </div>
 
-  <h2>Corrections</h2>
-  <p>
-    If a figure here is wrong, it is worth more to us to know than to look right. Every
-    change we make is logged with its date and source on the
-    <a href="/changelog/">price changelog</a>, including corrections.
-  </p>
+  <section id="unverified-candidates-overview">
+    <h2>What our research located but could not confirm</h2>
+    <p>
+      For full transparency, the tables below list all 21
+      unverified or conflicting pathway rows together with the exact provenance held
+      and what a primary-source confirmation would require. None of these candidate
+      figures is published as a price in the interactive tool or medication tables,
+      and each remains withheld until confirmed directly.
+    </p>
+  </section>
+  <div class="evidence-tables">
+    
+    <div class="table-scroll">
+      <table>
+        <caption>Unverified and conflicting GLP-1 candidate figures withheld from publication (part 1 of 3)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Medication</th>
+            <th scope="col">Pathway</th>
+            <th scope="col">Tier</th>
+            <th scope="col">Figure located</th>
+            <th scope="col">What we hold</th>
+            <th scope="col">What would confirm it</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>Zepbound</td>
+            <td>Manufacturer savings card</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Zepbound savings card terms were read directly and state three separate figures, each as a bound rather than a price. With commercial insurance that covers the single-dose pen: &quot;pay as little as $25 for a 1-month, 2-month, or 3-month prescription fill&quot;, capped at $100 a month and $1,300 a year. With commercial insurance that does NOT cover the pen: &quot;pay as low as $499&quot;. For the KwikPen where insurance does not cover it: $299 at 2.5 mg, $399 at 5 mg, $449 at 7.5 mg, and $449 at 10, 12.5 and 15 mg, each capped by a stated maximum monthly saving. Every one of those is &quot;as little as&quot; or &quot;as low as&quot;, so none of them is a price and the value stays null. The card also states that it expires and savings end on 12/31/2026.</td>
+            <td>A single copay figure. The manufacturer publishes a set of bounds, each with its own monthly savings cap and its own coverage condition, and a bound is not a price.</td>
+          </tr>
+          <tr>
+            <td>Zepbound</td>
+            <td>List price, no program</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: pricinginfo.lilly.com was read directly and states the list price (WAC) of Zepbound as &quot;$499 - $1,086.37 per fill&quot;, with the wholesale acquisition cost accessed from AnalySource on January 1, 2026. That single authoritative statement supersedes the four circulating figures previously recorded here (1086, 1059, 1059.87, 1087), which were never reconciled. The statement is a range, so no single price can be published and the row stays null.</td>
+            <td>A per-dose list price from the manufacturer. The disclosure page publishes a range for the product line and does not map each end of the range to a dose.</td>
+          </tr>
+          <tr>
+            <td>Wegovy</td>
+            <td>Manufacturer savings card</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Direct read of novocare.com on 2026-10-28 confirms the insured offer as a bound, not a price: &quot;Pay as little as $25, subject to a maximum savings of $100/month. Government beneficiaries excluded. One month is defined as 1 box of 4 pens of Wegovy® and 1 bottle of 30 tablets of Wegovy®.&quot; Value stays null because a bound is not a price.</td>
+            <td>A single copay figure from the manufacturer terms. The offer is expressed as a bound with a maximum monthly saving, so no single price is defensible.</td>
+          </tr>
+          <tr>
+            <td>Wegovy</td>
+            <td>List price, no program</td>
+            <td>any</td>
+            <td class="num">$1,349</td>
+            <td>Re-checked 2026-10-28: novocare.com was read directly and states no list price for this product. TrumpRx (read 2026-10-28 at trumprx.gov/p/wegovy) displays &quot;Original Price $1,349.02&quot; beside the offer, but the platform does not label that figure a list price, so it is not promoted and no manufacturer list price is adopted.</td>
+            <td>A list price from a Novo Nordisk source. The federal platform shows a reference price but does not label it as a list price.</td>
+          </tr>
+          <tr>
+            <td>Ozempic</td>
+            <td>Manufacturer savings card</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-read 2026-10-28 on ozempic.com/savings-and-resources/save-on-ozempic.html, read directly: &quot;Pay as little as $25, subject to a maximum savings of $100/month. Eligibility and restrictions apply. Government beneficiaries excluded.&quot; and &quot;Commercially insured patients with Ozempic® coverage can pay as little as $25/month, saving up to $100/month for up to 48 months&quot;. Value stays null because &quot;as little as&quot; is a bound, not a price.</td>
+            <td>A single copay figure from the manufacturer terms. The offer is expressed as a bound with a maximum monthly saving, so no single price is defensible.</td>
+          </tr>
+          <tr>
+            <td>Ozempic</td>
+            <td>List price, no program</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: Novo Nordisk publishes its own Ozempic price guide, and it was read. It publishes the self-pay and savings prices and says nothing about a list price or a wholesale acquisition cost, so the two circulating figures are still unreconciled and no value is adopted. For the record, the federal platform states in its own payload that its &quot;Original Price&quot; represents the wholesale acquisition cost, and it shows $1,027.51 beside the Ozempic offer, but that is a platform display and not a disclosure by the manufacturer.</td>
+            <td>A list price published by Novo Nordisk itself. The manufacturer price guide does not carry one.</td>
+          </tr>
+          <tr>
+            <td>Wegovy tablets</td>
+            <td>List price, no program</td>
+            <td>any</td>
+            <td class="num">$1,349</td>
+            <td>Re-checked 2026-10-28: novocare.com was read directly and states no list price for the oral product. TrumpRx (read 2026-10-28 at trumprx.gov/p/wegovy-pill) displays &quot;Original Price $1,349.02&quot; beside the offer, but the platform does not label that figure a list price, so it is not promoted.</td>
+            <td>A list price for the oral product from a Novo Nordisk pricing source. The federal platform shows a reference price but does not label it as a list price.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
+    <div class="table-scroll">
+      <table>
+        <caption>Unverified and conflicting GLP-1 candidate figures withheld from publication (part 2 of 3)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Medication</th>
+            <th scope="col">Pathway</th>
+            <th scope="col">Tier</th>
+            <th scope="col">Figure located</th>
+            <th scope="col">What we hold</th>
+            <th scope="col">What would confirm it</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>Mounjaro</td>
+            <td>Manufacturer savings card</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Mounjaro price-disclosure page was read directly and states &quot;Patients with Medicaid, Medicare, Medigap, DoD, VA, TRICARE®/CHAMPUS, or any state patient or pharmaceutical assistance program are not eligible for the Mounjaro Savings Program.&quot; The page publishes no copay figure at all, so the value stays null.</td>
+            <td>The Mounjaro Savings Card copay figure, from the savings card terms themselves.</td>
+          </tr>
+          <tr>
+            <td>Foundayo</td>
+            <td>Manufacturer savings card</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Foundayo price-disclosure page was read directly and states &quot;If you have commercial drug insurance with coverage for Foundayo, you may be eligible to pay as little as $25 for a 1-month, 2-month, or 3-month prescription fill of Foundayo. Governmental beneficiaries excluded.&quot; The figure is a bound, so the value stays null.</td>
+            <td>A single copay figure. The manufacturer publishes a bound with a monthly and annual savings cap.</td>
+          </tr>
+          <tr>
+            <td>Zepbound</td>
+            <td>Patient assistance program</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Lilly Cares pages were read directly. The programme publishes its income limits, at 300%, 400% or 500% of the 2026 federal poverty guidelines depending on the medication group, and it lists the products in each group. The published groups do not include this medication, so this programme does not cover it. Nothing about the programme is published that would confirm a figure for this medicine, so the row stays null.</td>
+            <td>A patient assistance programme that covers this medicine, and its income threshold and coverage conditions, read from that programme.</td>
+          </tr>
+          <tr>
+            <td>Zepbound</td>
+            <td>Medicare Part D</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
+            <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
+          </tr>
+          <tr>
+            <td>Wegovy</td>
+            <td>Patient assistance program</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Novo Nordisk Patient Assistance Program page was read directly. It states the income limits: an uninsured patient on Ozempic must have household income at or below 200% of the federal poverty level, and an uninsured patient on any other medicine at or below 400%. It states that you must have Medicare or no insurance, that private or commercial insurance makes you ineligible, and that you must not be enrolled in Medicaid, Medicare Extra Help or VA benefits. It gives no price, because the medicine is free to a qualifying applicant, so the row stays null. The host previously cited for this row, novonordiskpap.com, does not resolve; this programme page is where the terms now live.</td>
+            <td>A price for the medicine, or the list of medicines still covered by the programme for 2026, which the page links but does not reproduce.</td>
+          </tr>
+          <tr>
+            <td>Wegovy</td>
+            <td>Medicare Part D</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
+            <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
+          </tr>
+          <tr>
+            <td>Ozempic</td>
+            <td>Patient assistance program</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Novo Nordisk Patient Assistance Program page was read directly. It states the income limits: an uninsured patient on Ozempic must have household income at or below 200% of the federal poverty level, and an uninsured patient on any other medicine at or below 400%. It states that you must have Medicare or no insurance, that private or commercial insurance makes you ineligible, and that you must not be enrolled in Medicaid, Medicare Extra Help or VA benefits. It gives no price, because the medicine is free to a qualifying applicant, so the row stays null. The host previously cited for this row, novonordiskpap.com, does not resolve; this programme page is where the terms now live.</td>
+            <td>A price for the medicine, or the list of medicines still covered by the programme for 2026, which the page links but does not reproduce.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Unverified and conflicting GLP-1 candidate figures withheld from publication (part 3 of 3)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Medication</th>
+            <th scope="col">Pathway</th>
+            <th scope="col">Tier</th>
+            <th scope="col">Figure located</th>
+            <th scope="col">What we hold</th>
+            <th scope="col">What would confirm it</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>Ozempic</td>
+            <td>Medicare Part D</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
+            <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
+          </tr>
+          <tr>
+            <td>Mounjaro</td>
+            <td>Patient assistance program</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Lilly Cares pages were read directly. The programme publishes its income limits, at 300%, 400% or 500% of the 2026 federal poverty guidelines depending on the medication group, and it lists the products in each group. The published groups do not include this medication, so this programme does not cover it. Nothing about the programme is published that would confirm a figure for this medicine, so the row stays null.</td>
+            <td>A patient assistance programme that covers this medicine, and its income threshold and coverage conditions, read from that programme.</td>
+          </tr>
+          <tr>
+            <td>Mounjaro</td>
+            <td>Medicare Part D</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
+            <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
+          </tr>
+          <tr>
+            <td>Wegovy tablets</td>
+            <td>Patient assistance program</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Novo Nordisk Patient Assistance Program page was read directly. It states the income limits: an uninsured patient on Ozempic must have household income at or below 200% of the federal poverty level, and an uninsured patient on any other medicine at or below 400%. It states that you must have Medicare or no insurance, that private or commercial insurance makes you ineligible, and that you must not be enrolled in Medicaid, Medicare Extra Help or VA benefits. It gives no price, because the medicine is free to a qualifying applicant, so the row stays null. The host previously cited for this row, novonordiskpap.com, does not resolve; this programme page is where the terms now live.</td>
+            <td>A price for the medicine, or the list of medicines still covered by the programme for 2026, which the page links but does not reproduce.</td>
+          </tr>
+          <tr>
+            <td>Wegovy tablets</td>
+            <td>Medicare Part D</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
+            <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
+          </tr>
+          <tr>
+            <td>Foundayo</td>
+            <td>Patient assistance program</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-29: the Lilly Cares pages were read directly. The programme publishes its income limits, at 300%, 400% or 500% of the 2026 federal poverty guidelines depending on the medication group, and it lists the products in each group. The published groups do not include this medication, so this programme does not cover it. Nothing about the programme is published that would confirm a figure for this medicine, so the row stays null.</td>
+            <td>A patient assistance programme that covers this medicine, and its income threshold and coverage conditions, read from that programme.</td>
+          </tr>
+          <tr>
+            <td>Foundayo</td>
+            <td>Medicare Part D</td>
+            <td>any</td>
+            <td class="num">none</td>
+            <td>Re-checked 2026-10-28: medicare.gov/drug-coverage-part-d was read directly (it redirects to /health-drug-plans/part-d). It confirms that Part D coverage is provided by insurance companies and that plans decide which drugs are covered, and it introduces the Medicare Prescription Payment Plan. It publishes no price for these medicines, so no value is adopted.</td>
+            <td>Not a figure this site can ever publish. The useful additions are the current annual out-of-pocket cap and whether the monthly payment-smoothing programme applies, both from CMS.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section id="methodology-corrections">
+    <h2>Corrections and public audit trail</h2>
+    <p>
+      If any primary-source figure or regulatory parameter on GLP-1 Price Check is
+      outdated or inaccurate, submit the official manufacturer or federal government
+      URL through our <a href="/contact/">contact and corrections page</a>. Every
+      verified update and correction is logged publicly with its source and date on
+      the <a href="/changelog/">price changelog</a>.
+    </p>
+  </section>
+
+</article>
 </main>
 
 <footer class="site-footer">
@@ -1259,7 +1515,7 @@
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>
     </ul>
-    <p>Pricing data as of <time datetime="2026-10-29">2026-10-29</time>.</p>
+    <p>Pricing data as of <time datetime="2026-12-14">2026-12-14</time>.</p>
   </div>
 </footer>
 

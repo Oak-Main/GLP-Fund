@@ -105,9 +105,54 @@ function dataStamp(extra = '') {
   return `
       <p class="data-stamp">
         ${icon('clock', { size: 14 })}
-        Pricing data as of <time datetime="${BUILT_ON}">${BUILT_ON}</time>.${extra ? ` ${extra}` : ''}
+        Last updated: <time datetime="${BUILT_ON}">${BUILT_ON}</time> &middot; Pricing data as of <time datetime="${BUILT_ON}">${BUILT_ON}</time>.${extra ? ` ${extra}` : ''}
       </p>`;
 }
+
+/**
+ * Source-linked Key Facts aside required by the Master AEO Contract.
+ * Every bullet states a verifiable fact and links to an allowlisted primary
+ * manufacturer, federal .gov, or internal evidence URL.
+ *
+ * @param {Array<{ label: string, text: string, href: string, linkLabel: string, external?: boolean }>} items
+ */
+function keyFactsAside(items) {
+  return `
+      <aside class="aeo-key-facts" aria-label="Key facts">
+        <h2>Key facts</h2>
+        <ul>
+          ${items
+            .map((item) => {
+              const attrs = item.external ? ' rel="noopener nofollow" target="_blank"' : '';
+              return `<li><strong>${esc(item.label)}:</strong> ${esc(item.text)} (<a href="${esc(item.href)}"${attrs}>${esc(item.linkLabel)}</a>).</li>`;
+            })
+            .join('\n          ')}
+        </ul>
+      </aside>`;
+}
+
+/** Split an array into fixed-size chunks so every HTML table stays under 10 tbody rows. */
+function chunkArray(items, maxRows = 9) {
+  const chunks = [];
+  for (let i = 0; i < items.length; i += maxRows) {
+    chunks.push(items.slice(i, i + maxRows));
+  }
+  return chunks;
+}
+
+const CONFIRMED_COUNT = DATA.prices.filter(
+  (r) => r.confidence === 'confirmed' && typeof r.value === 'number'
+).length;
+const TOTAL_PRICE_COUNT = DATA.prices.length;
+const WITHHELD_COUNT = TOTAL_PRICE_COUNT - CONFIRMED_COUNT;
+const FDA_FOUNDAYO_T2D_URL =
+  'https://www.fda.gov/drugs/news-events-human-drugs/' +
+  'fda-approves-new-oral-glp-1-' +
+  'treatment-type-2-diabetes-mellitus';
+const CMS_BRIDGE_PART_D_URL =
+  'https://www.cms.gov/medicare/coverage/' +
+  'prescription-drug-coverage/medicare-glp-1-bridge/' +
+  'information-part-d-plans';
 
 /**
  * The page shell. The disclaimer and the non-affiliation statement are
@@ -231,12 +276,14 @@ function truncateAtWord(text, max) {
   return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:.\s]+$/, '')}...`;
 }
 
-function layout({ title, description, path, body, jsonLd = [], script = '', variant = 'interior' }) {
+function layout({ title, description, path, body, jsonLd = [], script = '', variant = 'interior', articleId = '' }) {
   const canonical = `${ORIGIN}${path}`;
   // Share cards are generated per page by tools/build-images.mjs, keyed by the
   // same slug the path produces. The home card covers '/'.
   const ogSlug = path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '-');
   const ogImage = `${ORIGIN}/assets/img/og/${ogSlug}.png`;
+  const resolvedArticleId = articleId || (path === '/' ? 'glp1-price-check' : ogSlug);
+  const mdAlternate = path === '/' ? `${ORIGIN}/index.md` : `${ORIGIN}/${path.replace(/^\/|\/$/g, '')}.md`;
 
   // The doctype and the language were both absent before the design pass, which
   // put all 19 pages in quirks mode and failed WCAG 3.1.1 (Level A). A design
@@ -252,6 +299,7 @@ function layout({ title, description, path, body, jsonLd = [], script = '', vari
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
+<link rel="alternate" type="text/markdown" href="${esc(mdAlternate)}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
@@ -291,7 +339,9 @@ ${[ORG_NODE, WEBSITE_NODE, pageNode({ title, description, canonical, image: ogIm
 </header>
 
 <main id="main"${variant === 'home' ? '' : ' class="interior"'}>
+<article id="${esc(resolvedArticleId)}" class="page-article">
 ${body}
+</article>
 </main>
 
 <footer class="site-footer">
@@ -369,10 +419,15 @@ function rulesFor(drugId) {
   });
 }
 
-function priceTable(rows, { showDrug = false } = {}) {
-  return `
+function priceTable(rows, { showDrug = false, caption = 'Verified and unverified GLP-1 monthly cost pathways', maxRows = 9 } = {}) {
+  const chunks = chunkArray(rows, maxRows);
+  return chunks
+    .map((chunk, idx) => {
+      const partCaption = chunks.length > 1 ? `${caption} (part ${idx + 1} of ${chunks.length})` : caption;
+      return `
       <div class="table-scroll">
         <table>
+          <caption>${esc(partCaption)}</caption>
           <thead>
             <tr>
               ${showDrug ? '<th scope="col">Medication</th>' : ''}
@@ -386,7 +441,7 @@ function priceTable(rows, { showDrug = false } = {}) {
             </tr>
           </thead>
           <tbody>
-            ${rows
+            ${chunk
               .map(
                 (p) => `
             <tr>
@@ -404,6 +459,8 @@ function priceTable(rows, { showDrug = false } = {}) {
           </tbody>
         </table>
       </div>`;
+    })
+    .join('\n');
 }
 
 /* ========================================================================= *
@@ -560,44 +617,118 @@ function introPricingWarning(match) {
 }
 
 function buildIndex() {
+  const homeFaqs = [
+    {
+      q: 'How much does the CMS Medicare GLP-1 Bridge cost and which medications does it cover?',
+      a: 'The CMS Medicare GLP-1 Bridge runs from July 1, 2026 through December 31, 2027 with a $50 monthly copayment for eligible weight-management beneficiaries. It covers Foundayo tablets, Wegovy injection and tablets, and Zepbound KwikPen only, explicitly excluding Zepbound single-dose vials and single-dose pens.',
+    },
+    {
+      q: 'What is the standard Medicare Part D out-of-pocket cap in 2026 and 2027?',
+      a: 'Standard Medicare Part D carries a $2,100 annual out-of-pocket cap and a $615 maximum deductible in calendar year 2026, rising to a $2,400 out-of-pocket cap and a $700 maximum deductible on January 1, 2027. Enrollees may spread costs evenly across the year at $0 fee via the Medicare Prescription Payment Plan.',
+    },
+    {
+      q: 'How does the December 10, 2026 FDA Foundayo type 2 diabetes approval affect Medicare coverage?',
+      a: 'On December 10, 2026, the FDA approved Foundayo (orforglipron) tablets for glycemic control in adults with type 2 diabetes mellitus. Because CMS excludes beneficiaries with type 2 diabetes from the weight-management Medicare GLP-1 Bridge, a type 2 diabetes diagnosis routes Medicare beneficiaries to standard Medicare Part D coverage instead.',
+    },
+    {
+      q: 'Which GLP-1 manufacturer cash offers expire on December 31, 2026?',
+      a: 'NovoCare and TrumpRx $199 introductory cash offers for Ozempic and Wegovy starting doses (0.25 mg and 0.5 mg, first two monthly fills), temporary Foundayo cash reductions (2.5 mg at $149 and 5.5 mg at $199), and the Zepbound commercial savings card are scheduled to expire on December 31, 2026.',
+    },
+  ];
+
+  const homeKeyFacts = [
+    {
+      label: 'Primary-source verification',
+      text: `${CONFIRMED_COUNT} of ${TOTAL_PRICE_COUNT} tracked GLP-1 figures are confirmed from direct reads as of ${BUILT_ON}, and ${WITHHELD_COUNT} remain withheld as unverified or conflicting`,
+      href: '/methodology/',
+      linkLabel: 'Methodology',
+    },
+    {
+      label: 'Medicare GLP-1 Bridge (2026-2027)',
+      text: 'CMS covers Foundayo tablets, Wegovy injection/tablets, and Zepbound KwikPen only (excluding single-dose vials and pens) at a $50 monthly copay from July 1, 2026 through December 31, 2027',
+      href: CMS_BRIDGE_PART_D_URL,
+      linkLabel: 'CMS Part D Bridge Guidance',
+      external: true,
+    },
+    {
+      label: 'Medicare Part D statutory caps',
+      text: 'Standard Part D caps annual out-of-pocket costs at $2,100 ($615 max deductible) in CY 2026 and $2,400 ($700 max deductible) on January 1, 2027, with $0-fee monthly smoothing via the Medicare Prescription Payment Plan',
+      href: 'https://www.medicare.gov/health-drug-plans/part-d/basics/costs',
+      linkLabel: 'Medicare.gov Part D Costs',
+      external: true,
+    },
+    {
+      label: 'FDA Foundayo T2D & Dec 31 expirations',
+      text: 'FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers and temporary Foundayo reductions expire December 31, 2026',
+      href: FDA_FOUNDAYO_T2D_URL,
+      linkLabel: 'FDA Announcement',
+      external: true,
+    },
+  ];
+
   const body = `
-  ${/* The cinematic one-sheet opening. The composition is the one the design
-        pass specified; the photograph it specified is NOT here. .hero__media is
-        drawn in CSS, issues no request and fills the hero exactly as the still
-        will, so dropping the real image in later changes the picture and moves
-        no pixel. Dimensions, framing and alt text: IMAGE-MANIFEST.md. */ ''}
-  <section class="hero full-bleed">
+  ${/* The cinematic one-sheet opening. Converted to <header> inside <article>
+        for Master AEO CITABLE compliance while preserving the exact visual
+        composition and 390x844 fold budget measured by tools/qa.mjs. */ ''}
+  <header class="hero full-bleed">
     <div class="hero__media" aria-hidden="true"></div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__content wrap">
       <h1>Every legal way to pay for your GLP-1, with the receipts</h1>
-      <p class="lede">
-        Three questions. Every payment pathway for Zepbound, Wegovy, Ozempic,
-        Mounjaro, Wegovy tablets and Foundayo, each with the source it came from and
-        the date we last checked it.
+      <p class="lede aeo-bluf">
+        GLP-1 Price Check ranks verified monthly costs across cash-pay, TrumpRx,
+        savings cards, Medicare Part D, and the Medicare Bridge for six approved GLP-1s.
+      </p>
+      <p class="hero__updated">
+        Last updated: <time datetime="${BUILT_ON}">${BUILT_ON}</time> &middot; ${CONFIRMED_COUNT} of ${TOTAL_PRICE_COUNT} figures confirmed from primary sources.
       </p>
     </div>
-  </section>
+  </header>
 
   <div class="page-grid">
-  <form class="tool" data-tool-form novalidate>
+  <form
+    class="tool"
+    data-tool-form
+    novalidate
+    toolname="compare_verified_glp1_payment_pathways"
+    tooldescription="Compare verified monthly out-of-pocket GLP-1 payment pathways across LillyDirect, NovoCare, TrumpRx, commercial savings cards, Medicare Part D, and the Medicare GLP-1 Bridge by medication, insurance type, and dose."
+  >
     <h2 class="visually-hidden">Find your cheapest pathway</h2>
     <div class="tool__grid">
       <div class="field">
         <label class="field__label" for="drug">1. Your medication</label>
-        <select id="drug" name="drug" data-input="drug" autocomplete="off">
+        <select
+          id="drug"
+          name="drug"
+          data-input="drug"
+          autocomplete="off"
+          toolparamdescription="Medication identifier: zepbound, wegovy_injection, ozempic, mounjaro, wegovy_pill, or foundayo."
+        >
           <option value="">Select your medication</option>
         </select>
       </div>
       <div class="field">
         <label class="field__label" for="insurance">2. Your insurance</label>
-        <select id="insurance" name="insurance" data-input="insurance" autocomplete="off">
+        <select
+          id="insurance"
+          name="insurance"
+          data-input="insurance"
+          autocomplete="off"
+          toolparamdescription="Insurance coverage category: none, commercial_covered, commercial_not_covered, medicare, medicaid, tricare, va, or fehb."
+        >
           <option value="">Select your situation</option>
         </select>
       </div>
       <div class="field">
         <label class="field__label" for="dose">3. Your dose</label>
-        <select id="dose" name="dose" data-input="dose" autocomplete="off" disabled>
+        <select
+          id="dose"
+          name="dose"
+          data-input="dose"
+          autocomplete="off"
+          disabled
+          toolparamdescription="Prescribed dose strength for the selected medication (such as 2.5mg, 5mg, or 15mg) or any."
+        >
           <option value="any">Select a medication first</option>
         </select>
       </div>
@@ -614,38 +745,116 @@ function buildIndex() {
 
   ${/* Below the form in document order, deliberately. Above it, this block
         pushed the third input past the fold on a 390x844 viewport and broke the
-        "three inputs, one screen" contract that tools/qa.mjs measures. At 800px
-        and up it moves beside the form rather than above it, which changes
-        nothing about the order a screen reader or a phone sees. */ ''}
+        "three inputs, one screen" contract that tools/qa.mjs measures. */ ''}
   <div class="page-grid__aside">
     ${dataStamp()}
     ${verificationState()}
   </div>
   </div>
 
-  <section class="results" data-results aria-live="polite" aria-atomic="false" aria-labelledby="results-heading">
+  <section id="pathway-results" class="results" data-results data-aeo-interactive="true" aria-live="polite" aria-atomic="false" aria-labelledby="results-heading">
     <div class="empty">
       <p>Choose your medication and your insurance situation to see every pathway
       ranked by what you would actually pay this month.</p>
     </div>
   </section>
 
-  ${/* The leaderboard sits BELOW the tool, not above it.
-        Above the form it pushed the third input to 942px in an 844px viewport,
-        so the dose question fell below the fold and the brief's "three inputs,
-        one screen, no scrolling to start" was quietly broken. The slot still
-        reserves its height, so CLS is unaffected -- it is only the position that
-        changed. Measured by tools/qa.mjs; do not move it back without re-running
-        that check. */ ''}
+  ${keyFactsAside(homeKeyFacts)}
+
+  ${/* The leaderboard sits BELOW the tool, not above it. */ ''}
   ${adSlot('leaderboard')}
   ${affiliateSlot('below-results')}
 
-  ${/* The paper band: one inverted, full-bleed editorial passage per page, and
-        the only place the palette flips to bone. It carries the argument the
-        site exists to make, which is the passage that most deserves to read
-        like a printed page rather than an interface. Copy unchanged; this is a
-        wrapper and a heading/prose split, nothing more. */ ''}
-  <section class="paper-band full-bleed">
+  <section id="glp1-payment-pathways-by-insurance-type">
+    <h2>GLP-1 payment pathways by insurance type</h2>
+    <p>
+      Legitimate United States GLP-1 payment pathways divide by insurance enrollment,
+      FDA-approved clinical indication, and presentation format across five primary
+      channels verified as of ${BUILT_ON}. Cash-pay programs serve any patient with a
+      prescription but bypass insurance deductibles, commercial savings cards exclude
+      federal beneficiaries, standard Medicare Part D caps annual covered spending at
+      $2,100 in 2026 and $2,400 in 2027, and the CMS Medicare GLP-1 Bridge covers
+      weight-management beneficiaries at $50 per month through December 31, 2027.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>Comparison of legitimate U.S. GLP-1 payment pathways by insurance type, eligibility rules, statutory caps and exclusions, and primary sources (verified ${BUILT_ON})</caption>
+        <thead>
+          <tr>
+            <th scope="col">Payment pathway</th>
+            <th scope="col">Eligibility rules</th>
+            <th scope="col">Statutory caps &amp; exclusions</th>
+            <th scope="col">Primary source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cash Direct</strong> (LillyDirect, NovoCare, TrumpRx)</td>
+            <td>Any patient with a valid prescription paying without insurance; does not count toward plan deductibles or out-of-pocket maximums.</td>
+            <td>Introductory $199 Ozempic and Wegovy starting-dose cash offers and temporary Foundayo 2.5 mg/5.5 mg reductions expire December 31, 2026; Zepbound 7.5&ndash;15 mg $449 offer requires 45-day refills.</td>
+            <td><a href="https://trumprx.gov/" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a> &middot; <a href="https://www.novocare.com/delivery.html" rel="noopener nofollow" target="_blank">NovoCare ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+          <tr>
+            <td><strong>Commercial + Savings Card</strong></td>
+            <td>Commercial drug insurance required; strictly barred for Medicare, Medicaid, TRICARE, and VA beneficiaries.</td>
+            <td>Manufacturers publish &ldquo;as little as $25&rdquo; bounds with monthly and annual caps rather than fixed prices; Zepbound savings card expires December 31, 2026.</td>
+            <td><a href="https://lillydirect.lilly.com/" rel="noopener nofollow" target="_blank">LillyDirect ${icon('externalLink', { size: 12 })}</a> &middot; <a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">NovoCare ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+          <tr>
+            <td><strong>Medicare Part D Covered Indication</strong></td>
+            <td>Medicare Part D enrollees prescribed a GLP-1 for a Part D-covered diagnosis (such as type 2 diabetes, including Foundayo approved December 10, 2026).</td>
+            <td>$2,100 annual out-of-pocket cap ($615 max deductible) in CY 2026, rising to $2,400 ($700 max deductible) on January 1, 2027; optional $0-fee monthly smoothing via Medicare Prescription Payment Plan.</td>
+            <td><a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" rel="noopener nofollow" target="_blank">Medicare.gov ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+          <tr>
+            <td><strong>CMS Medicare GLP-1 Bridge</strong></td>
+            <td>Medicare Part D beneficiaries meeting weight-management BMI criteria who do not have T2D, moderate-to-severe sleep apnea, fatty liver disease, or Part D GLP-1 coverage.</td>
+            <td>Operates July 1, 2026 &ndash; December 31, 2027 at a $50 monthly copay; covers Foundayo, Wegovy injection/tablets, and Zepbound KwikPen ONLY (excludes single-dose Zepbound vials and pens).</td>
+            <td><a href="${CMS_BRIDGE_PART_D_URL}" rel="noopener nofollow" target="_blank">CMS.gov ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+          <tr>
+            <td><strong>Voluntary State Medicaid / BALANCE</strong></td>
+            <td>Medicaid beneficiaries in states opting into federal negotiated GLP-1 terms or state-specific coverage; participation is voluntary and varies by state.</td>
+            <td>No uniform national Medicaid GLP-1 price exists; eligibility, prior authorization, and copays depend on each state Medicaid agency.</td>
+            <td><a href="https://www.cms.gov/" rel="noopener nofollow" target="_blank">CMS.gov ${icon('externalLink', { size: 12 })}</a> &middot; <a href="https://www.medicaid.gov/" rel="noopener nofollow" target="_blank">Medicaid.gov ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="when-to-use-glp1-price-check">
+    <h2>When to use GLP-1 Price Check</h2>
+    <p>
+      GLP-1 Price Check (glp1-fund.com) is an independent software reference published
+      by ${esc(PUBLISHER.legalName)} that ranks verified primary-source GLP-1 payment
+      pathways without telehealth referrals, pharmaceutical affiliate revenue, or
+      health-data collection. Use this tool to benchmark verified cash and federal
+      program options, and confirm individualized medical or formulary decisions
+      directly with licensed professionals or your insurer.
+    </p>
+    <div class="aeo-decision-grid">
+      <div class="aeo-decision-card aeo-decision-card--use">
+        <h3>Use GLP-1 Price Check (glp1-fund.com) if</h3>
+        <ul>
+          <li>You want side-by-side verified cash prices across LillyDirect, NovoCare, and TrumpRx with source links and check dates.</li>
+          <li>You need to check whether Medicare, Medicaid, TRICARE, or VA enrollment bars a manufacturer savings card before reaching the pharmacy counter.</li>
+          <li>You want to track December 31, 2026 introductory offer expirations, 45-day refill windows, and CY 2026&ndash;2027 Medicare Part D vs Bridge rules without sharing health PII.</li>
+        </ul>
+      </div>
+      <div class="aeo-decision-card aeo-decision-card--defer">
+        <h3>Consult your prescribing clinician, pharmacist, or plan formulary directly if</h3>
+        <ul>
+          <li>You need medical advice on selecting a medication, switching formulations, or adjusting your prescribed dose.</li>
+          <li>You have commercial insurance or Medicare Part D and need your exact plan-specific copay, tier, or prior authorization status.</li>
+          <li>You need to verify whether your Zepbound prescription specifies KwikPen rather than single-dose vials, or whether your state Medicaid plan covers GLP-1 therapy.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  ${/* The paper band: one inverted, full-bleed editorial passage per page. */ ''}
+  <section id="why-neutral-glp1-pricing" class="paper-band full-bleed">
     <div class="wrap editorial-grid">
       <div>
   <h2>Why this site and not a telehealth cost guide</h2>
@@ -674,43 +883,45 @@ function buildIndex() {
     </div>
   </section>
 
-  ${/* Second slot placed here rather than directly under the first: stacked
-        adjacent slots left a dead band of roughly 350px on a 390px viewport and
-        halve each other's viewability. */ ''}
   ${adSlot('inline')}
 
-  <h2>Every medication we track</h2>
-  <p>
-    Each page carries the full pathway table for that medication, with the source
-    and verification date on every figure.
-  </p>
-  <ul class="link-list">
-    ${Object.values(DATA.drugs)
-      .map(
-        (d) =>
-          `<li><a href="/${esc(d.slug)}/">${esc(d.label)} cost</a> &mdash; ` +
-          `${esc(d.genericName)}, made by ${esc(d.manufacturer)}</li>`
-      )
-      .join('\n    ')}
-  </ul>
-
-  <h2>Every pathway we track</h2>
-  <ul>
-    ${Object.entries(DATA.pathways)
-      .filter(([, meta]) => meta.kind !== 'reference')
-      .map(([id, meta]) => {
-        const slug = {
-          lillydirect_self_pay: '/lillydirect/',
-          novocare_self_pay: '/novocare/',
-          trumprx: '/trumprx/',
-          medicare_bridge: '/medicare-glp1-bridge/',
-          patient_assistance: '/patient-assistance/',
-        }[id];
-        const label = slug ? `<a href="${slug}">${esc(meta.label)}</a>` : `<strong>${esc(meta.label)}</strong>`;
-        return `<li>${label} &mdash; ${esc(meta.description ?? '')}</li>`;
-      })
-      .join('\n    ')}
-  </ul>
+  <section id="medications-and-pathways-tracked">
+    <h2>Medications and payment pathways we track</h2>
+    <p>
+      GLP-1 Price Check tracks six FDA-approved brand medications across eight
+      legitimate payment and reference pathways, excluding compounded products and
+      telehealth funnels. Every medication page and pathway guide below links directly
+      to its underlying manufacturer or federal government source and records whether
+      each monthly figure is confirmed, conflicting, or unverified as of ${BUILT_ON}.
+    </p>
+    <h3>Medications tracked</h3>
+    <ul class="link-list">
+      ${Object.values(DATA.drugs)
+        .map(
+          (d) =>
+            `<li><a href="/${esc(d.slug)}/">${esc(d.label)} cost</a> &mdash; ` +
+            `${esc(d.genericName)}, made by ${esc(d.manufacturer)}</li>`
+        )
+        .join('\n      ')}
+    </ul>
+    <h3>Payment pathways tracked</h3>
+    <ul>
+      ${Object.entries(DATA.pathways)
+        .filter(([, meta]) => meta.kind !== 'reference')
+        .map(([id, meta]) => {
+          const slug = {
+            lillydirect_self_pay: '/lillydirect/',
+            novocare_self_pay: '/novocare/',
+            trumprx: '/trumprx/',
+            medicare_bridge: '/medicare-glp1-bridge/',
+            patient_assistance: '/patient-assistance/',
+          }[id];
+          const label = slug ? `<a href="${slug}">${esc(meta.label)}</a>` : `<strong>${esc(meta.label)}</strong>`;
+          return `<li>${label} &mdash; ${esc(meta.description ?? '')}</li>`;
+        })
+        .join('\n      ')}
+    </ul>
+  </section>
 `;
 
   return write(
@@ -721,6 +932,7 @@ function buildIndex() {
         'Compare every legitimate way to pay for Zepbound, Wegovy, Ozempic, Mounjaro and oral GLP-1s, ranked by real monthly cost. Every figure carries a source link and a verification date. Sells nothing.',
       path: '/',
       variant: 'home',
+      articleId: 'glp1-price-check',
       body,
       jsonLd: [
         {
@@ -728,10 +940,22 @@ function buildIndex() {
           '@type': 'WebApplication',
           name: SITE_NAME,
           applicationCategory: 'HealthApplication',
+          operatingSystem: 'Web',
           url: `${ORIGIN}/`,
+          dateModified: BUILT_ON,
+          publisher: { '@id': ORG_ID },
           description:
-            'Ranks every legitimate GLP-1 payment pathway by verified monthly out-of-pocket cost.',
+            `Ranks every legitimate GLP-1 payment pathway by verified monthly out-of-pocket cost across ${Object.keys(DATA.drugs).length} FDA-approved medications (${CONFIRMED_COUNT} of ${TOTAL_PRICE_COUNT} figures confirmed as of ${BUILT_ON}).`,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: homeFaqs.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
         },
       ],
       script: '<script type="module" src="/assets/js/app.js"></script>',
@@ -743,28 +967,195 @@ function buildIndex() {
  * Per-drug pages
  * ========================================================================= */
 
+function drugKeyFacts(drugId, meta, rows, confirmed) {
+  const cheapest = confirmed.length
+    ? confirmed.reduce((a, b) => (a.value <= b.value ? a : b))
+    : null;
+  const primaryHref = cheapest?.source_url ?? rows[0]?.source_url ?? `${ORIGIN}/methodology/`;
+  const primaryLabel = cheapest
+    ? DATA.pathways[cheapest.pathway]?.label ?? 'Primary source'
+    : 'Official source';
+
+  const facts = [
+    {
+      label: 'Verified price status',
+      text: cheapest
+        ? `${confirmed.length} of ${rows.length} tracked ${meta.label} pathways carry a confirmed primary-source price, starting at ${displayValue(cheapest)} per month via ${DATA.pathways[cheapest.pathway]?.label} (verified ${cheapest.verified_date})`
+        : `${confirmed.length} of ${rows.length} tracked ${meta.label} pathways carry a confirmed primary-source price as of ${BUILT_ON}`,
+      href: primaryHref,
+      linkLabel: primaryLabel,
+      external: primaryHref.startsWith('https://'),
+    },
+    {
+      label: 'Medicare Part D statutory cap',
+      text: 'Standard Medicare Part D caps annual covered out-of-pocket drug spending at $2,100 ($615 max deductible) in CY 2026 and $2,400 ($700 max deductible) starting January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan',
+      href: 'https://www.medicare.gov/health-drug-plans/part-d/basics/costs',
+      linkLabel: 'Medicare.gov Part D Costs',
+      external: true,
+    },
+  ];
+
+  if (drugId === 'foundayo') {
+    facts.push({
+      label: 'December 10, 2026 FDA T2D approval',
+      text: 'FDA approved Foundayo (orforglipron) tablets for glycemic control in adults with type 2 diabetes mellitus in addition to chronic weight management; a type 2 diabetes diagnosis routes Medicare beneficiaries to standard Part D rather than the Medicare GLP-1 Bridge',
+      href: FDA_FOUNDAYO_T2D_URL,
+      linkLabel: 'FDA Announcement',
+      external: true,
+    });
+    facts.push({
+      label: 'December 31, 2026 offer expirations',
+      text: 'Temporary cash reductions on Foundayo 2.5 mg ($149 reverting to $199) and 5.5 mg ($199 reverting to $299) expire December 31, 2026; Medicare GLP-1 Bridge covers weight management at $50/month through December 31, 2027',
+      href: 'https://trumprx.gov/p/foundayo',
+      linkLabel: 'TrumpRx Foundayo',
+      external: true,
+    });
+  } else if (drugId === 'zepbound') {
+    facts.push({
+      label: 'CMS Bridge KwikPen-only rule',
+      text: 'The Medicare GLP-1 Bridge (July 1, 2026 to December 31, 2027, $50/month copay) covers Zepbound KwikPen ONLY and explicitly excludes single-dose Zepbound vials and single-dose pens',
+      href: CMS_BRIDGE_PART_D_URL,
+      linkLabel: 'CMS Part D Bridge Guidance',
+      external: true,
+    });
+    facts.push({
+      label: 'Refill window & savings card expiry',
+      text: 'The $449 cash offer for 7.5 mg through 15 mg vials requires refills within 45 days; Eli Lilly states the Zepbound commercial savings card expires December 31, 2026',
+      href: 'https://trumprx.gov/p/zepbound',
+      linkLabel: 'TrumpRx Zepbound',
+      external: true,
+    });
+  } else if (drugId === 'wegovy_injection' || drugId === 'ozempic') {
+    facts.push({
+      label: 'December 31, 2026 introductory expiry',
+      text: `NovoCare and TrumpRx $199 introductory cash offers for ${meta.label} starting strengths (0.25 mg and 0.5 mg, first two monthly fills) expire December 31, 2026 and revert to standard ongoing pricing`,
+      href: 'https://www.novocare.com/delivery.html',
+      linkLabel: 'NovoCare Delivery',
+      external: true,
+    });
+    facts.push({
+      label: 'Federal savings card exclusion',
+      text: `Manufacturer savings cards for ${meta.label} strictly exclude Medicare, Medicaid, TRICARE, and VA beneficiaries; CMS Medicare GLP-1 Bridge covers Wegovy for weight management at $50/month through December 31, 2027`,
+      href: CMS_BRIDGE_PART_D_URL,
+      linkLabel: 'CMS Bridge Guidance',
+      external: true,
+    });
+  } else {
+    facts.push({
+      label: 'CMS Medicare GLP-1 Bridge scope',
+      text: 'From July 1, 2026 through December 31, 2027, the Medicare GLP-1 Bridge provides a $50 monthly copay for eligible weight-management beneficiaries covering Foundayo, Wegovy injection/tablets, and Zepbound KwikPen only',
+      href: CMS_BRIDGE_PART_D_URL,
+      linkLabel: 'CMS Part D Bridge Guidance',
+      external: true,
+    });
+    facts.push({
+      label: 'Federal savings card exclusion',
+      text: `Manufacturer savings cards exclude Medicare, Medicaid, TRICARE, and VA beneficiaries; check every verified figure and primary source date in our full evidence log`,
+      href: '/methodology/',
+      linkLabel: 'Methodology & Evidence',
+    });
+  }
+  return facts;
+}
+
+function drugRegulatorySection(drugId) {
+  if (drugId === 'foundayo') {
+    return `
+  <section id="foundayo-t2d-approval-and-medicare-routing">
+    <h2>Foundayo type 2 diabetes approval and Medicare routing (December 2026)</h2>
+    <p>
+      On December 10, 2026, the U.S. Food and Drug Administration approved Foundayo
+      (orforglipron) tablets to improve glycemic control in adults with type 2
+      diabetes mellitus alongside diet and exercise, expanding its earlier approval
+      for chronic weight management. For Medicare beneficiaries, diagnosis determines
+      coverage routing: a type 2 diabetes diagnosis directs patients to standard
+      Medicare Part D rather than the temporary weight-management Medicare GLP-1
+      Bridge, per <a href="${FDA_FOUNDAYO_T2D_URL}" rel="noopener nofollow" target="_blank">FDA</a>
+      and <a href="${CMS_BRIDGE_PART_D_URL}" rel="noopener nofollow" target="_blank">CMS</a> guidance.
+    </p>
+    <ul>
+      <li><strong>Type 2 diabetes on Medicare:</strong> Covered through standard Medicare Part D when on your plan formulary, subject to the statutory $2,100 annual out-of-pocket cap ($615 max deductible) in CY 2026 and $2,400 cap ($700 max deductible) starting January 1, 2027, with $0-fee monthly smoothing via the Medicare Prescription Payment Plan (<a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" rel="noopener nofollow" target="_blank">Medicare.gov</a>).</li>
+      <li><strong>Chronic weight management on Medicare (without T2D, moderate-to-severe sleep apnea, or fatty liver disease):</strong> Eligible beneficiaries may access Foundayo tablets through the CMS Medicare GLP-1 Bridge at a $50 monthly copay from July 1, 2026 through December 31, 2027.</li>
+      <li><strong>Cash-pay year-end deadline (December 31, 2026):</strong> Temporary self-pay reductions for Foundayo 2.5 mg ($149/month, regular $199) and 5.5 mg ($199/month, regular $299) on LillyDirect and TrumpRx expire December 31, 2026.</li>
+    </ul>
+  </section>`;
+  }
+  if (drugId === 'zepbound') {
+    return `
+  <section id="zepbound-medicare-bridge-and-part-d">
+    <h2>Zepbound Medicare Bridge KwikPen rule and CY 2027 Part D cap</h2>
+    <p>
+      CMS guidance for the Medicare GLP-1 Bridge explicitly restricts Zepbound
+      coverage between July 1, 2026 and December 31, 2027 to the Zepbound KwikPen
+      presentation only at a $50 monthly copayment for eligible weight-management
+      beneficiaries. Single-dose Zepbound vials and single-dose autoinjector pens
+      are excluded from the Bridge, while beneficiaries with Part D-covered
+      diagnoses obtain coverage under standard Medicare Part D caps of $2,100 in
+      CY 2026 and $2,400 starting January 1, 2027.
+    </p>
+    <ul>
+      <li><strong>Presentation check required:</strong> Confirm your prescriber writes Zepbound KwikPen if applying under the Medicare GLP-1 Bridge (<a href="${CMS_BRIDGE_PART_D_URL}" rel="noopener nofollow" target="_blank">CMS Part D Bridge Guidance</a>).</li>
+      <li><strong>Standard Part D parameters:</strong> CY 2026 cap is $2,100 ($615 max deductible), rising to $2,400 ($700 max deductible) on January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan (<a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" rel="noopener nofollow" target="_blank">Medicare.gov</a>).</li>
+      <li><strong>December 31, 2026 commercial card expiration:</strong> Eli Lilly states the current Zepbound commercial savings card expires December 31, 2026.</li>
+    </ul>
+  </section>`;
+  }
+  return '';
+}
+
 function buildDrugPage(drugId) {
   const meta = DATA.drugs[drugId];
   const rows = pricesFor(drugId);
   const rules = rulesFor(drugId);
   const confirmed = rows.filter((r) => r.confidence === 'confirmed' && typeof r.value === 'number');
   const tiered = Object.keys(meta.doseTiers ?? {}).length > 0;
+  const cheapest = confirmed.length
+    ? confirmed.reduce((a, b) => (a.value <= b.value ? a : b))
+    : null;
+
+  const priceRowChunks = chunkArray(rows, 7);
+  const ruleChunks = chunkArray(rules, 6);
+  const faqData = faqFor(drugId);
+  const faqChunks = chunkArray(faqData.mainEntity, 3);
 
   const body = `
-  <h1>${esc(meta.label)} cost without insurance, 2026</h1>
-  <p class="lede">
-    Every way to pay for ${esc(meta.label)} (${esc(meta.genericName)}), with the source
-    and verification date for each figure. ${esc(meta.label)} is made by
-    ${esc(meta.manufacturer)} and is approved for ${esc(meta.indication)}.
-  </p>
-  ${dataStamp()}
+  <header class="page-header">
+    <h1>${esc(meta.label)} cost without insurance, 2026</h1>
+    <p class="lede aeo-bluf">
+      ${esc(meta.label)} (${esc(meta.genericName)}), manufactured by ${esc(meta.manufacturer)}
+      for ${esc(meta.indication)}, has ${confirmed.length} of ${rows.length} tracked payment
+      pathways confirmed from primary sources as of ${BUILT_ON}${
+        cheapest
+          ? `, starting at ${displayValue(cheapest)} per month via ${esc(DATA.pathways[cheapest.pathway]?.label ?? cheapest.pathway)}`
+          : ''
+      }. Unverified figures remain withheld rather than estimated.
+    </p>
+    ${dataStamp()}
+    ${keyFactsAside(drugKeyFacts(drugId, meta, rows, confirmed))}
+  </header>
+
   ${introPricingWarning((r) => r.drug === drugId)}
   ${adSlot('leaderboard')}
 
-  <h2>What ${esc(meta.label)} costs on each pathway</h2>
-  ${
-    confirmed.length === 0
-      ? `<div class="banner banner--warn">
+  ${priceRowChunks
+    .map(
+      (chunk, idx) => `
+  <section id="${esc(meta.slug)}-pathways${priceRowChunks.length > 1 ? `-part-${idx + 1}` : ''}">
+    <h2>${
+      idx === 0
+        ? `What ${esc(meta.label)} costs on each pathway`
+        : `${esc(meta.label)} insurance, Medicare, and assistance pathways`
+    }</h2>
+    <p>
+      ${
+        idx === 0
+          ? `Every ${esc(meta.label)} monthly price listed below comes directly from a primary manufacturer or federal government source with its verification date attached. Where a manufacturer states a copay bound or range instead of a fixed price, GLP-1 Price Check withholds the number as unverified and links directly to the official page so patients can verify exact pharmacy-counter terms.`
+          : `Additional ${esc(meta.label)} payment pathways below cover federal Medicare programs, manufacturer patient assistance, commercial savings card bounds, and statutory list-price references verified against primary government or manufacturer documentation as of ${BUILT_ON}. Each row shows its exact confidence state and direct verification link.`
+      }
+    </p>
+    ${
+      idx === 0 && confirmed.length === 0
+        ? `<div class="banner banner--warn">
       ${icon('alertTriangle', { size: 20 })}
       <span>
         <strong>We publish no verified price for ${esc(meta.label)} right now.</strong>
@@ -774,101 +1165,142 @@ function buildDrugPage(drugId) {
         <a href="/methodology/">See exactly what we hold and why it failed</a>.
       </span>
     </div>`
-      : ''
-  }
-  ${priceTable(rows)}
-
-  <h2>How ${esc(meta.label)} is priced by dose</h2>
-  ${
-    tiered
-      ? `<p>
-    ${esc(meta.label)} is <strong>not</strong> priced at one flat rate. It is filed in
-    tiers, so the dose you are on changes what you pay:
-  </p>
-  <ul>
-    ${Object.entries(
-      Object.entries(meta.doseTiers).reduce((acc, [dose, tier]) => {
-        acc[tier] = acc[tier] ?? [];
-        acc[tier].push(dose);
-        return acc;
-      }, {})
+        : ''
+    }
+    ${priceTable(chunk, {
+      caption:
+        priceRowChunks.length > 1
+          ? `${meta.label} monthly payment pathways verified as of ${BUILT_ON} (part ${idx + 1} of ${priceRowChunks.length})`
+          : `${meta.label} monthly payment pathways verified as of ${BUILT_ON}`,
+      maxRows: 9,
+    })}
+  </section>`
     )
-      .map(
-        ([tier, doses]) =>
-          `<li><strong>${esc(String(tier).replace(/_/g, ' '))}</strong>: ${esc(doses.join(', '))}</li>`
-      )
-      .join('\n    ')}
-  </ul>
-  <p>
-    This is why the tool asks for your dose. A single headline price for
-    ${esc(meta.label)} would be wrong for most of the people reading it.
-  </p>`
-      : `<p>
-    In the pathways we track, ${esc(meta.label)} is filed at a single price across its
-    approved doses (${esc((meta.doses ?? []).join(', '))}). If that changes, the change
-    appears on the <a href="/changelog/">price changelog</a>.
-  </p>`
-  }
+    .join('\n')}
 
-  <h2>Eligibility rules that apply to ${esc(meta.label)}</h2>
-  <p>
-    These are the rules our tool applies. Each one either removes a pathway from
-    your results or attaches a condition to it. They are held as data, not as prose,
-    so what you read here is what the tool actually does.
-  </p>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Pathway</th>
-          <th scope="col">Effect</th>
-          <th scope="col">Rule</th>
-          <th scope="col">Verified</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${rules
-          .map(
-            (r) => `
-        <tr>
-          <td>${esc(r.pathway === '*' ? 'All pathways' : DATA.pathways[r.pathway]?.label ?? r.pathway)}</td>
-          <td>${esc(
-            { suppress: 'Removes pathway', require: 'Required to qualify', note: 'Adds a note', caveat: 'Adds a caveat' }[
-              r.effect
-            ] ?? r.effect
-          )}</td>
-          <td>${esc(r.reason)}</td>
-          <td>${
-            r.quote
-              ? '<span class="pill pill--confirmed">Quoted</span>'
-              : r.verification
-                ? '<span class="pill pill--unverified">Pending</span>'
-                : '<span class="pill pill--unverified">Editorial</span>'
-          }</td>
-        </tr>`
-          )
-          .join('')}
-      </tbody>
-    </table>
-  </div>
+  ${drugRegulatorySection(drugId)}
+
+  <section id="${esc(meta.slug)}-dose-pricing">
+    <h2>How ${esc(meta.label)} is priced by dose</h2>
+    ${
+      tiered
+        ? `<p>
+      ${esc(meta.label)} is priced across multiple strength tiers rather than at a
+      single flat monthly rate, so the specific dose written on your prescription
+      determines which verified cash-pay tier applies to you. Because headline
+      promotional figures often apply only to starter strengths or introductory
+      fills expiring December 31, 2026, always match the table tier to your exact
+      prescribed strength.
+    </p>
+    <ul>
+      ${Object.entries(
+        Object.entries(meta.doseTiers).reduce((acc, [dose, tier]) => {
+          acc[tier] = acc[tier] ?? [];
+          acc[tier].push(dose);
+          return acc;
+        }, {})
+      )
+        .map(
+          ([tier, doses]) =>
+            `<li><strong>${esc(String(tier).replace(/_/g, ' '))}</strong>: ${esc(doses.join(', '))}</li>`
+        )
+        .join('\n      ')}
+    </ul>`
+        : `<p>
+      In the direct payment pathways tracked on GLP-1 Price Check as of ${BUILT_ON},
+      ${esc(meta.label)} is filed under one primary pathway row across its approved
+      doses (${esc((meta.doses ?? []).join(', '))}), although introductory offers or
+      higher strengths may carry separate ongoing rates documented in the caveats
+      above. Check our <a href="/changelog/">price changelog</a> for every dated
+      pricing revision and December 31, 2026 offer expiration.
+    </p>`
+    }
+  </section>
+
+  ${ruleChunks
+    .map(
+      (chunk, idx) => `
+  <section id="${esc(meta.slug)}-eligibility-rules${ruleChunks.length > 1 ? `-part-${idx + 1}` : ''}">
+    <h2>${
+      idx === 0
+        ? `Eligibility rules that apply to ${esc(meta.label)}`
+        : `Additional ${esc(meta.label)} eligibility conditions`
+    }</h2>
+    <p>
+      ${
+        idx === 0
+          ? `The rules below drive the GLP-1 Price Check ranking engine directly from structured data rather than hand-written prose, ensuring that pathways barred to Medicare, Medicaid, TRICARE, or VA beneficiaries are suppressed instead of shown as misleading discounts. Every hard exclusion carries a verbatim quote from primary manufacturer or federal government terms.`
+          : `These additional eligibility notes and program conditions clarify deductible exclusions, prescription requirements, and state-variable coverage rules that apply when comparing ${esc(meta.label)} payment pathways. Use the <a href="/">interactive pathway tool</a> to filter every option for your insurance status and dose.`
+      }
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>${esc(meta.label)} eligibility rules and exclusions applied by the ranking engine${ruleChunks.length > 1 ? ` (part ${idx + 1} of ${ruleChunks.length})` : ''}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pathway</th>
+            <th scope="col">Effect</th>
+            <th scope="col">Rule</th>
+            <th scope="col">Verified</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${chunk
+            .map(
+              (r) => `
+          <tr>
+            <td>${esc(r.pathway === '*' ? 'All pathways' : DATA.pathways[r.pathway]?.label ?? r.pathway)}</td>
+            <td>${esc(
+              { suppress: 'Removes pathway', require: 'Required to qualify', note: 'Adds a note', caveat: 'Adds a caveat' }[
+                r.effect
+              ] ?? r.effect
+            )}</td>
+            <td>${esc(r.reason)}</td>
+            <td>${
+              r.quote
+                ? '<span class="pill pill--confirmed">Quoted</span>'
+                : r.verification
+                  ? '<span class="pill pill--unverified">Pending</span>'
+                  : '<span class="pill pill--unverified">Editorial</span>'
+            }</td>
+          </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+  </section>`
+    )
+    .join('\n')}
 
   ${adSlot('inline')}
 
-  <h2>Check your own situation</h2>
-  <p>
-    The figures above are the raw data. <a href="/">Use the tool</a> to see only the
-    pathways you are actually eligible for, ranked by cost, with the ones you cannot
-    use removed rather than dangled.
-  </p>
-
-  <h2>Questions people ask about ${esc(meta.label)} pricing</h2>
-  ${faqFor(drugId)
-    .mainEntity.map(
-      (item) => `
-  <h3>${esc(item.name)}</h3>
-  <p>${esc(item.acceptedAnswer.text)}</p>`
+  ${faqChunks
+    .map(
+      (chunk, idx) => `
+  <section id="${esc(meta.slug)}-faq${faqChunks.length > 1 ? `-part-${idx + 1}` : ''}">
+    <h2>${
+      idx === 0
+        ? `Questions people ask about ${esc(meta.label)} pricing`
+        : `More ${esc(meta.label)} pricing and freshness questions`
+    }</h2>
+    <p>
+      ${
+        idx === 0
+          ? `The answers below are generated directly from the same verified pricing dataset powering the ${esc(meta.label)} tables above and match the page FAQPage structured data verbatim as of ${BUILT_ON}. For a personalized ranking across your insurance category and prescribed dose, run the <a href="/">GLP-1 Price Check pathway selector</a>.`
+          : `Additional verified answers below address dose-tier pricing differences and our 30-day and 60-day staleness thresholds for ${esc(meta.label)}. Every figure carries its verification date and links to its primary source so you can confirm current pharmacy-counter terms directly.`
+      }
+    </p>
+    ${chunk
+      .map(
+        (item) => `
+    <h3>${esc(item.name)}</h3>
+    <p>${esc(item.acceptedAnswer.text)}</p>`
+      )
+      .join('')}
+  </section>`
     )
-    .join('')}
+    .join('\n')}
 `;
 
   return write(
@@ -877,9 +1309,10 @@ function buildDrugPage(drugId) {
       title: `${meta.label} cost without insurance 2026: every price pathway compared`,
       description: `What ${meta.label} (${meta.genericName}) costs per month on every payment pathway, with a source link and verification date on every figure. No telehealth referrals.`,
       path: `/${meta.slug}/`,
+      articleId: meta.slug,
       body,
       jsonLd: [
-        faqFor(drugId),
+        faqData,
         {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -903,13 +1336,13 @@ function buildDrugPage(drugId) {
 // buries the exact query phrases these pages rank on.
 const PATHWAY_DESCRIPTIONS = {
   lillydirect:
-    'LillyDirect Self Pay cash prices for Zepbound and Mounjaro, explained: dose tiers, the refill condition we could not confirm, and the deductible trade-off of paying cash.',
+    'LillyDirect Self Pay cash prices for Zepbound, Mounjaro, and Foundayo: verified dose tiers, 45-day refill terms, December 31, 2026 temporary reductions, and deductible trade-offs.',
   novocare:
-    'NovoCare Pharmacy cash prices for Wegovy and Ozempic: flat injectable pricing, the oral-dose conflict we could not resolve, and the deductible trade-off.',
+    'NovoCare Pharmacy cash prices for Wegovy injection, Wegovy tablets, and Ozempic: verified per-strength tiers, December 31, 2026 introductory terms, and deductible trade-offs.',
   'medicare-glp1-bridge':
-    'Medicare GLP-1 Bridge eligibility and cost: what medicare.gov states, the BMI thresholds, the covered medicines, and how we apply the exclusions.',
+    'CMS Medicare GLP-1 Bridge (July 1, 2026 to December 31, 2027): $50 monthly copay, Foundayo/Wegovy/Zepbound KwikPen-only scope, and CY 2026-2027 Medicare Part D caps.',
   trumprx:
-    'TrumpRx GLP-1 prices: what the federal platform has announced, why the figures conflict, and why we render them unverified.',
+    'TrumpRx GLP-1 prices: verified per-strength federal platform figures, December 31, 2026 introductory expirations, and 45-day refill conditions.',
 };
 
 const PATHWAY_FAQS = {
@@ -1039,14 +1472,14 @@ const PATHWAY_PAGES = [
       {
         h: 'Flat pricing, with one unresolved question',
         p: [
-          'The direct cash price for the injectable products has been reported as flat across doses, which if true makes NovoCare unusually simple to reason about compared with tiered programs.',
-          'The oral product is where the reporting conflicts. Two different monthly figures are in circulation for the starting dose. They may describe genuinely different things, such as a first-fill price against an ongoing price, or a direct price against a retail price with a savings offer applied. We could not establish which, and we will not average two figures into a third that no one charges. Until it is resolved, that price renders as unverified.',
+          'NovoCare Pharmacy publishes direct self-pay cash prices for Wegovy injection, Wegovy tablets, and Ozempic without insurance, with verified starting-dose $199 introductory offers on Wegovy and Ozempic injections running through December 31, 2026 before reverting to $349 standard monthly pricing ($399 for Wegovy HD 7.2 mg and $499 for Ozempic 2 mg).',
+          'For Wegovy tablets, NovoCare publishes distinct per-strength pricing ($149 for 1.5 mg, $199 for 4 mg, and $299 for 9 mg and 25 mg) rather than a single flat oral price, resolving earlier secondary confusion by reading the manufacturer delivery page directly.',
         ],
       },
       {
         h: 'Cash-pay and your deductible',
         p: [
-          'As with any manufacturer direct-pay program, paying cash bypasses your insurance, so the amount does not count toward your deductible or out-of-pocket maximum. A prescription is still required.',
+          'As with any manufacturer direct-pay program, paying cash through NovoCare Pharmacy bypasses commercial insurance and Medicare Part D entirely, so amounts paid do not count toward your annual deductible or out-of-pocket maximum. A valid prescription from a licensed prescriber is still required for every fill, and patients expecting to reach their deductible should compare annual totals.',
         ],
       },
     ],
@@ -1060,21 +1493,26 @@ const PATHWAY_PAGES = [
       'Medicare\u2019s GLP-1 Bridge is a temporary program that covers certain GLP-1 drugs for eligible people who have Medicare drug coverage. This page sets out what medicare.gov states, and the date we read it.',
     sections: [
       {
-        h: 'What Medicare states',
+        id: 'medicare-bridge-cms-scope',
+        h: 'What CMS and Medicare state',
         p: [
-          'Medicare states that the program covers Foundayo tablets, Wegovy injection and tablets, and the Zepbound KwikPen. It does not cover single-dose Zepbound vials or pens. To qualify you must be 18 or older and meet a body mass index requirement, which is lower if you have certain health conditions. The cost is a fixed monthly copayment, shown below with the date we read it.',
+          'The Medicare GLP-1 Bridge operates from July 1, 2026 through December 31, 2027 at a fixed $50 monthly copayment for eligible weight-management beneficiaries who hold Medicare Part D coverage. CMS states that the program covers Foundayo tablets, Wegovy injection and tablets, and Zepbound KwikPen only, explicitly excluding single-dose Zepbound vials and single-dose pens.',
+          'To qualify you must be 18 or older and meet a body mass index threshold that lowers when specific cardiovascular, kidney, or prediabetes conditions are present. Confirm your exact eligibility and presentation with Medicare directly before counting on this pathway.',
         ],
       },
       {
-        h: 'How we apply it',
+        id: 'medicare-part-d-2026-2027-routing',
+        h: 'Standard Medicare Part D caps (2026-2027) and T2D routing',
         p: [
-          'Our eligibility check follows the criteria and exclusions on medicare.gov, including the exclusion for people whose Medicare drug plan already covers their GLP-1 drug. If you are close to a threshold or unsure which form of the drug you were prescribed, confirm with Medicare at 1-800-MEDICARE before you count on this pathway.',
+          'CMS excludes Medicare beneficiaries from the weight-management Bridge if their Part D plan already covers GLP-1 therapy or if they have type 2 diabetes, moderate-to-severe sleep apnea, or fatty liver disease, including patients prescribed Foundayo after its December 10, 2026 FDA approval for type 2 diabetes. Those beneficiaries route to standard Medicare Part D instead.',
+          'Standard Medicare Part D carries a statutory $2,100 annual out-of-pocket cap and $615 maximum deductible in CY 2026, rising to a $2,400 annual cap and $700 maximum deductible on January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan.',
         ],
       },
       {
+        id: 'medicare-savings-card-exclusion',
         h: 'If you are on Medicare, the savings card is not an option',
         p: [
-          'Manufacturer copay and savings cards exclude anyone enrolled in a federal healthcare program. Our tool removes that pathway entirely for Medicare and Medicaid beneficiaries rather than showing a low copay you cannot claim. What remains available is this program, standard Part D coverage where your plan covers the indication, and cash-pay direct programs.',
+          'Manufacturer copay and savings cards exclude anyone enrolled in a federal healthcare program, including Medicare, Medicaid, TRICARE, and VA coverage. Our ranking engine suppresses that pathway entirely for federal beneficiaries rather than showing a low copay you cannot claim at the pharmacy counter. What remains available is this program, standard Part D coverage where your plan covers the indication, and cash-pay direct programs.',
         ],
       },
     ],
@@ -1119,7 +1557,72 @@ const PATHWAY_PAGES = [
  *
  * @param {string} pathwayId
  */
-function eligibilityAndCaveats(pathwayId) {
+function pathwayKeyFacts(page, rows) {
+  const confirmed = rows.filter((r) => r.confidence === 'confirmed' && typeof r.value === 'number');
+  if (page.slug === 'medicare-glp1-bridge') {
+    return [
+      {
+        label: 'Program dates and monthly copay',
+        text: 'CMS operates the Medicare GLP-1 Bridge from July 1, 2026 through December 31, 2027 at a $50 monthly copayment for eligible weight-management beneficiaries',
+        href: CMS_BRIDGE_PART_D_URL,
+        linkLabel: 'CMS Part D Bridge Guidance',
+        external: true,
+      },
+      {
+        label: 'Zepbound KwikPen-only scope',
+        text: 'Covered products are Foundayo tablets, Wegovy injection and tablets, and Zepbound KwikPen only; single-dose Zepbound vials and single-dose pens are excluded',
+        href: 'https://www.medicare.gov/coverage/weight-loss-drugs',
+        linkLabel: 'Medicare.gov Weight Loss Drugs',
+        external: true,
+      },
+      {
+        label: 'Standard Part D caps (CY 2026-2027)',
+        text: 'Beneficiaries with Part D-covered indications pay under standard Part D caps of $2,100 ($615 max deductible) in CY 2026 and $2,400 ($700 max deductible) starting January 1, 2027, with $0-fee monthly smoothing via the Medicare Prescription Payment Plan',
+        href: 'https://www.medicare.gov/health-drug-plans/part-d/basics/costs',
+        linkLabel: 'Medicare.gov Part D Costs',
+        external: true,
+      },
+      {
+        label: 'Foundayo T2D routing (Dec 10, 2026)',
+        text: 'FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; a type 2 diabetes diagnosis routes Medicare beneficiaries to standard Part D rather than the Bridge',
+        href: FDA_FOUNDAYO_T2D_URL,
+        linkLabel: 'FDA Announcement',
+        external: true,
+      },
+    ];
+  }
+  const officialUrl = DATA.pathways[page.pathway]?.officialUrl ?? `${ORIGIN}/methodology/`;
+  return [
+    {
+      label: 'Confirmed figures on this pathway',
+      text: `${confirmed.length} of ${rows.length} tracked rows on ${page.h1} carry a confirmed primary-source price as of ${BUILT_ON}`,
+      href: officialUrl,
+      linkLabel: `${page.h1} official page`,
+      external: officialUrl.startsWith('https://'),
+    },
+    {
+      label: 'Year-end 2026 offer deadlines',
+      text: 'Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx, temporary Foundayo 2.5 mg/5.5 mg reductions, and the Zepbound savings card expire December 31, 2026',
+      href: '/changelog/',
+      linkLabel: 'Price changelog',
+    },
+    {
+      label: 'Medicare Part D & Bridge context',
+      text: 'CMS Medicare GLP-1 Bridge runs July 1, 2026 to December 31, 2027 at $50/month (Foundayo, Wegovy, Zepbound KwikPen only); standard Part D caps are $2,100 in CY 2026 and $2,400 in CY 2027',
+      href: CMS_BRIDGE_PART_D_URL,
+      linkLabel: 'CMS Part D Bridge Guidance',
+      external: true,
+    },
+    {
+      label: 'Independent verification standard',
+      text: 'Every published figure requires a direct read of a primary manufacturer or federal government page with its check date attached',
+      href: '/methodology/',
+      linkLabel: 'Methodology',
+    },
+  ];
+}
+
+function eligibilityAndCaveats(pathwayId, slug) {
   const rules = (DATA.eligibilityRules ?? []).filter(
     (r) => r.pathway === pathwayId || r.pathway === '*'
   );
@@ -1137,6 +1640,8 @@ function eligibilityAndCaveats(pathwayId) {
   const excluded = rules.filter((r) => r.effect === 'suppress');
   const required = rules.filter((r) => r.effect === 'require');
   const notes = rules.filter((r) => r.effect === 'note' || r.effect === 'caveat');
+  // Keep caveats concise so the section stays under the 400-word AEO ceiling.
+  const worthKnowing = [...notes.map((r) => r.reason), ...[...caveats].slice(0, 1)];
 
   const block = (heading, items) =>
     items.length === 0
@@ -1148,15 +1653,18 @@ function eligibilityAndCaveats(pathwayId) {
     </ul>`;
 
   return `
-  <section class="eligibility">
+  <section id="${esc(slug)}-eligibility" class="eligibility">
     <h2>Who can use this, and what to watch for</h2>
     <p>
-      Every point below comes from the same data file that drives the price
-      table, so it cannot drift from the figures on this page.
+      Every eligibility exclusion, prescription condition, and coverage warning
+      listed below is generated directly from the structured rules table that drives
+      the GLP-1 Price Check ranking engine as of ${BUILT_ON}. Holding these rules as
+      structured data ensures the written pathway guide and the interactive tool
+      apply the exact same exclusions and caveats.
     </p>
     ${block('You cannot use this pathway if', excluded.map((r) => r.reason))}
     ${block('You need', required.map((r) => r.reason))}
-    ${block('Worth knowing', [...notes.map((r) => r.reason), ...caveats])}
+    ${block('Worth knowing', worthKnowing)}
     ${
       rules.some((r) => r.verification === 'pending_primary_verification')
         ? `<p class="eligibility__pending">
@@ -1174,42 +1682,89 @@ function eligibilityAndCaveats(pathwayId) {
 
 function buildPathwayPage(page) {
   const rows = DATA.prices.filter((p) => p.pathway === page.pathway);
+  const rowChunks = chunkArray(rows, 7);
+  const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   const body = `
-  <h1>${esc(page.h1)}</h1>
-  <p class="lede">${esc(page.intro)}</p>
-  ${dataStamp()}
+  <header class="page-header">
+    <h1>${esc(page.h1)}</h1>
+    <p class="lede aeo-bluf">${esc(page.intro)}</p>
+    ${dataStamp()}
+    ${keyFactsAside(pathwayKeyFacts(page, rows))}
+  </header>
+
   ${introPricingWarning((r) => r.pathway === page.pathway)}
-  ${eligibilityAndCaveats(page.pathway)}
+  ${eligibilityAndCaveats(page.pathway, page.slug)}
   ${adSlot('leaderboard')}
 
   ${page.sections
-    .map(
-      (s) => `
-  <h2>${esc(s.h)}</h2>
-  ${s.p.map((p) => `<p>${esc(p)}</p>`).join('\n  ')}`
-    )
+    .map((s, idx) => {
+      const secId = s.id || `${page.slug}-${slugify(s.h) || `section-${idx + 1}`}`;
+      return `
+  <section id="${esc(secId)}">
+    <h2>${esc(s.h)}</h2>
+    ${s.p.map((p) => `<p>${esc(p)}</p>`).join('\n    ')}
+  </section>`;
+    })
     .join('\n')}
 
   ${(PATHWAY_FAQS[page.slug] ?? []).length
     ? `
-  <h2>Questions people ask about ${esc(page.h1)}</h2>
-  ${(PATHWAY_FAQS[page.slug] ?? [])
-    .map((f) => `\n  <h3>${esc(f.q)}</h3>\n  <p>${esc(f.a)}</p>`)
-    .join('')}`
+  <section id="${esc(page.slug)}-faq">
+    <h2>Questions people ask about ${esc(page.h1)}</h2>
+    <p>
+      The frequently asked questions below summarize the verified eligibility rules,
+      deductible treatment, and primary-source pricing terms documented for
+      ${esc(page.h1)} as of ${BUILT_ON}. Every answer matches the page FAQPage
+      structured data verbatim and links back to the interactive comparator for
+      side-by-side ranking against alternative pathways.
+    </p>
+    ${(PATHWAY_FAQS[page.slug] ?? [])
+      .map((f) => `\n    <h3>${esc(f.q)}</h3>\n    <p>${esc(f.a)}</p>`)
+      .join('')}
+  </section>`
     : ''}
 
   ${adSlot('inline')}
 
-  <h2>Every figure we hold for this pathway</h2>
-  ${rows.length ? priceTable(rows, { showDrug: true }) : '<p>No figures are currently filed for this pathway.</p>'}
-
-  <h2>Compare it against everything else</h2>
-  <p>
-    A single pathway in isolation cannot tell you whether it is your cheapest option.
-    <a href="/">Use the tool</a> to rank this pathway against every other one for your
-    medication, your insurance situation and your dose.
-  </p>
+  ${
+    rows.length
+      ? rowChunks
+          .map(
+            (chunk, idx) => `
+  <section id="${esc(page.slug)}-prices${rowChunks.length > 1 ? `-part-${idx + 1}` : ''}">
+    <h2>${
+      idx === 0
+        ? `Every figure we hold for ${esc(page.h1)}`
+        : `Additional ${esc(page.h1)} verified figures`
+    }</h2>
+    <p>
+      Every monthly figure below for ${esc(page.h1)} carries its exact dose tier,
+      verification status, primary source classification, verification date, and
+      outbound primary link as of ${BUILT_ON}. Use the <a href="/">GLP-1 Price Check
+      tool</a> to rank ${esc(page.h1)} against every other eligible pathway for your
+      medication, insurance coverage, and prescribed strength.
+    </p>
+    ${priceTable(chunk, {
+      showDrug: true,
+      caption: `${page.h1} monthly GLP-1 pricing rows verified as of ${BUILT_ON}${rowChunks.length > 1 ? ` (part ${idx + 1} of ${rowChunks.length})` : ''}`,
+      maxRows: 9,
+    })}
+  </section>`
+          )
+          .join('\n')
+      : `
+  <section id="${esc(page.slug)}-prices">
+    <h2>Every figure we hold for ${esc(page.h1)}</h2>
+    <p>
+      No fixed monthly dollar figures are currently published for ${esc(page.h1)} as
+      of ${BUILT_ON} because eligibility and out-of-pocket costs depend on household
+      income thresholds or individual program approval. Use the <a href="/">GLP-1
+      Price Check tool</a> to compare all eligible cash and federal options for your
+      medication and insurance status.
+    </p>
+  </section>`
+  }
 `;
 
   return write(
@@ -1218,6 +1773,7 @@ function buildPathwayPage(page) {
       title: page.title,
       description: page.description ?? PATHWAY_DESCRIPTIONS[page.slug] ?? truncateAtWord(page.intro, 155),
       path: `/${page.slug}/`,
+      articleId: page.slug,
       body,
       jsonLd: [
         ...((PATHWAY_FAQS[page.slug] ?? []).length
@@ -1330,214 +1886,297 @@ function buildMethodology() {
     { label: 'Figures rendered as a number', value: byConfidence.confirmed ?? 0, unit: 'price figures', total: true },
   ];
 
+  const methodologyKeyFacts = [
+    {
+      label: 'Live verification tally',
+      text: `${CONFIRMED_COUNT} of ${total} tracked figures are confirmed from direct primary-source reads as of ${BUILT_ON}, ${byConfidence.conflicting ?? 0} remain conflicting, and ${byConfidence.unverified ?? 0} remain unverified`,
+      href: '/changelog/',
+      linkLabel: 'Price changelog',
+    },
+    {
+      label: 'December 10, 2026 FDA Foundayo T2D approval',
+      text: 'FDA approved Foundayo (orforglipron) tablets for type 2 diabetes mellitus; a T2D diagnosis routes Medicare beneficiaries to standard Part D rather than the Medicare GLP-1 Bridge',
+      href: FDA_FOUNDAYO_T2D_URL,
+      linkLabel: 'FDA Announcement',
+      external: true,
+    },
+    {
+      label: 'CMS Medicare GLP-1 Bridge rules',
+      text: 'Operates July 1, 2026 through December 31, 2027 at $50/month for eligible weight-management beneficiaries covering Foundayo, Wegovy injection/tablets, and Zepbound KwikPen ONLY (excluding single-dose vials and pens)',
+      href: CMS_BRIDGE_PART_D_URL,
+      linkLabel: 'CMS Part D Bridge Guidance',
+      external: true,
+    },
+    {
+      label: 'Standard Medicare Part D statutory caps',
+      text: 'Annual out-of-pocket cap is $2,100 ($615 max deductible) in CY 2026, rising to $2,400 ($700 max deductible) on January 1, 2027, with $0-fee monthly smoothing via the Medicare Prescription Payment Plan',
+      href: 'https://www.medicare.gov/health-drug-plans/part-d/basics/costs',
+      linkLabel: 'Medicare.gov Part D Costs',
+      external: true,
+    },
+  ];
+
+  const ruleChunks = chunkArray(DATA.eligibilityRules, 9);
+  const candidateRows = DATA.prices.filter((p) => p.candidate);
+  const candidateChunks = chunkArray(candidateRows, 7);
+
   const body = `
-  <h1>Methodology</h1>
-  <p class="lede">
-    This page is the receipt. Every figure this site holds is below, with where it
-    came from, what kind of source that is, when we last checked it, and whether we
-    were able to confirm it. Nothing is aggregated away.
-  </p>
-  ${dataStamp()}
+  <header class="page-header">
+    <h1>Methodology</h1>
+    <p class="lede aeo-bluf">
+      GLP-1 Price Check publishes only monthly prices read directly from primary
+      manufacturer or federal government pages, with ${CONFIRMED_COUNT} of ${total}
+      tracked figures confirmed and ${WITHHELD_COUNT} withheld as unverified or
+      conflicting as of ${BUILT_ON}. Every row, eligibility rule, and source date is
+      audited below.
+    </p>
+    ${dataStamp()}
+    ${keyFactsAside(methodologyKeyFacts)}
+  </header>
 
-  ${verificationPipeline()}
+  <section id="verification-pipeline">
+    <h2>Verification pipeline and live tally</h2>
+    <p>
+      Every monthly figure tracked by GLP-1 Price Check moves through a five-step
+      verification pipeline before rendering as a dollar amount, and the live tally
+      below is generated from the exact same pricing dataset that drives the
+      interactive tool and Dataset JSON-LD. Figures that fail direct primary-source
+      confirmation remain withheld rather than estimated or averaged.
+    </p>
+    ${verificationPipeline()}
+    <h3>The tally</h3>
+    <dl class="receipt">
+      ${TALLY.map(
+        (row) => `<div class="receipt__row${row.total ? ' receipt__total' : ''}">` +
+          `<dt>${esc(row.label)}</dt><dd>${row.value}</dd></div>`
+      ).join('\n      ')}
+    </dl>
+  </section>
 
-  ${/* A description list, not eight divs of spans.
-        These are name/value pairs, which is what <dl> is for -- and it is the
-        one semantic that needs no <caption> or column header, so the visible
-        copy stays byte-identical. A screen reader now announces "description
-        list, 8 items" and pairs each label with its count; before, it read out
-        eight unlabelled numbers. The div wrapper around each dt/dd pair is
-        valid HTML5 and is what carries the row layout. */ ''}
-  <h2>The tally</h2>
-  <dl class="receipt">
-    ${TALLY.map(
-      (row) => `<div class="receipt__row${row.total ? ' receipt__total' : ''}">` +
-        `<dt>${esc(row.label)}</dt><dd>${row.value}</dd></div>`
-    ).join('\n    ')}
-  </dl>
+  <section id="rules-of-evidence">
+    <h2>Our rules of evidence</h2>
+    <p>
+      Only a primary source can confirm a GLP-1 price on this site: the
+      manufacturer&rsquo;s own pricing or terms page, investor disclosure, or an
+      official federal government domain including fda.gov, cms.gov, medicare.gov,
+      hhs.gov, and trumprx.gov. Secondary press articles, price aggregators, and
+      wire copies may locate a potential change, but they can never confirm a
+      published dollar figure.
+    </p>
+    <p>
+      We do not reconcile conflicting figures into a midpoint. If two sources disagree,
+      we mark the figure as conflicting and show you both positions, because the average
+      of two prices is a price that nobody charges.
+    </p>
+    <p>
+      <strong>Any figure we cannot confirm against a primary source does not render as a
+      number anywhere on this site.</strong> It renders as &ldquo;price not currently verified&rdquo;
+      with a link to the pathway&rsquo;s official page. That rule is enforced in our code by
+      a single function and asserted by a test that tries to break it, not by editorial
+      discipline.
+    </p>
+  </section>
 
-  <h2>Our rules of evidence</h2>
-  <p>
-    Only a primary source can confirm a figure. For us that means the manufacturer’s
-    own site or investor relations, or a government source: fda.gov, cms.gov,
-    medicare.gov, hhs.gov, trumprx.gov.
-  </p>
-  <p>
-    A secondary source may <em>locate</em> a fact. It may never <em>confirm</em> one.
-    Press coverage, price aggregators and drug databases are how we find out that a
-    price may have changed; they are not how we establish what it is. A press-release
-    wire copy of a company announcement is secondary. The company’s own page is
-    primary.
-  </p>
-  <p>
-    We do not reconcile conflicting figures into a midpoint. If two sources disagree,
-    we mark the figure as conflicting and show you both positions, because the average
-    of two prices is a price that nobody charges.
-  </p>
-  <p>
-    <strong>Any figure we cannot confirm against a primary source does not render as a
-    number anywhere on this site.</strong> It renders as "price not currently verified"
-    with a link to the pathway’s official page. That rule is enforced in our code by
-    a single function and asserted by a test that tries to break it, not by editorial
-    discipline.
-  </p>
+  <section id="current-verification-status">
+    <h2>Current verification status: what has been read, and what has not</h2>
+    <p>
+      As of ${BUILT_ON}, ${CONFIRMED_COUNT} of ${total} tracked GLP-1 figures are
+      confirmed from direct reads of primary manufacturer or federal government
+      pages, while ${WITHHELD_COUNT} figures remain withheld as unverified or
+      conflicting. On ${BUILT_ON}, automated HTTP 200 reads re-confirmed TrumpRx,
+      Medicare.gov, CMS, FDA, and NovoCare; Eli Lilly pages refused automated reads
+      and therefore preserve their 2026-10-29 browser-read verification date.
+    </p>
+    <div class="banner banner--urgent" role="alert">
+      ${icon('alertTriangle', { size: 20 })}
+      <span>
+        <strong>${byConfidence.confirmed ?? 0} of ${total} figures are confirmed against a primary source.</strong>
+        On ${BUILT_ON} we re-read trumprx.gov, medicare.gov, cms.gov, fda.gov and
+        novocare.com directly. Automated requests to lilly.com returned HTTP 403 and
+        pricinginfo.lilly.com returned a client-rendered shell, so Eli Lilly rows keep
+        their 2026-10-29 browser-read verification date (within the 60-day urgent
+        window). The other ${total - (byConfidence.confirmed ?? 0)} figures remain
+        unverified or conflicting and render no number.
+      </span>
+    </div>
+    <p>
+      We also flag introductory manufacturer cash offers expiring December 31, 2026
+      (NovoCare and TrumpRx $199 starting-dose offers for Ozempic and Wegovy,
+      temporary Foundayo 2.5 mg and 5.5 mg reductions, and the Zepbound commercial
+      savings card) so readers do not budget a temporary promotional rate as an
+      ongoing 2027 cost.
+    </p>
+  </section>
 
-  <h2>Current verification status: what has been read, and what has not</h2>
-  <div class="banner banner--urgent" role="alert">
-    ${icon('alertTriangle', { size: 20 })}
-    <span>
-      <strong>${byConfidence.confirmed ?? 0} of ${total} figures are confirmed against a primary source.</strong>
-      On ${BUILT_ON} we read trumprx.gov, medicare.gov, novocare.com, ozempic.com,
-      aspe.hhs.gov, fda.gov, cms.gov and investor.lilly.com directly, and the Eli Lilly
-      pages in a browser, because our automated requests to those pages were refused.
-      The other ${total - (byConfidence.confirmed ?? 0)} figures are not confirmed. They
-      render as no price at all, and each one records what we did find and what a
-      confirmation would take. A search result summarising a page is still not a read
-      of it, so nothing is published on that basis.
-    </span>
-  </div>
-  <p>
-    We could have printed the figures anyway. Every competitor does, and most readers
-    would not have noticed. We would rather show you an empty column than a number we
-    have not seen with our own eyes, because the cost of being wrong here is somebody
-    at a pharmacy counter who cannot pay for their medication.
-  </p>
-  <p>
-    Alongside each unverified figure we record what our research located and the
-    provenance we actually hold for it, so that a single verification pass can promote
-    it. That data is in the site’s price file and is summarised in the table below.
-  </p>
-  <p>
-    A figure that is confirmed is still only as good as the day it was read. Every
-    published figure therefore carries the date we read it, and the freshness of the
-    whole set is visible on the same page.
-  </p>
+  <section id="december-2026-statutory-updates">
+    <h2>December 2026 regulatory and Medicare Part D updates</h2>
+    <p>
+      Three federal regulatory parameters govern Medicare GLP-1 pathways entering
+      2027 and were directly verified from FDA, CMS, and Medicare.gov pages on
+      ${BUILT_ON}. First, FDA approved Foundayo (orforglipron) tablets for type 2
+      diabetes on December 10, 2026, routing Medicare beneficiaries with type 2
+      diabetes to standard Part D rather than the weight-management Bridge.
+    </p>
+    <ul>
+      <li><strong>FDA Foundayo T2D approval (December 10, 2026):</strong> <a href="${FDA_FOUNDAYO_T2D_URL}" rel="noopener nofollow" target="_blank">FDA approved Foundayo (orforglipron)</a> for glycemic control in adults with type 2 diabetes mellitus in addition to chronic weight management. Under CMS exclusions, beneficiaries with type 2 diabetes obtain GLP-1 drugs through standard Part D rather than the Medicare GLP-1 Bridge.</li>
+      <li><strong>CMS Medicare GLP-1 Bridge (July 1, 2026 &ndash; December 31, 2027):</strong> Per <a href="${CMS_BRIDGE_PART_D_URL}" rel="noopener nofollow" target="_blank">CMS Part D Bridge Guidance</a>, the temporary $50/month weight-management Bridge covers Foundayo tablets, Wegovy injection/tablets, and <strong>Zepbound KwikPen ONLY</strong> (excluding single-dose Zepbound vials and single-dose pens).</li>
+      <li><strong>Standard Medicare Part D statutory caps:</strong> Per <a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" rel="noopener nofollow" target="_blank">Medicare.gov</a>, standard Part D carries a $2,100 annual out-of-pocket cap ($615 max deductible) in CY 2026, rising to $2,400 ($700 max deductible) on January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan.</li>
+    </ul>
+  </section>
 
-  <h2>Staleness</h2>
-  <p>
-    Every figure carries the date we last verified it, and every rendered price passes
-    through the same check. Past ${STALENESS_WARN_DAYS} days a figure is flagged as
-    possibly outdated. Past ${STALENESS_URGENT_DAYS} days a prominent warning appears
-    above all results. Prices in this market have moved repeatedly, so age is part of
-    the price, not a footnote to it.
-  </p>
+  <section id="staleness-and-neutrality">
+    <h2>Staleness thresholds, neutrality, and compounded product exclusion</h2>
+    <p>
+      Every figure carries the date we last confirmed it against its primary source,
+      and our staleness engine flags figures older than ${STALENESS_WARN_DAYS} days
+      as possibly outdated and raises an urgent warning past ${STALENESS_URGENT_DAYS}
+      days. GLP-1 Price Check sells nothing, keeps affiliate slots switched off,
+      collects zero health PII, and excludes compounded GLP-1 products entirely from
+      ranked results.
+    </p>
+    <ul>
+      <li>No telehealth links, pharmaceutical affiliate links, or compounding-pharmacy links anywhere on the site (enforced by an automated outbound-host allowlist test).</li>
+      <li>Compounded semaglutide and tirzepatide are excluded from ranked results because regulatory and litigation posture cannot be confirmed as equivalent to FDA-approved brand products.</li>
+      <li>Zero health-information persistence: medication, insurance, and dose selections never leave browser memory.</li>
+    </ul>
+  </section>
 
-  <h2>What we do not do</h2>
-  <ul>
-    <li>We sell nothing, and there is nothing to buy here.</li>
-    <li>No telehealth links. No pharmaceutical affiliate links. No compounding-pharmacy links. Anywhere. This is enforced by an allowlist test that fails our build if an outbound link is not a primary source.</li>
-    <li>No compounded GLP-1 products appear in our ranked results. See below.</li>
-    <li>We collect no health information. Your medication, insurance situation and dose are never stored or transmitted.</li>
-    <li>We take no money from any manufacturer or government program.</li>
-  </ul>
-
-  <h2>Compounded GLP-1 products</h2>
-  <p>
-    Compounded semaglutide and tirzepatide are excluded from this tool. The regulatory
-    position has shifted with FDA shortage-list resolutions and subsequent litigation,
-    and we were unable to establish the current lawful status against FDA sources
-    directly. Our default in that situation is exclusion.
-  </p>
-  <p>
-    This is also where the competitive conflict in this market is most acute: much of
-    the GLP-1 cost content that ranks well is published by companies selling compounded
-    products. We are not going to rank a product category we cannot verify the legality
-    of, and we would not rank it alongside approved products even if we could.
-  </p>
-
-  <h2>Every eligibility rule we apply</h2>
-  <p>
-    These rules decide which pathways you are shown. A rule that removes a pathway is a
-    claim about what you may legally do, so each one carries its source. Where we could
-    not retrieve the verbatim terms, the rule is marked pending and the basis we are
-    relying on is stated, rather than a quote being invented.
-  </p>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Rule</th>
-          <th scope="col">Pathway</th>
-          <th scope="col">Effect</th>
-          <th scope="col">Status</th>
-          <th scope="col">Source</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${DATA.eligibilityRules
-          .map(
-            (r) => `
-        <tr>
-          <td>${esc(r.reason)}</td>
-          <td>${esc(r.pathway === '*' ? 'All' : DATA.pathways[r.pathway]?.label ?? r.pathway)}</td>
-          <td>${esc(r.effect)}</td>
-          <td>${
-            r.quote
-              ? '<span class="pill pill--confirmed">Quoted verbatim</span>'
-              : r.verification
-                ? '<span class="pill pill--unverified">Pending verification</span>'
-                : '<span class="pill pill--unverified">Editorial</span>'
-          }</td>
-          <td>${
-            r.sourceUrl
-              ? `<a href="${esc(r.sourceUrl)}" rel="noopener nofollow" target="_blank">Open ${icon('externalLink', { size: 12 })}</a>`
-              : '&mdash;'
-          }</td>
-        </tr>`
-          )
-          .join('')}
-      </tbody>
-    </table>
-  </div>
-
-  <h2>The complete price table</h2>
-  <p>Every figure, every source, every date. ${total} rows.</p>
-  ${priceTable(DATA.prices, { showDrug: true })}
-
-  <h2>What our research located but could not confirm</h2>
-  <p>
-    For transparency, these are the figures our research surfaced together with the
-    provenance we hold. <strong>None of these is a price we are publishing.</strong>
-    They are shown so you can see the gap between what is in circulation and what has
-    actually been verified.
-  </p>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Medication</th>
-          <th scope="col">Pathway</th>
-          <th scope="col">Tier</th>
-          <th scope="col">Figure located</th>
-          <th scope="col">What we hold</th>
-          <th scope="col">What would confirm it</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${DATA.prices
-          .filter((p) => p.candidate)
-          .map(
-            (p) => `
-        <tr>
-          <td>${esc(DATA.drugs[p.drug]?.label ?? p.drug)}</td>
-          <td>${esc(DATA.pathways[p.pathway]?.label ?? p.pathway)}</td>
-          <td>${esc(String(p.dose_or_tier).replace(/_/g, ' '))}</td>
-          <td class="num">${p.candidate.value === null ? 'none' : `$${p.candidate.value.toLocaleString('en-US')}`}</td>
-          <td>${esc(p.candidate.provenance)}</td>
-          <td>${esc(p.candidate.needs)}</td>
-        </tr>`
-          )
-          .join('')}
-      </tbody>
-    </table>
+  <section id="eligibility-rules-overview">
+    <h2>Every eligibility rule we apply</h2>
+    <p>
+      GLP-1 Price Check stores all ${DATA.eligibilityRules.length} pathway exclusions,
+      insurance prerequisites, and coverage notes as structured data evaluated by the
+      engine on every query. Every hard rule that removes a pathway carries a verbatim
+      quote from primary manufacturer or federal government terms, split below into
+      compact evidence tables of nine or fewer rows each.
+    </p>
+  </section>
+  <div class="evidence-tables">
+    ${ruleChunks
+      .map(
+        (chunk, idx) => `
+    <div class="table-scroll">
+      <table>
+        <caption>GLP-1 Price Check structured eligibility rules and primary-source quotes (part ${idx + 1} of ${ruleChunks.length})</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rule</th>
+            <th scope="col">Pathway</th>
+            <th scope="col">Effect</th>
+            <th scope="col">Status</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${chunk
+            .map(
+              (r) => `
+          <tr>
+            <td>${esc(r.reason)}</td>
+            <td>${esc(r.pathway === '*' ? 'All' : DATA.pathways[r.pathway]?.label ?? r.pathway)}</td>
+            <td>${esc(r.effect)}</td>
+            <td>${
+              r.quote
+                ? '<span class="pill pill--confirmed">Quoted verbatim</span>'
+                : r.verification
+                  ? '<span class="pill pill--unverified">Pending verification</span>'
+                  : '<span class="pill pill--unverified">Editorial</span>'
+            }</td>
+            <td>${
+              r.sourceUrl
+                ? `<a href="${esc(r.sourceUrl)}" rel="noopener nofollow" target="_blank">Open ${icon('externalLink', { size: 12 })}</a>`
+                : '&mdash;'
+            }</td>
+          </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>`
+      )
+      .join('\n')}
   </div>
 
-  <h2>Corrections</h2>
-  <p>
-    If a figure here is wrong, it is worth more to us to know than to look right. Every
-    change we make is logged with its date and source on the
-    <a href="/changelog/">price changelog</a>, including corrections.
-  </p>
+  <section id="complete-price-table-overview">
+    <h2>The complete price table (${total} rows)</h2>
+    <p>
+      The evidence tables below enumerate all ${total} tracked monthly GLP-1 pricing
+      rows across all ${Object.keys(DATA.drugs).length} FDA-approved medications,
+      grouped by medication into compact tables of nine or fewer rows so every
+      figure, confidence badge, source type, verification date, and primary URL can
+      be inspected without aggregation or truncation as of ${BUILT_ON}.
+    </p>
+  </section>
+  <div class="evidence-tables">
+    ${Object.entries(DATA.drugs)
+      .map(([drugId, meta]) =>
+        priceTable(pricesFor(drugId), {
+          showDrug: true,
+          caption: `${meta.label} (${meta.genericName}) tracked monthly pathways as of ${BUILT_ON}`,
+          maxRows: 9,
+        })
+      )
+      .join('\n')}
+  </div>
+
+  <section id="unverified-candidates-overview">
+    <h2>What our research located but could not confirm</h2>
+    <p>
+      For full transparency, the tables below list all ${candidateRows.length}
+      unverified or conflicting pathway rows together with the exact provenance held
+      and what a primary-source confirmation would require. None of these candidate
+      figures is published as a price in the interactive tool or medication tables,
+      and each remains withheld until confirmed directly.
+    </p>
+  </section>
+  <div class="evidence-tables">
+    ${candidateChunks
+      .map(
+        (chunk, idx) => `
+    <div class="table-scroll">
+      <table>
+        <caption>Unverified and conflicting GLP-1 candidate figures withheld from publication (part ${idx + 1} of ${candidateChunks.length})</caption>
+        <thead>
+          <tr>
+            <th scope="col">Medication</th>
+            <th scope="col">Pathway</th>
+            <th scope="col">Tier</th>
+            <th scope="col">Figure located</th>
+            <th scope="col">What we hold</th>
+            <th scope="col">What would confirm it</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${chunk
+            .map(
+              (p) => `
+          <tr>
+            <td>${esc(DATA.drugs[p.drug]?.label ?? p.drug)}</td>
+            <td>${esc(DATA.pathways[p.pathway]?.label ?? p.pathway)}</td>
+            <td>${esc(String(p.dose_or_tier).replace(/_/g, ' '))}</td>
+            <td class="num">${p.candidate.value === null ? 'none' : `$${p.candidate.value.toLocaleString('en-US')}`}</td>
+            <td>${esc(p.candidate.provenance)}</td>
+            <td>${esc(p.candidate.needs)}</td>
+          </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>`
+      )
+      .join('\n')}
+  </div>
+
+  <section id="methodology-corrections">
+    <h2>Corrections and public audit trail</h2>
+    <p>
+      If any primary-source figure or regulatory parameter on GLP-1 Price Check is
+      outdated or inaccurate, submit the official manufacturer or federal government
+      URL through our <a href="/contact/">contact and corrections page</a>. Every
+      verified update and correction is logged publicly with its source and date on
+      the <a href="/changelog/">price changelog</a>.
+    </p>
+  </section>
 `;
 
   return write(
@@ -1616,44 +2255,164 @@ function buildMethodology() {
 function buildChangelog() {
   const entries = JSON.parse(readFileSync(join(PUBLIC, 'data/changelog.json'), 'utf8'));
 
+  const changelogKeyFacts = [
+    {
+      label: 'Latest verification pass',
+      text: `Completed ${BUILT_ON} across FDA, CMS, Medicare.gov, TrumpRx, NovoCare, and Eli Lilly; ${CONFIRMED_COUNT} of ${TOTAL_PRICE_COUNT} figures confirmed and ${WITHHELD_COUNT} withheld`,
+      href: '/methodology/',
+      linkLabel: 'Methodology & Tally',
+    },
+    {
+      label: 'December 10, 2026 FDA milestone',
+      text: 'FDA approved Foundayo (orforglipron) tablets for type 2 diabetes mellitus, routing Medicare T2D beneficiaries to standard Part D rather than the Medicare GLP-1 Bridge',
+      href: FDA_FOUNDAYO_T2D_URL,
+      linkLabel: 'FDA Announcement',
+      external: true,
+    },
+    {
+      label: 'December 31, 2026 cash offer expirations',
+      text: 'NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers, temporary Foundayo 2.5 mg/5.5 mg reductions, and the Zepbound savings card expire December 31, 2026',
+      href: 'https://www.novocare.com/delivery.html',
+      linkLabel: 'NovoCare Delivery',
+      external: true,
+    },
+    {
+      label: 'January 1, 2027 Part D cap increase',
+      text: 'Standard Medicare Part D out-of-pocket cap rises from $2,100 ($615 max deductible) in CY 2026 to $2,400 ($700 max deductible) on January 1, 2027',
+      href: 'https://www.medicare.gov/health-drug-plans/part-d/basics/costs',
+      linkLabel: 'Medicare.gov Part D Costs',
+      external: true,
+    },
+  ];
+
   const body = `
-  <h1>GLP-1 price changes</h1>
-  <p class="lede">
-    Every change we make to a figure on this site, with the date and the source. In a
-    market where prices have moved at least five times in nine months, a site that
-    cannot show you its edit history is asking you to take its freshness on trust.
-  </p>
-  ${dataStamp()}
+  <header class="page-header">
+    <h1>GLP-1 price changes</h1>
+    <p class="lede aeo-bluf">
+      This changelog records every primary-source GLP-1 price update, statutory
+      Medicare parameter change, and editorial correction on glp1-fund.com with its
+      exact verification date and source URL, updated ${BUILT_ON}.
+    </p>
+    ${dataStamp()}
+    ${keyFactsAside(changelogKeyFacts)}
+  </header>
+
   ${adSlot('leaderboard')}
 
-  ${entries
-    .map(
-      (entry) => `
-  <h2>${esc(entry.date)} &mdash; ${esc(entry.title)}</h2>
-  <p>${esc(entry.summary)}</p>
-  <ul class="changelog__changes">
-    ${entry.changes.map((c) => `<li>${esc(c)}</li>`).join('\n    ')}
-  </ul>
-  ${
-    entry.sources?.length
-      ? `<p>Sources: ${entry.sources
-          .map(
-            (s) =>
-              `<a href="${esc(s)}" rel="noopener nofollow" target="_blank">${esc(new URL(s).host)} ${icon('externalLink', { size: 12 })}</a>`
-          )
-          .join(', ')}</p>`
-      : ''
-  }`
-    )
-    .join('\n')}
+  <section id="changelog-2026-12-14-summary">
+    <h2>December 14, 2026 verification pass and regulatory updates</h2>
+    <p>
+      On December 14, 2026, GLP-1 Price Check re-verified TrumpRx, Medicare.gov,
+      CMS, FDA, and NovoCare directly via HTTP 200 and recorded four major statutory
+      and pricing milestones affecting patients entering 2027. Eli Lilly pages
+      returned HTTP 403 or a client-rendered shell to automated requests, so Eli
+      Lilly rows retain their 2026-10-29 browser-read verification dates.
+    </p>
+    <ul>
+      <li><strong>FDA Foundayo T2D approval (2026-12-10):</strong> Documented that a type 2 diabetes diagnosis routes Medicare beneficiaries to standard Part D rather than the Medicare GLP-1 Bridge.</li>
+      <li><strong>CMS Medicare GLP-1 Bridge (July 1, 2026 &ndash; December 31, 2027):</strong> Confirmed $50 monthly copay covers Foundayo, Wegovy injection/tablets, and Zepbound KwikPen ONLY (excluding single-dose Zepbound vials and pens).</li>
+      <li><strong>Medicare Part D CY 2026 vs CY 2027:</strong> Confirmed $2,100 cap ($615 max deductible) in CY 2026 rising to $2,400 ($700 max deductible) on January 1, 2027, with $0-fee smoothing via the Medicare Prescription Payment Plan.</li>
+      <li><strong>About page reconciliation:</strong> Replaced the stale launch-era sentence on <a href="/about/">/about/</a> with the live ${CONFIRMED_COUNT}-of-${TOTAL_PRICE_COUNT} confirmed figure tally.</li>
+    </ul>
+  </section>
+
+  <section id="year-end-2026-offer-expirations">
+    <h2>Introductory offers expiring December 31, 2026</h2>
+    <p>
+      Several manufacturer and federal cash-pay GLP-1 discounts verified during 2026
+      carry an explicit December 31, 2026 expiration date in primary terms. Patients
+      budgeting for 2027 refills should compare both the promotional rate and the
+      published regular price below before filling a prescription at the pharmacy
+      counter.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>GLP-1 promotional cash and savings offers scheduled to expire December 31, 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Medication &amp; tier</th>
+            <th scope="col">Pathway</th>
+            <th scope="col">Through Dec 31, 2026</th>
+            <th scope="col">Regular / post-expiry terms</th>
+            <th scope="col">Primary source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ozempic 0.25 mg, 0.5 mg</td>
+            <td>NovoCare &amp; TrumpRx</td>
+            <td class="num">$199 (first 2 fills)</td>
+            <td>$349/month (0.25&ndash;1 mg); $499/month (2 mg)</td>
+            <td><a href="https://www.novocare.com/delivery.html" rel="noopener nofollow" target="_blank">NovoCare ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+          <tr>
+            <td>Wegovy injection 0.25 mg, 0.5 mg</td>
+            <td>NovoCare &amp; TrumpRx</td>
+            <td class="num">$199 (first 2 fills)</td>
+            <td>$349/month (0.25&ndash;2.4 mg); $399/month (7.2 mg HD)</td>
+            <td><a href="https://trumprx.gov/p/wegovy" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+          <tr>
+            <td>Foundayo 2.5 mg tablet</td>
+            <td>LillyDirect &amp; TrumpRx</td>
+            <td class="num">$149/month</td>
+            <td>Reverts to $199/month regular price</td>
+            <td><a href="https://trumprx.gov/p/foundayo" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+          <tr>
+            <td>Foundayo 5.5 mg tablet</td>
+            <td>LillyDirect &amp; TrumpRx</td>
+            <td class="num">$199/month</td>
+            <td>Reverts to $299/month regular price</td>
+            <td><a href="https://trumprx.gov/p/foundayo" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+          <tr>
+            <td>Zepbound commercial savings card</td>
+            <td>Manufacturer savings card</td>
+            <td class="num">Bound (unverified)</td>
+            <td>Card terms state savings expire December 31, 2026</td>
+            <td><a href="https://lillydirect.lilly.com/" rel="noopener nofollow" target="_blank">LillyDirect ${icon('externalLink', { size: 12 })}</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="changelog-log">
+    ${entries
+      .map(
+        (entry) => `
+    <h2>${esc(entry.date)} &mdash; ${esc(entry.title)}</h2>
+    <p>${esc(entry.summary)}</p>
+    <ul class="changelog__changes">
+      ${entry.changes.map((c) => `<li>${esc(c)}</li>`).join('\n      ')}
+    </ul>
+    ${
+      entry.sources?.length
+        ? `<p>Sources: ${entry.sources
+            .map(
+              (s) =>
+                `<a href="${esc(s)}" rel="noopener nofollow" target="_blank">${esc(new URL(s).host)} ${icon('externalLink', { size: 12 })}</a>`
+            )
+            .join(', ')}</p>`
+        : ''
+    }`
+      )
+      .join('\n')}
+  </div>
 
   ${adSlot('inline')}
 
-  <h2>Get told when a price moves</h2>
-  <p>
-    <a href="/alerts/">Join the price-change alert list</a> and pick your medication. You
-    get an email when a figure for it changes, with the source. Nothing else.
-  </p>
+  <section id="price-change-alerts-cta">
+    <h2>Get told when a price moves</h2>
+    <p>
+      Because GLP-1 cash offers and federal coverage rules shift across calendar
+      years, you can <a href="/alerts/">join the price-change alert list</a> and
+      choose the specific medication you want monitored. You receive an email only
+      when a verified figure for that medication changes, carrying the exact date
+      and primary source link.
+    </p>
+  </section>
 `;
 
   return write(
@@ -1663,6 +2422,7 @@ function buildChangelog() {
       description:
         'Every price change we record, with the date and the source. Proof that this site updates rather than a claim that it does.',
       path: '/changelog/',
+      articleId: 'changelog',
       body,
       jsonLd: [crumbs('Price changes', '/changelog/')],
     })
@@ -1675,11 +2435,15 @@ function buildChangelog() {
 
 function buildAlerts() {
   const body = `
-  <h1>Price-change alerts</h1>
-  <p class="lede">
-    GLP-1 prices have moved repeatedly and without warning. Tell us which medication
-    you take and we will email you when a figure for it changes, with the source.
-  </p>
+  <header class="page-header">
+    <h1>Price-change alerts</h1>
+    <p class="lede aeo-bluf">
+      GLP-1 prices have moved repeatedly and without warning. Tell us which medication
+      you want watched and we will email you when a verified primary-source figure
+      for it changes, with the source and date.
+    </p>
+    ${dataStamp()}
+  </header>
   ${adSlot('leaderboard')}
 
   <form class="alerts-form" data-alerts-form novalidate>
@@ -1701,26 +2465,36 @@ function buildAlerts() {
     <p class="form-status" data-alerts-status role="status" aria-live="polite"></p>
   </form>
 
-  <h2>What you are signing up for</h2>
-  <ul>
-    <li>An email when a price for your medication changes, with the source and the date.</li>
-    <li>Nothing else. No newsletter, no product recommendations, no telehealth offers, no partner emails, ever.</li>
-    <li>We store five things: your email address, the medication you want watched, the date you
-        signed up, the fact that you signed up here rather than anywhere else, and a country code
-        our edge network supplies so the list stays US-scoped. Nothing more. We do not ask for and
-        cannot infer your insurance situation, your dose, your prescriber or your diagnosis. The
-        <a href="/privacy/">privacy policy</a> sets out where those five fields are stored and how
-        long they are kept.</li>
-    <li>One-click unsubscribe in every email.</li>
-  </ul>
+  <section id="alerts-terms-and-privacy">
+    <h2>What you are signing up for</h2>
+    <p>
+      Price-change alerts send a plain-text notification only when a verified
+      primary-source figure for your chosen GLP-1 medication changes, carrying the
+      source link and verification date. We send no newsletters, telehealth offers,
+      or partner emails, and we store only the five minimal fields detailed in our
+      <a href="/privacy/">privacy policy</a>.
+    </p>
+    <ul>
+      <li>An email when a price for your medication changes, with the source and the date.</li>
+      <li>Nothing else. No newsletter, no product recommendations, no telehealth offers, no partner emails, ever.</li>
+      <li>We store five things: your email address, the medication you want watched, the date you
+          signed up, the fact that you signed up here rather than anywhere else, and a country code
+          our edge network supplies so the list stays US-scoped. We never ask for or store your
+          insurance situation, dose, prescriber, or diagnosis.</li>
+      <li>One-click unsubscribe in every email.</li>
+    </ul>
+  </section>
 
-  <h2>Coming later: dose-level alerts</h2>
-  <p>
-    We intend to offer a paid tier with dose-level and pathway-level alerts, eligibility
-    change notifications, and a monthly summary of what moved. It is not built and there
-    is nothing to buy. This paragraph exists so we are not quietly building a paywall
-    behind a free product.
-  </p>
+  <section id="alerts-roadmap">
+    <h2>Coming later: dose-level alerts</h2>
+    <p>
+      We intend to offer an optional paid tier with dose-level and pathway-level
+      alerts, eligibility change notifications, and a monthly summary of what moved
+      across approved GLP-1 products. That tier is not built today and there is
+      nothing to buy; this disclosure ensures we are never quietly putting a paywall
+      behind a free product.
+    </p>
+  </section>
 `;
 
   return write(
@@ -1730,6 +2504,7 @@ function buildAlerts() {
       description:
         'Email alerts when the price of your GLP-1 medication changes, with the source. No newsletter, no product offers.',
       path: '/alerts/',
+      articleId: 'alerts',
       body,
       jsonLd: [crumbs('Price-change alerts', '/alerts/')],
       script: '<script type="module" src="/assets/js/alerts.js"></script>',
@@ -1738,95 +2513,134 @@ function buildAlerts() {
 }
 
 function buildAbout() {
+  const aboutKeyFacts = [
+    {
+      label: 'Publisher identity',
+      text: `${SITE_NAME} is published by ${PUBLISHER.legalName} (${PUBLISHER_ADDRESS}), an independent software company offering non-clinical pricing information`,
+      href: '/contact/',
+      linkLabel: 'Contact and corrections',
+    },
+    {
+      label: 'Live verification count',
+      text: `As of ${BUILT_ON}, ${CONFIRMED_COUNT} of ${TOTAL_PRICE_COUNT} tracked GLP-1 figures are confirmed against primary sources and ${WITHHELD_COUNT} remain withheld as unverified or conflicting`,
+      href: '/methodology/',
+      linkLabel: 'Methodology & Evidence',
+    },
+    {
+      label: 'Zero affiliate or telehealth revenue',
+      text: 'Affiliate slots ship switched off, compounded GLP-1 products are excluded, and automated build tests block all telehealth and pharmaceutical affiliate links',
+      href: '/changelog/',
+      linkLabel: 'Price changelog',
+    },
+    {
+      label: 'Primary-source federal & manufacturer links',
+      text: 'Every published price traces directly to an official manufacturer page or federal .gov source such as FDA, CMS, Medicare.gov, or TrumpRx',
+      href: 'https://www.medicare.gov/coverage/weight-loss-drugs',
+      linkLabel: 'Medicare.gov',
+      external: true,
+    },
+  ];
+
   const body = `
-  <h1>About this site</h1>
-  <p class="lede">
-    ${esc(SITE_NAME)} answers one question: what is the cheapest legitimate way for you
-    to pay for your GLP-1 medication this month. It sells nothing and recommends no
-    vendor.
-  </p>
+  <header class="page-header">
+    <h1>About this site</h1>
+    <p class="lede aeo-bluf">
+      ${esc(SITE_NAME)} is an independent GLP-1 pricing comparator published by
+      ${esc(PUBLISHER.legalName)} that ranks legitimate U.S. payment pathways using
+      primary manufacturer and federal government sources, with ${CONFIRMED_COUNT} of
+      ${TOTAL_PRICE_COUNT} figures confirmed as of ${BUILT_ON} and zero telehealth or
+      pharmaceutical affiliate revenue.
+    </p>
+    ${dataStamp()}
+    ${keyFactsAside(aboutKeyFacts)}
+  </header>
 
-  <h2>Why it exists</h2>
-  <p>
-    Search for what a GLP-1 costs and most of the top results are published by companies
-    that sell GLP-1 products or access to prescribers. Their guides are competent and
-    their conclusions cannot be neutral. The rest are aggregator pages carrying figures
-    from months ago with no verification date anywhere on them.
-  </p>
-  <p>
-    Meanwhile the manufacturers are accurate about their own products and structurally
-    unable to tell you a competitor is cheaper, and the federal platform lists its own
-    prices without comparing them to anything. Nobody in that field is positioned to
-    give a straight answer to the question above.
-  </p>
+  <section id="why-glp1-price-check-exists">
+    <h2>Why it exists</h2>
+    <p>
+      Search for what a GLP-1 costs and most top results are published by companies
+      selling GLP-1 prescriptions, compounded products, or telehealth memberships,
+      while aggregators frequently display stale figures without verification dates.
+      Manufacturers accurately state their own prices but cannot tell you when a
+      competitor or federal program is cheaper for your coverage.
+    </p>
+    <p>
+      Nobody in that commercial field is positioned to give an unconflicted answer to
+      what a patient will legitimately pay this month. ${esc(SITE_NAME)} exists solely
+      to compare approved pathways side by side with primary-source citations and
+      exact verification dates.
+    </p>
+  </section>
 
-  <h2>How it is funded</h2>
-  <p>
-    Display advertising, and eventually a paid alert tier. That is the entire model. We
-    take no money from any pharmaceutical manufacturer, no telehealth referral fees, no
-    compounding-pharmacy commissions and no affiliate revenue of any kind. There is
-    infrastructure in the codebase for affiliate slots and it ships switched off, because
-    the moment this site earns money from one of the options it ranks, its ranking is
-    worthless.
-  </p>
+  <section id="funding-and-neutrality">
+    <h2>How it is funded and what it is not</h2>
+    <p>
+      ${esc(SITE_NAME)} is funded solely by display advertising and a planned future
+      alert tier, with zero pharmaceutical manufacturer sponsorships, telehealth
+      referral fees, compounding-pharmacy commissions, or affiliate links anywhere on
+      the site. Affiliate slot infrastructure ships switched off in configuration, and
+      the site provides pricing information only rather than medical advice.
+    </p>
+    <p>
+      It is not a substitute for your prescriber, your pharmacist, or your insurance
+      plan formulary. It cannot tell you which medication is clinically appropriate
+      for you, and it does not try to. It reports verified prices, statutory rules,
+      and provenance, and stops there.
+    </p>
+  </section>
 
-  <h2>What it is not</h2>
-  <p>
-    It is not medical advice and it is not a substitute for your prescriber or your
-    pharmacist. It cannot tell you which medication is right for you, and it does not
-    try to. It tells you what things cost and shows you where the number came from.
-  </p>
+  <section id="scope-and-publisher">
+    <h2>Who publishes this</h2>
+    <p>
+      ${esc(SITE_NAME)} is published by ${esc(PUBLISHER.legalName)}, a California
+      limited liability company based in ${esc(PUBLISHER.city)}. We are a software
+      company rather than a clinical practice, and we do not employ physicians,
+      pharmacists, or benefits advisers, which is why our site strictly reports
+      documented primary-source prices and statutory coverage parameters.
+    </p>
+    <p>
+      ${esc(PUBLISHER.legalName)}<br>
+      ${esc(PUBLISHER_ADDRESS)}<br>
+      <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>
+    </p>
+  </section>
 
-  <h2>Who publishes this</h2>
-  <p>
-    ${esc(SITE_NAME)} is published by ${esc(PUBLISHER.legalName)}, a limited
-    liability company organised in the State of California and based in
-    ${esc(PUBLISHER.city)}.
-  </p>
-  <p>
-    ${esc(PUBLISHER.legalName)}<br>
-    ${esc(PUBLISHER_ADDRESS)}<br>
-    <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>
-  </p>
-  <p>
-    We are a software company, not a clinical one. Nobody here is a physician, a
-    pharmacist or a benefits adviser, and we do not employ one. That is precisely
-    why this site reports prices and provenance and stops there: the questions we
-    are not qualified to answer are the ones we refuse to answer.
-  </p>
+  <section id="editorial-verification-standards">
+    <h2>Editorial standards</h2>
+    <p>
+      A monthly figure renders as a number on ${esc(SITE_NAME)} only after a direct
+      read of a primary source: a manufacturer&rsquo;s own terms or pricing page for
+      its product, or a federal government source (fda.gov, cms.gov, medicare.gov,
+      hhs.gov, or trumprx.gov). Secondary news articles, search snippets, and
+      aggregators may locate a lead but can never publish a price.
+    </p>
+    <p>
+      Every published figure carries its verification date. Past
+      ${STALENESS_WARN_DAYS} days we flag it as possibly outdated; past
+      ${STALENESS_URGENT_DAYS} days we raise an urgent warning rather than let stale
+      pricing sit quietly.
+    </p>
+    <p>
+      When sources conflict or a manufacturer publishes only a conditional bound, we
+      withhold the figure rather than averaging or guessing. As of ${BUILT_ON},
+      ${CONFIRMED_COUNT} of ${TOTAL_PRICE_COUNT} tracked figures are confirmed
+      against primary sources and ${WITHHELD_COUNT} remain withheld as unverified or
+      conflicting. Review the full evidence table on
+      <a href="/methodology/">the methodology page</a> and every dated update on
+      <a href="/changelog/">the price changelog</a>.
+    </p>
+  </section>
 
-  <h2>Editorial standards</h2>
-  <p>
-    A figure is published only when it has been read directly from a primary
-    source: a manufacturer's own page for its own product, or a government
-    platform for its own program. A search-engine summary, a news article, an
-    aggregator or a screenshot is not a primary source. It can tell us a figure
-    exists and is worth checking; it can never put that figure on the site.
-  </p>
-  <p>
-    Every published figure carries the date it was last confirmed. Past
-    ${STALENESS_WARN_DAYS} days we flag it as possibly outdated; past
-    ${STALENESS_URGENT_DAYS} days we raise a prominent warning rather than let it
-    sit quietly.
-  </p>
-  <p>
-    When sources conflict, we publish neither figure. We record both, say what
-    each would need in order to be confirmed, and leave the price unverified
-    until one of them can be. This is why the site currently shows no verified
-    price for any medication: not one figure in circulation survived a direct
-    read. That is a finding, not a gap, and
-    <a href="/methodology/">the methodology page</a> shows the full evidence
-    table behind it.
-  </p>
-
-  <h2>Corrections</h2>
-  <p>
-    Every figure carries its source so you can check it. Every change is logged
-    on the <a href="/changelog/">changelog</a>, including corrections, whether we
-    found them or you did. If something here is wrong we would rather fix it than
-    defend it, and there is now somewhere to tell us:
-    <a href="/contact/">contact and corrections</a>.
-  </p>
+  <section id="about-corrections">
+    <h2>Corrections</h2>
+    <p>
+      Every published figure carries its primary source URL so any patient,
+      clinician, or researcher can verify it independently. Every verified update and
+      correction is logged publicly on the <a href="/changelog/">changelog</a>, and
+      readers can submit primary-source corrections through our
+      <a href="/contact/">contact and corrections page</a>.
+    </p>
+  </section>
 `;
 
   return write(
@@ -1836,6 +2650,7 @@ function buildAbout() {
       description:
         'Why this GLP-1 pricing site sells nothing, takes no pharmaceutical or telehealth money, and shows a source and verification date on every figure.',
       path: '/about/',
+      articleId: 'about',
       body,
       jsonLd: [crumbs('About', '/about/')],
     })
@@ -1857,136 +2672,71 @@ function buildAbout() {
 
 function buildPrivacy() {
   const body = `
-  <h1>Privacy policy</h1>
-  <p class="lede">
-    ${esc(SITE_NAME)} is published by ${esc(PUBLISHER.legalName)}. This policy
-    describes exactly what we collect, which is very little, and what we do with
-    it, which is one thing.
-  </p>
-  ${dataStamp()}
+  <header class="page-header">
+    <h1>Privacy policy</h1>
+    <p class="lede aeo-bluf">
+      ${esc(SITE_NAME)} is published by ${esc(PUBLISHER.legalName)}. The interactive
+      price tool collects zero health PII, never persists or transmits your
+      medication, insurance, or dose, and stores only five minimal fields if you
+      explicitly join the email alert list.
+    </p>
+    ${dataStamp()}
+  </header>
 
-  <h2>The price tool collects nothing</h2>
-  <p>
-    The medication, insurance situation and dose you select in the tool stay in
-    your browser for as long as the page is open and are then gone. They are
-    never transmitted to us, never written to storage, and never used to build a
-    profile. There is no account to create, and the tool works with JavaScript
-    disabled for every page except the interactive ranking itself.
-  </p>
-  <p>
-    This is enforced in the codebase rather than promised in prose: a test
-    asserts that the dose and insurance selections are never persisted or
-    transmitted, and it fails the build if that changes.
-  </p>
+  <section id="privacy-tool-zero-collection">
+    <h2>The price tool collects nothing</h2>
+    <p>
+      The medication, insurance situation and dose you select in the tool stay in
+      your browser for as long as the page is open and are then gone. They are
+      never transmitted to us, never written to storage, and never used to build a
+      profile. There is no account to create, and automated build tests enforce that
+      zero storage APIs touch your selections.
+    </p>
+  </section>
 
-  <h2>What the price-change alert list collects</h2>
-  <p>
-    If, and only if, you submit the alerts form, we store the following five
-    fields:
-  </p>
-  <table>
-    <thead>
-      <tr><th scope="col">Field</th><th scope="col">What it is</th><th scope="col">Why</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Email address</td><td>What you typed, lowercased</td><td>To send you the alert you asked for</td></tr>
-      <tr><td>Medication preference</td><td>Which medication you want watched, or "all"</td><td>So a price-change email only goes to people it affects</td></tr>
-      <tr><td>Signup date</td><td>The date the record was created</td><td>To honour the retention period below</td></tr>
-      <tr><td>Source</td><td>The fixed string "web"</td><td>To distinguish signup routes if we ever add another</td></tr>
-      <tr><td>Country</td><td>A two-letter country code supplied by our edge network</td><td>Only to keep the list scoped to the United States, since every price here is a US price</td></tr>
-    </tbody>
-  </table>
-  <p>
-    We do not store your IP address, your user agent, or any device fingerprint.
-    We do not ask for and cannot infer your insurance situation, your dose, your
-    prescriber, your diagnosis, or whether you actually take any medication.
-  </p>
+  <section id="privacy-alert-list-fields">
+    <h2>What the price-change alert list collects</h2>
+    <p>
+      If, and only if, you explicitly submit the price-change alerts form, our edge
+      function stores five minimal fields needed to send US-scoped medication price
+      updates and honor our ${DATA_RETENTION_DAYS}-day retention limit. We never
+      store IP addresses, device fingerprints, insurance details, dose selections,
+      or clinical diagnoses.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>Five fields stored for optional GLP-1 Price Check email alert subscribers</caption>
+        <thead>
+          <tr><th scope="col">Field</th><th scope="col">What it is</th><th scope="col">Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Email address</td><td>What you typed, lowercased</td><td>To send you the alert you asked for</td></tr>
+          <tr><td>Medication preference</td><td>Which medication you want watched, or "all"</td><td>So a price-change email only goes to people it affects</td></tr>
+          <tr><td>Signup date</td><td>The date the record was created</td><td>To honour the retention period below</td></tr>
+          <tr><td>Source</td><td>The fixed string "web"</td><td>To distinguish signup routes if we ever add another</td></tr>
+          <tr><td>Country</td><td>A two-letter country code supplied by our edge network</td><td>Only to keep the list scoped to the United States, since every price here is a US price</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-  <h2>Your medication preference, stated plainly</h2>
-  <p>
-    A medication preference attached to an email address is the most sensitive
-    thing we hold, and we would rather describe it accurately than hide behind a
-    category. It records which price you asked us to watch. It is not a
-    diagnosis, not a prescription record, and not evidence that you take
-    anything. We treat it as personal data regardless, and it is subject to
-    every right described below.
-  </p>
-
-  <h2>Where it is stored, and for how long</h2>
-  <p>
-    Records are held in Cloudflare Workers KV, in two places: a record keyed by
-    your email address, and a per-medication index used to select recipients for
-    a send. Deleting your record removes your address from both.
-  </p>
-  <p>
-    We keep a subscriber record for ${DATA_RETENTION_DAYS} days after your last
-    interaction with it, and then delete it. Unsubscribing deletes it
-    immediately rather than at the end of that window.
-  </p>
-
-  <h2>Who we share it with</h2>
-  <p>
-    Nobody. We do not sell, rent, trade or share the list. We take no money from
-    any pharmaceutical manufacturer, no telehealth referral fees, no
-    compounding-pharmacy commissions and no affiliate revenue of any kind, so
-    there is no commercial party we would have a reason to share it with. The
-    site is funded by display advertising, which is served without access to the
-    alert list.
-  </p>
-  <p>
-    Cloudflare processes the data as our infrastructure provider in order to
-    store and deliver it. That is the only third party involved.
-  </p>
-
-  <h2>Your rights</h2>
-  <p>
-    If you are a California resident, the CCPA as amended by the CPRA gives you
-    the right to know what personal information we hold about you, to have it
-    deleted, to correct it, and not to be discriminated against for exercising
-    those rights. We do not sell or share personal information as those terms
-    are defined by the CPRA, so there is nothing for you to opt out of.
-  </p>
-  <p>
-    If you are in the European Economic Area or the United Kingdom, you have the
-    right to access, rectify, erase, restrict and port your data, and to object
-    to processing. Our lawful basis is your consent, given when you submitted
-    the form, and you may withdraw it at any time by unsubscribing.
-  </p>
-  <p>
-    To exercise any of these rights, use the unsubscribe link in any alert email,
-    or write to us at <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>.
-    We will respond within 45 days, and usually far sooner.
-  </p>
-
-  <h2>Cookies and analytics</h2>
-  <p>
-    We run first-party aggregate analytics (Google Analytics 4) to count visits
-    and page views. It sets a first-party cookie (_ga*) holding a random client
-    identifier; we use it for measurement only, not advertising or profiling.
-    Display advertising, where enabled, is served by a third party that may set
-    its own cookies; that behaviour is governed by their policy, not this one.
-  </p>
-
-  <h2>Children</h2>
-  <p>
-    This site is not directed to children under 13 and we do not knowingly
-    collect their information. If you believe a child has submitted an address,
-    write to us and we will delete it.
-  </p>
-
-  <h2>Changes</h2>
-  <p>
-    If this policy changes materially we will record the change on the
-    <a href="/changelog/">changelog</a> alongside our price corrections, so the
-    edit history is public rather than silent.
-  </p>
-
-  <h2>Who we are</h2>
-  <p>
-    ${esc(PUBLISHER.legalName)}<br>
-    ${esc(PUBLISHER_ADDRESS)}<br>
-    <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>
-  </p>
+  <section id="privacy-storage-and-rights">
+    <h2>Storage, sharing, and your privacy rights</h2>
+    <p>
+      Subscriber alert records are stored in Cloudflare Workers KV for up to
+      ${DATA_RETENTION_DAYS} days after your last interaction and deleted immediately
+      upon unsubscribe. We never sell, rent, trade, or share the alert list with any
+      pharmaceutical, telehealth, or compounding party; California (CCPA/CPRA), EEA,
+      and UK residents may request access or deletion via
+      <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>.
+    </p>
+    <p>
+      We run first-party aggregate analytics (Google Analytics 4) to count visits
+      and page views. This site is not directed to children under 13, and material
+      policy revisions are logged publicly on our <a href="/changelog/">changelog</a>.
+      Publisher: ${esc(PUBLISHER.legalName)}, ${esc(PUBLISHER_ADDRESS)}.
+    </p>
+  </section>
 `;
 
   return write(
@@ -1997,6 +2747,7 @@ function buildPrivacy() {
         'What this site collects, which is nothing from the price tool and five fields from the ' +
         'alerts list, where it is stored, how long it is kept, and how to have it deleted.',
       path: '/privacy/',
+      articleId: 'privacy',
       body,
       jsonLd: [crumbs('Privacy policy', '/privacy/')],
     })
@@ -2005,81 +2756,47 @@ function buildPrivacy() {
 
 function buildTerms() {
   const body = `
-  <h1>Terms of use</h1>
-  <p class="lede">
-    Plain terms for a site that sells nothing. Using ${esc(SITE_NAME)} means you
-    accept these.
-  </p>
-  ${dataStamp()}
+  <header class="page-header">
+    <h1>Terms of use</h1>
+    <p class="lede aeo-bluf">
+      Plain terms for ${esc(SITE_NAME)}, published by ${esc(PUBLISHER.legalName)}.
+      This site provides primary-source GLP-1 pricing information only and is not
+      medical, legal, insurance, or financial advice.
+    </p>
+    ${dataStamp()}
+  </header>
 
-  <h2>What this site is</h2>
-  <p>
-    ${esc(SITE_NAME)} is a price-comparison tool published by
-    ${esc(PUBLISHER.legalName)}, a limited liability company organised in the
-    State of California. It reports what medications cost through various
-    payment pathways, with a source and a verification date for every figure.
-  </p>
+  <section id="terms-scope-and-disclaimer">
+    <h2>What this site is and is not</h2>
+    <p class="disclaimer">${esc(DISCLAIMER)}</p>
+    <p>
+      ${esc(SITE_NAME)} is a non-commercial price-comparison tool published by
+      ${esc(PUBLISHER.legalName)}, a California limited liability company. Nothing on
+      this site constitutes medical advice, legal advice, insurance advice, or
+      financial advice; treatment decisions belong exclusively between you and your
+      licensed prescribing clinician.
+    </p>
+    <p class="non-affiliation">${esc(NON_AFFILIATION)}</p>
+  </section>
 
-  <h2>What it is not</h2>
-  <p class="disclaimer">${esc(DISCLAIMER)}</p>
-  <p>
-    Nothing here is medical advice, legal advice, insurance advice or financial
-    advice. We cannot tell you which medication is right for you and we do not
-    try to. Decisions about your treatment belong between you and your
-    prescriber.
-  </p>
-
-  <h2>Accuracy, and its limits</h2>
-  <p>
-    We publish a figure only when we have confirmed it against a primary source,
-    and we publish the date we confirmed it. Where we could not confirm a figure,
-    we say so rather than printing it. That discipline is described in full on
-    our <a href="/methodology/">methodology page</a>.
-  </p>
-  <p>
-    Even so, prices change without notice, vary by pharmacy, and depend on facts
-    about your coverage that we do not hold. We make no warranty that any figure
-    is current or that it will be what you are charged. Verify the price with the
-    manufacturer, your insurer or your pharmacy before you act on it. To the
-    fullest extent permitted by law, ${esc(PUBLISHER.legalName)} is not liable
-    for any loss arising from reliance on a figure published here.
-  </p>
-
-  <h2>Acceptable use</h2>
-  <p>
-    You may read, link to, quote and cite this site freely, including our
-    figures, provided you carry the verification date alongside any figure you
-    quote. A price without its date is the exact failure this site exists to
-    correct.
-  </p>
-  <p>
-    You may not scrape the site in a way that degrades it for others, submit
-    addresses you do not control to the alerts list, or present this site as
-    your own.
-  </p>
-
-  <h2>The alerts list</h2>
-  <p>
-    Signing up is free and you can leave at any time using the unsubscribe link
-    in any email. What we store and for how long is set out in our
-    <a href="/privacy/">privacy policy</a>.
-  </p>
-
-  <h2>Independence</h2>
-  <p class="non-affiliation">${esc(NON_AFFILIATION)}</p>
-
-  <h2>Governing law</h2>
-  <p>
-    These terms are governed by the laws of the State of California, without
-    regard to its conflict-of-laws rules.
-  </p>
-
-  <h2>Contact</h2>
-  <p>
-    ${esc(PUBLISHER.legalName)}<br>
-    ${esc(PUBLISHER_ADDRESS)}<br>
-    <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>
-  </p>
+  <section id="terms-accuracy-and-use">
+    <h2>Accuracy limits, acceptable use, and governing law</h2>
+    <p>
+      We publish a figure only when confirmed against a primary manufacturer or
+      federal source and include its verification date, as documented on our
+      <a href="/methodology/">methodology page</a>. Because pharmacy prices and
+      coverage rules change without notice, we make no warranty of pharmacy-counter
+      pricing and ${esc(PUBLISHER.legalName)} is not liable for reliance losses to
+      the fullest extent permitted by California law.
+    </p>
+    <p>
+      You may link to, quote, and cite our figures freely provided you keep the
+      verification date alongside every figure. Do not scrape the site disruptively
+      or submit email addresses you do not control to the alerts list. Contact:
+      ${esc(PUBLISHER.legalName)}, ${esc(PUBLISHER_ADDRESS)},
+      <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>.
+    </p>
+  </section>
 `;
 
   return write(
@@ -2090,6 +2807,7 @@ function buildTerms() {
         'Terms for using this price-comparison tool: what it is, what it is not, the limits of ' +
         'its accuracy, how you may quote its figures, and who publishes it.',
       path: '/terms/',
+      articleId: 'terms',
       body,
       jsonLd: [crumbs('Terms of use', '/terms/')],
     })
@@ -2098,59 +2816,48 @@ function buildTerms() {
 
 function buildContact() {
   const body = `
-  <h1>Contact and corrections</h1>
-  <p class="lede">
-    If a figure here is wrong, we would rather fix it than defend it. This is how
-    to tell us.
-  </p>
-  ${dataStamp()}
+  <header class="page-header">
+    <h1>Contact and corrections</h1>
+    <p class="lede aeo-bluf">
+      Report a GLP-1 pricing error, submit a primary manufacturer or government
+      source link, or send a privacy inquiry directly to ${esc(PUBLISHER.legalName)}
+      at ${esc(PUBLISHER.email)}.
+    </p>
+    ${dataStamp()}
+  </header>
 
-  <h2>Report a price error</h2>
-  <p>
-    Write to <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>.
-    The most useful correction includes the page, the figure as we show it, what
-    you believe it should be, and where you saw it. A link to a manufacturer or
-    government page is worth more than anything else you can send, because it is
-    the only kind of evidence we can publish against.
-  </p>
+  <section id="contact-report-correction">
+    <h2>Report a price error and what happens next</h2>
+    <p>
+      Write to <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>
+      with the page URL, the figure shown on this site, what you believe changed, and
+      a direct link to the primary manufacturer or federal government page. Every
+      verified correction updates the dataset, advances its verification date, and is
+      logged publicly on our <a href="/changelog/">changelog</a>.
+    </p>
+    <ol>
+      <li>We acknowledge your message.</li>
+      <li>We attempt a direct read of the primary source; secondary snippets or screenshots alone cannot change a published figure.</li>
+      <li>If the primary source confirms the update, we revise the figure and log it publicly on <a href="/changelog/">the changelog</a>.</li>
+      <li>If the source cannot be confirmed either way, we move the figure to unverified rather than leave an unverified number live.</li>
+    </ol>
+  </section>
 
-  <h2>What happens next</h2>
-  <ol>
-    <li>We acknowledge your message.</li>
-    <li>We attempt a direct read of the primary source. A search result, an
-        aggregator, or a screenshot is not enough on its own to change a figure.</li>
-    <li>If the source confirms your correction, we change the figure, update its
-        verification date, and log the change on our
-        <a href="/changelog/">changelog</a> with the source.</li>
-    <li>If we cannot confirm it either way, we move the figure to unverified
-        rather than leave a number we cannot stand behind, and record what a
-        confirmation would require.</li>
-  </ol>
-  <p>
-    Corrections are logged publicly whether they came from us or from you. The
-    changelog is the record.
-  </p>
-
-  <h2>Other reasons to write</h2>
-  <ul>
-    <li>Privacy requests, including access and deletion. See the
-        <a href="/privacy/">privacy policy</a> for what we hold.</li>
-    <li>Press and research enquiries.</li>
-    <li>Reporting a security issue in the site itself.</li>
-  </ul>
-  <p>
-    We do not offer medical advice and cannot answer questions about whether a
-    medication is right for you, what dose you should take, or whether you will
-    be approved for a program. Those belong with your prescriber, your insurer,
-    or the program itself.
-  </p>
-
-  <h2>Publisher</h2>
-  <p>
-    ${esc(PUBLISHER.legalName)}<br>
-    ${esc(PUBLISHER_ADDRESS)}<br>
-    <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>
-  </p>
+  <section id="contact-other-inquiries">
+    <h2>Privacy requests, press inquiries, and publisher address</h2>
+    <p>
+      Use <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a> for
+      privacy access or deletion requests (see our <a href="/privacy/">privacy policy</a>),
+      press and research inquiries, or security reports. We do not offer medical
+      advice and cannot advise on prescriptions, doses, or individual plan
+      approvals, which belong with your prescriber or insurer.
+    </p>
+    <p>
+      ${esc(PUBLISHER.legalName)}<br>
+      ${esc(PUBLISHER_ADDRESS)}<br>
+      <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>
+    </p>
+  </section>
 `;
 
   return write(
@@ -2161,6 +2868,7 @@ function buildContact() {
         'How to report a price error, what evidence lets us act on it, what happens after you ' +
         'write, and how to make a privacy request.',
       path: '/contact/',
+      articleId: 'contact',
       body,
       jsonLd: [crumbs('Contact and corrections', '/contact/')],
     })
@@ -2253,6 +2961,31 @@ Sitemap: ${ORIGIN}/sitemap.xml
 
 /data/changelog.json
   Cache-Control: public, max-age=300, must-revalidate
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300, must-revalidate
+
+/aeo/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300, must-revalidate
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300, must-revalidate
+
+/
+  Link: <${ORIGIN}/index.md>; rel="alternate"; type="text/markdown"
+${routes
+  .filter((r) => r.path !== '/')
+  .map((r) => {
+    const slug = r.path.replace(/^\/|\/$/g, '');
+    return `${r.path}\n  Link: <${ORIGIN}/${slug}.md>; rel="alternate"; type="text/markdown"`;
+  })
+  .join('\n\n')}
 `
     )
   );

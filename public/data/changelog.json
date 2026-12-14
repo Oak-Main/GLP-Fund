@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Verification pass 2026-12-14: FDA Foundayo T2D approval, CY 2027 Part D cap, CMS Bridge KwikPen-only scope, and year-end cash offer expirations",
+    "summary": "Direct primary-source verification pass on December 14, 2026 across FDA, CMS, Medicare.gov, TrumpRx, NovoCare, and Eli Lilly endpoints. Twenty-six of forty-seven tracked figures remain confirmed, one remains conflicting, and twenty remain unverified. TrumpRx, Medicare GLP-1 Bridge, Medicare Part D, and NovoCare self-pay rows were re-confirmed directly on 2026-12-14; Eli Lilly direct pages refused automated HTTP reads (403 on lilly.com; JS shell on pricinginfo.lilly.com) and therefore retain their 2026-10-29 browser-read verification date (within the 60-day urgent threshold). Added December 10, 2026 FDA Foundayo type 2 diabetes approval guidance, CMS Medicare GLP-1 Bridge July 1, 2026 to December 31, 2027 KwikPen-only rules, CY 2026/2027 Part D statutory caps, December 31, 2026 introductory offer expiration notices, and reconciled the stale launch-era sentence on /about/.",
+    "changes": [
+      "FDA Foundayo (orforglipron) T2D approval (2026-12-10): verified directly at https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus. Foundayo is now FDA-approved both for chronic weight management and to improve glycemic control in adults with type 2 diabetes mellitus. Documented on /foundayo-cost/ and /methodology/ that a type 2 diabetes diagnosis routes Medicare beneficiaries to standard Medicare Part D rather than the weight-management Medicare GLP-1 Bridge.",
+      "CMS Medicare GLP-1 Bridge parameters: verified directly at https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans and https://www.medicare.gov/coverage/weight-loss-drugs. Confirmed the Bridge operates July 1, 2026 through December 31, 2027 at a $50 monthly copay for eligible weight-management beneficiaries covering Foundayo tablets, Wegovy injection and tablets, and Zepbound KwikPen ONLY (excluding Zepbound single-dose vials and single-dose pens).",
+      "Standard Medicare Part D statutory caps (CY 2026 vs CY 2027): verified directly at https://www.medicare.gov/health-drug-plans/part-d/basics/costs and https://www.medicare.gov/basics/costs/medicare-costs. Standard Part D carries a $2,100 annual out-of-pocket cap ($615 maximum deductible) in CY 2026, rising to a $2,400 out-of-pocket cap ($700 maximum deductible) on January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan.",
+      "Year-end introductory cash offer expirations (2026-12-31): re-confirmed on https://www.novocare.com/delivery.html and https://trumprx.gov/ that NovoCare and TrumpRx $199 introductory offers for Ozempic and Wegovy starting doses (0.25 mg and 0.5 mg, first two monthly fills) expire December 31, 2026, reverting to $349/month ($399 for Wegovy HD 7.2 mg; $499 for Ozempic 2 mg). Foundayo temporary reductions on TrumpRx and LillyDirect (2.5 mg at $149 reverting to $199; 5.5 mg at $199 reverting to $299) and the Zepbound commercial savings card also expire December 31, 2026.",
+      "TrumpRx re-verification (2026-12-14): direct HTTP 200 reads of trumprx.gov/p/zepbound, /p/wegovy, /p/ozempic, and /p/foundayo confirmed all published per-strength prices unchanged; verified_date advanced to 2026-12-14.",
+      "NovoCare re-verification (2026-12-14): direct HTTP 200 read of novocare.com/pharmacy.html (redirecting to novocare.com/delivery.html) confirmed Wegovy pill ($149 / $199 / $299), Wegovy pen ($199 intro through 12/31/2026, $349 standard, $399 HD), and Ozempic pen ($199 intro through 12/31/2026, $349 standard, $499 2 mg) unchanged; verified_date advanced to 2026-12-14.",
+      "Eli Lilly automated check (2026-12-14): automated HTTP requests to www.lilly.com/lillydirect/ returned HTTP 403 and pricinginfo.lilly.com returned a JavaScript shell without embedded price figures. Per our rules of evidence, all Eli Lilly self-pay, list-price, savings-card, and Lilly Cares rows keep their 2026-10-29 browser-read verification date unchanged (46 days old, within the 60-day urgent staleness threshold) pending the next browser verification pass.",
+      "Editorial reconciliation (/about/): removed the stale launch-era sentence stating that the site showed no verified price for any medication and replaced it with a live count derived from pricing.json (26 of 47 confirmed, 21 withheld) linking directly to /methodology/ and /changelog/."
+    ],
+    "sources": [
+      "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus",
+      "https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans",
+      "https://www.medicare.gov/coverage/weight-loss-drugs",
+      "https://www.medicare.gov/health-drug-plans/part-d/basics/costs",
+      "https://www.medicare.gov/basics/costs/medicare-costs",
+      "https://trumprx.gov/p/zepbound",
+      "https://trumprx.gov/p/wegovy",
+      "https://trumprx.gov/p/ozempic",
+      "https://trumprx.gov/p/foundayo",
+      "https://www.novocare.com/delivery.html"
+    ]
+  },
+  {
     "date": "2026-10-29",
     "title": "Verification pass 2026-10-28: six figures published, the Medicare Bridge confirmed, every Lilly property still unread",
     "summary": "The verification pass of 2026-10-29, run end to end. The federal TrumpRx platform, medicare.gov, novocare.com, ozempic.com, aspe.hhs.gov, fda.gov, cms.gov and investor.lilly.com were read directly, and the Eli Lilly pages were read in a browser after our automated requests to them were refused. Twenty-one of forty-seven figures are now confirmed against a primary source, two remain conflicting and twenty-four remain unverified. Six figures that rendered no price now do, the Zepbound prices are filed per strength so that a dose can no longer inherit another dose price, the Medicare GLP-1 Bridge is confirmed at fifty dollars per month, and four of the five pending eligibility rules were retired against verbatim quotes. The figures whose conditions change on 2026-12-31 are staged on a separate branch and are not applied here.",

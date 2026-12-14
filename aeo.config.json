@@ -1,0 +1,148 @@
+{
+  "version": 2,
+  "master_checks": true,
+  "origin": "https://glp1-fund.com",
+  "dist_dir": "public",
+  "name": "GLP-1 Price Check",
+  "description": "Independent U.S. GLP-1 payment pathway comparator tracking primary-source monthly costs across LillyDirect, NovoCare, TrumpRx, commercial savings cards, Medicare Part D, and the CMS Medicare GLP-1 Bridge.",
+  "stale_blacklist": [
+    "currently shows no verified price for any medication",
+    "not one figure in circulation survived a direct read",
+    "We currently publish no verified prices",
+    "We cannot read the live platform",
+    "We could not reach CMS"
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "file": "index.html",
+      "title": "GLP-1 Price Check: Compare Every GLP-1 Payment Pathway (2026-2027)",
+      "description": "Interactive comparator ranking verified monthly GLP-1 costs across cash-pay, TrumpRx, commercial savings cards, Medicare Part D, and the Medicare GLP-1 Bridge."
+    },
+    {
+      "id": "about",
+      "path": "/about/",
+      "file": "about/index.html",
+      "title": "About GLP-1 Price Check",
+      "description": "Publisher identity (Oak and Main Developers LLC), zero-affiliate neutrality model, and live primary-source verification standards."
+    },
+    {
+      "id": "methodology",
+      "path": "/methodology/",
+      "file": "methodology/index.html",
+      "title": "Methodology & Primary-Source Evidence",
+      "description": "Full evidence ledger, five-step verification pipeline, December 2026 FDA/CMS regulatory parameters, and complete verified vs withheld price tables."
+    },
+    {
+      "id": "changelog",
+      "path": "/changelog/",
+      "file": "changelog/index.html",
+      "title": "GLP-1 Price Changes & Verification Changelog",
+      "description": "Dated audit log of primary-source price updates, December 31, 2026 offer expirations, FDA approvals, and CY 2027 Part D statutory cap revisions."
+    },
+    {
+      "id": "zepbound-cost",
+      "path": "/zepbound-cost/",
+      "file": "zepbound-cost/index.html",
+      "title": "Zepbound Cost Without Insurance (2026-2027)",
+      "description": "Verified Zepbound (tirzepatide) dose-tiered cash prices, 45-day refill rules, CMS Medicare Bridge KwikPen-only scope, and savings card expiry."
+    },
+    {
+      "id": "mounjaro-cost",
+      "path": "/mounjaro-cost/",
+      "file": "mounjaro-cost/index.html",
+      "title": "Mounjaro Cost Without Insurance (2026-2027)",
+      "description": "Verified Mounjaro (tirzepatide) LillyDirect cash pricing, statutory list price, Medicare Part D caps, and eligibility rules."
+    },
+    {
+      "id": "wegovy-cost",
+      "path": "/wegovy-cost/",
+      "file": "wegovy-cost/index.html",
+      "title": "Wegovy Injection Cost Without Insurance (2026-2027)",
+      "description": "Verified Wegovy injection cash prices on NovoCare and TrumpRx, December 31, 2026 introductory expiry, and CMS Medicare Bridge eligibility."
+    },
+    {
+      "id": "ozempic-cost",
+      "path": "/ozempic-cost/",
+      "file": "ozempic-cost/index.html",
+      "title": "Ozempic Cost Without Insurance (2026-2027)",
+      "description": "Verified Ozempic (semaglutide) NovoCare and TrumpRx pricing, December 31, 2026 introductory expiry, and CY 2026-2027 Medicare Part D caps."
+    },
+    {
+      "id": "wegovy-pill-cost",
+      "path": "/wegovy-pill-cost/",
+      "file": "wegovy-pill-cost/index.html",
+      "title": "Wegovy Tablets Cost Without Insurance (2026-2027)",
+      "description": "Verified oral Wegovy tablet strength tiers on NovoCare and CMS Medicare GLP-1 Bridge coverage."
+    },
+    {
+      "id": "foundayo-cost",
+      "path": "/foundayo-cost/",
+      "file": "foundayo-cost/index.html",
+      "title": "Foundayo (Orforglipron) Cost & December 2026 T2D Medicare Routing",
+      "description": "Verified Foundayo tablet pricing, December 10, 2026 FDA type 2 diabetes approval routing to Part D, and December 31, 2026 temporary cash offer expirations."
+    },
+    {
+      "id": "trumprx",
+      "path": "/trumprx/",
+      "file": "trumprx/index.html",
+      "title": "TrumpRx GLP-1 Prices",
+      "description": "Verified federal TrumpRx per-strength cash prices, December 31, 2026 introductory terms, and 45-day refill conditions."
+    },
+    {
+      "id": "lillydirect",
+      "path": "/lillydirect/",
+      "file": "lillydirect/index.html",
+      "title": "LillyDirect Self Pay GLP-1 Pricing",
+      "description": "Eli Lilly direct-pay cash pricing for Zepbound, Mounjaro, and Foundayo, 45-day refill windows, and deductible exclusions."
+    },
+    {
+      "id": "novocare",
+      "path": "/novocare/",
+      "file": "novocare/index.html",
+      "title": "NovoCare Pharmacy GLP-1 Pricing",
+      "description": "Novo Nordisk direct cash pricing for Wegovy injection, Wegovy tablets, and Ozempic with December 31, 2026 introductory offer terms."
+    },
+    {
+      "id": "medicare-glp1-bridge",
+      "path": "/medicare-glp1-bridge/",
+      "file": "medicare-glp1-bridge/index.html",
+      "title": "CMS Medicare GLP-1 Bridge & Part D (2026-2027)",
+      "description": "Official CMS Medicare GLP-1 Bridge dates (July 1, 2026 to December 31, 2027), $50 copay, Zepbound KwikPen-only scope, and CY 2026-2027 Part D caps."
+    },
+    {
+      "id": "patient-assistance",
+      "path": "/patient-assistance/",
+      "file": "patient-assistance/index.html",
+      "title": "GLP-1 Patient Assistance Programs",
+      "description": "Manufacturer patient assistance program eligibility, federal poverty guidelines, and verified coverage boundaries."
+    }
+  ],
+  "vector_targets": [
+    {
+      "file": "index.html",
+      "section_id": "glp1-payment-pathways-by-insurance-type",
+      "queries": [
+        "compare GLP-1 payment pathways by insurance type cash Medicare Part D Bridge Medicaid",
+        "Medicare Part D out of pocket cap 2026 2027 GLP-1 Bridge $50 copay Zepbound KwikPen"
+      ]
+    },
+    {
+      "file": "foundayo-cost/index.html",
+      "section_id": "foundayo-t2d-approval-and-medicare-routing",
+      "queries": [
+        "FDA approved Foundayo orforglipron type 2 diabetes Medicare Part D vs GLP-1 Bridge",
+        "Foundayo cost December 31 2026 cash offer expiration Medicare coverage"
+      ]
+    },
+    {
+      "file": "medicare-glp1-bridge/index.html",
+      "section_id": "medicare-bridge-cms-scope",
+      "queries": [
+        "CMS Medicare GLP-1 Bridge dates July 1 2026 December 31 2027 Zepbound KwikPen only",
+        "does Medicare GLP-1 Bridge cover Zepbound vials or single dose pens"
+      ]
+    }
+  ]
+}
