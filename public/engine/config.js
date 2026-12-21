@@ -71,7 +71,7 @@ export const PUBLISHER = Object.freeze({
    * the corrections channel promised on /about/ and /methodology/, the privacy
    * contact required by CCPA/CPRA, and the reply-to on every alert email.
    */
-  email: 'contact@glp1-fund.com',
+  email: 'admin@oakandmain.dev',
 });
 
 /** One-line postal address, for rendering and for schema. */

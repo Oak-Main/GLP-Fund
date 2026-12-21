@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/about/"
 route: "/about/"
 article_id: "about"
 last_updated: "2026-12-14"
-content_sha256: "e5d62d3291494e4d368d6887b6780d3ce073f9e97334bfde85e795ed10e215dc"
+content_sha256: "fb6a9d839c848fa90e57345ff23951fc3d758098ee689c9c7e7da6655f88dc40"
 description: "Why this GLP-1 pricing site sells nothing, takes no pharmaceutical or telehealth money, and shows a source and verification date on every figure."
 ---
 # About this site
@@ -38,7 +38,7 @@ It is not a substitute for your prescriber, your pharmacist, or your insurance p
 
 GLP-1 Price Check is published by Oak and Main Developers LLC, a California limited liability company based in San Diego. We are a software company rather than a clinical practice, and we do not employ physicians, pharmacists, or benefits advisers, which is why our site strictly reports documented primary-source prices and statutory coverage parameters.
 
-Oak and Main Developers LLC 1223 Cleveland Ave, Suite 200, San Diego, CA 92103 contact@glp1-fund.com
+Oak and Main Developers LLC 1223 Cleveland Ave, Suite 200, San Diego, CA 92103 admin@oakandmain.dev
 
 ## Editorial standards
 
