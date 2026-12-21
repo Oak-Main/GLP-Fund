@@ -61,10 +61,10 @@ export const FLAGS = Object.freeze({
 export const PUBLISHER = Object.freeze({
   legalName: 'Oak and Main Developers LLC',
   shortName: 'Oak and Main Developers',
-  street: '2108 N St.',
-  city: 'Sacramento',
+  street: '1223 Cleveland Ave, Suite 200',
+  city: 'San Diego',
   state: 'CA',
-  postalCode: '95816',
+  postalCode: '92103',
   country: 'US',
   /**
    * The published contact address. This mailbox MUST exist before launch: it is

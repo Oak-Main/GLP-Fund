@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/about/"
 route: "/about/"
 article_id: "about"
 last_updated: "2026-12-14"
-content_sha256: "b43f4d97f8b08a10a155d08548ea4d4e44ad52c12111610b62258f26f804c8fe"
+content_sha256: "e5d62d3291494e4d368d6887b6780d3ce073f9e97334bfde85e795ed10e215dc"
 description: "Why this GLP-1 pricing site sells nothing, takes no pharmaceutical or telehealth money, and shows a source and verification date on every figure."
 ---
 # About this site
@@ -17,7 +17,7 @@ Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
 
 ## Key facts
 
-- Publisher identity: GLP-1 Price Check is published by Oak and Main Developers LLC (2108 N St., Sacramento, CA 95816), an independent software company offering non-clinical pricing information ( Contact and corrections ).
+- Publisher identity: GLP-1 Price Check is published by Oak and Main Developers LLC (1223 Cleveland Ave, Suite 200, San Diego, CA 92103), an independent software company offering non-clinical pricing information ( Contact and corrections ).
 - Live verification count: As of 2026-12-14, 26 of 47 tracked GLP-1 figures are confirmed against primary sources and 21 remain withheld as unverified or conflicting ( Methodology & Evidence ).
 - Zero affiliate or telehealth revenue: Affiliate slots ship switched off, compounded GLP-1 products are excluded, and automated build tests block all telehealth and pharmaceutical affiliate links ( Price changelog ).
 - Primary-source federal & manufacturer links: Every published price traces directly to an official manufacturer page or federal .gov source such as FDA, CMS, Medicare.gov, or TrumpRx ( Medicare.gov ). (https://www.medicare.gov/coverage/weight-loss-drugs)
@@ -36,9 +36,9 @@ It is not a substitute for your prescriber, your pharmacist, or your insurance p
 
 ## Who publishes this
 
-GLP-1 Price Check is published by Oak and Main Developers LLC, a California limited liability company based in Sacramento. We are a software company rather than a clinical practice, and we do not employ physicians, pharmacists, or benefits advisers, which is why our site strictly reports documented primary-source prices and statutory coverage parameters.
+GLP-1 Price Check is published by Oak and Main Developers LLC, a California limited liability company based in San Diego. We are a software company rather than a clinical practice, and we do not employ physicians, pharmacists, or benefits advisers, which is why our site strictly reports documented primary-source prices and statutory coverage parameters.
 
-Oak and Main Developers LLC 2108 N St., Sacramento, CA 95816 contact@glp1-fund.com
+Oak and Main Developers LLC 1223 Cleveland Ave, Suite 200, San Diego, CA 92103 contact@glp1-fund.com
 
 ## Editorial standards
 
