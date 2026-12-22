@@ -2875,6 +2875,31 @@ function buildContact() {
   );
 }
 
+/**
+ * Without a 404.html, Cloudflare Pages answers every unknown address with the home
+ * page and a 200. The page is served at any address, so it carries noindex and none of
+ * the tags that name an address (canonical, og:url, Markdown mirror, structured data).
+ */
+function buildNotFound() {
+  const html = layout({
+    title: `Page not found: ${SITE_NAME}`,
+    description: 'There is no page at this address.',
+    path: '/404/',
+    articleId: 'not-found',
+    body: `
+  <header class="page-header">
+    <h1>Page not found</h1>
+    <p class="lede">There is no page at this address. <a href="/">Go to the price tool</a>.</p>
+  </header>
+`,
+  })
+    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow">')
+    .replace(/<link rel="(?:canonical|alternate)"[^>]*>\n/g, '')
+    .replace(/<meta (?:property="og:|name="twitter:)[^>]*>\n/g, '')
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/g, '');
+  return write('404.html', html);
+}
+
 function buildInfra() {
   const written = [];
 
@@ -3024,6 +3049,7 @@ const written = [
   buildPrivacy(),
   buildTerms(),
   buildContact(),
+  buildNotFound(),
   ...buildInfra(),
 ];
 
