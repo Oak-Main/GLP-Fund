@@ -512,3 +512,10 @@ test('icons default to aria-hidden and accept an accessible name when needed', a
   // Attribute injection must not be possible from an icon title.
   assert.match(pill({ title: 'a"b' }), /aria-label="a&quot;b"/);
 });
+
+test('404.html exists, so an unknown address is not answered with the home page', () => {
+  const html = readFileSync(join(ROOT, 'public', '404.html'), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex, follow">/);
+  assert.ok(!/rel="canonical"|property="og:url"|application\/ld\+json/.test(html), 'an error page names no address');
+  assert.ok(!readFileSync(join(ROOT, 'public', 'sitemap.xml'), 'utf8').includes('404'));
+});
