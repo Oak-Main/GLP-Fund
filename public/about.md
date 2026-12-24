@@ -3,22 +3,22 @@ title: "About this site"
 canonical_url: "https://glp1-fund.com/about/"
 route: "/about/"
 article_id: "about"
-last_updated: "2026-12-14"
-content_sha256: "fb6a9d839c848fa90e57345ff23951fc3d758098ee689c9c7e7da6655f88dc40"
+last_updated: "2026-12-24"
+content_sha256: "43ac0c764a6836aa436d5b76c014e3458c9e3cfe9a3ec734779cec09ee0d2c41"
 description: "Why this GLP-1 pricing site sells nothing, takes no pharmaceutical or telehealth money, and shows a source and verification date on every figure."
 ---
 # About this site
 
-GLP-1 Price Check is an independent GLP-1 pricing comparator published by Oak and Main Developers LLC that ranks legitimate U.S. payment pathways using primary manufacturer and federal government sources, with 26 of 47 figures confirmed as of 2026-12-14 and zero telehealth or pharmaceutical affiliate revenue.
+GLP-1 Price Check is an independent GLP-1 pricing comparator published by Oak and Main Developers LLC that ranks legitimate U.S. payment pathways using primary manufacturer and federal government sources, with 36 of 57 figures confirmed as of 2026-12-24 and zero telehealth or pharmaceutical affiliate revenue.
 
-Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
+Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
 ### Key facts
 
 ## Key facts
 
 - Publisher identity: GLP-1 Price Check is published by Oak and Main Developers LLC (1223 Cleveland Ave, Suite 200, San Diego, CA 92103), an independent software company offering non-clinical pricing information ( Contact and corrections ).
-- Live verification count: As of 2026-12-14, 26 of 47 tracked GLP-1 figures are confirmed against primary sources and 21 remain withheld as unverified or conflicting ( Methodology & Evidence ).
+- Live verification count: As of 2026-12-24, 36 of 57 tracked GLP-1 figures are confirmed against primary sources and 21 remain withheld as unverified or conflicting ( Methodology & Evidence ).
 - Zero affiliate or telehealth revenue: Affiliate slots ship switched off, compounded GLP-1 products are excluded, and automated build tests block all telehealth and pharmaceutical affiliate links ( Price changelog ).
 - Primary-source federal & manufacturer links: Every published price traces directly to an official manufacturer page or federal .gov source such as FDA, CMS, Medicare.gov, or TrumpRx ( Medicare.gov ). (https://www.medicare.gov/coverage/weight-loss-drugs)
 
@@ -46,7 +46,7 @@ A monthly figure renders as a number on GLP-1 Price Check only after a direct re
 
 Every published figure carries its verification date. Past 30 days we flag it as possibly outdated; past 60 days we raise an urgent warning rather than let stale pricing sit quietly.
 
-When sources conflict or a manufacturer publishes only a conditional bound, we withhold the figure rather than averaging or guessing. As of 2026-12-14, 26 of 47 tracked figures are confirmed against primary sources and 21 remain withheld as unverified or conflicting. Review the full evidence table on the methodology page and every dated update on the price changelog .
+When sources conflict or a manufacturer publishes only a conditional bound, we withhold the figure rather than averaging or guessing. As of 2026-12-24, 36 of 57 tracked figures are confirmed against primary sources and 21 remain withheld as unverified or conflicting. Review the full evidence table on the methodology page and every dated update on the price changelog .
 
 ## Corrections
 

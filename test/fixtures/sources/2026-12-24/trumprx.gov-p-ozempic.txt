@@ -1,0 +1,10 @@
+SHA-256: 199516114a17b8eed3f94ecf6e6c0b2917ebed78af59c17ecf59cdc061eb49a1
+URL: https://trumprx.gov/p/ozempic
+Final-URL: https://trumprx.gov/p/ozempic
+HTTP-Status: 200
+Fetched-At-UTC: 2026-12-24T12:22:04Z (rendered in a remote browser)
+Read-By: 2026-12-24 verification pass
+Hash-Covers: every byte after the first line of this file
+Capture: excerpt. The paragraphs that state a price, a date or a refill condition, verbatim; the rest of the page is not reproduced.
+
+Limited Time Offer – New self-pay patients pay $199* for the first two monthly fills of Ozempic® (semaglutide) injection 0.25mg or 0.5mg. Only available for 2 monthly fills between 11/17/2025 – 12/31/2026. For each fill after, pay $349/month for Ozempic® 0.25mg, 0.5mg or 1mg, and $499/month for Ozempic® 2mg. For eligible patients only.

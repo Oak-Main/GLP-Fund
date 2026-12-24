@@ -1,0 +1,10 @@
+SHA-256: 11440ef94b4ac9c78d837fcd44fdf8c02e4baa86bc83796fa5355bb90acabff8
+URL: https://trumprx.gov/p/foundayo
+Final-URL: https://trumprx.gov/p/foundayo
+HTTP-Status: 200
+Fetched-At-UTC: 2026-12-24T12:21:42Z (rendered in a remote browser)
+Read-By: 2026-12-24 verification pass
+Hash-Covers: every byte after the first line of this file
+Capture: excerpt. The paragraphs that state a price, a date or a refill condition, verbatim; the rest of the page is not reproduced.
+
+The price for the 2.5mg dose is temporarily reduced through December 31, 2026. Regular price is $199. The price for the 5.5mg dose is temporarily reduced through December 31, 2026. Regular price is $299. *Eligibility required, terms and conditions apply. Review full terms and conditions.

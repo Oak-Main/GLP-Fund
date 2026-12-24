@@ -46,7 +46,10 @@ export const STALENESS_URGENT_DAYS = 60;
 export const FLAGS = Object.freeze({
   AFFILIATE_SLOTS_ENABLED: false,
   DISPLAY_ADS_ENABLED: true,
-  ALERT_CAPTURE_ENABLED: true,
+  // Off since 2026-12-24: nothing sends alerts yet and unsubscribe links cannot be
+  // verified without ALERTS_SECRET. Turn on only once both work. The /alerts/ form
+  // and the POST route in functions/api/alerts.js both follow this flag.
+  ALERT_CAPTURE_ENABLED: false,
   PREMIUM_TIER_ENABLED: false,
 });
 

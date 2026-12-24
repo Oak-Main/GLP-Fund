@@ -3,19 +3,19 @@ title: "Every legal way to pay for your GLP-1, with the receipts"
 canonical_url: "https://glp1-fund.com/"
 route: "/"
 article_id: "glp1-price-check"
-last_updated: "2026-12-14"
-content_sha256: "a5682af18d0b024702961d2752a4e90bf2970591ee25b805ff194bf52326b8dc"
+last_updated: "2026-12-24"
+content_sha256: "1a32cb09af92da79fba4d973c853b772021b98e22268eab3b5658d35001bcc67"
 description: "Compare every legitimate way to pay for Zepbound, Wegovy, Ozempic, Mounjaro and oral GLP-1s, ranked by real monthly cost. Every figure carries a source link and a verification date. Sells nothing."
 ---
 # Every legal way to pay for your GLP-1, with the receipts
 
 GLP-1 Price Check ranks verified monthly costs across cash-pay, TrumpRx, savings cards, Medicare Part D, and the Medicare Bridge for six approved GLP-1s.
 
-Last updated: 2026-12-14 · 26 of 47 figures confirmed from primary sources.
+Last updated: 2026-12-24 · 36 of 57 figures confirmed from primary sources.
 
-Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
+Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
-## 26 of 47 figures are currently verified
+## 36 of 57 figures are currently verified
 
 A verified figure has been read directly from a manufacturer or government page and carries the date of that read. The remaining 21 are shown as unverified rather than guessed. See the evidence table .
 
@@ -25,21 +25,21 @@ Choose your medication and your insurance situation to see every pathway ranked 
 
 ## Key facts
 
-- Primary-source verification: 26 of 47 tracked GLP-1 figures are confirmed from direct reads as of 2026-12-14, and 21 remain withheld as unverified or conflicting ( Methodology ).
+- Primary-source verification: 36 of 57 tracked GLP-1 figures are confirmed from direct reads as of 2026-12-24, and 21 remain withheld as unverified or conflicting ( Methodology ).
 - Medicare GLP-1 Bridge (2026-2027): CMS covers Foundayo tablets, Wegovy injection/tablets, and Zepbound KwikPen only (excluding single-dose vials and pens) at a $50 monthly copay from July 1, 2026 through December 31, 2027 ( CMS Part D Bridge Guidance ). (https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans)
 - Medicare Part D statutory caps: Standard Part D caps annual out-of-pocket costs at $2,100 ($615 max deductible) in CY 2026 and $2,400 ($700 max deductible) on January 1, 2027, with $0-fee monthly smoothing via the Medicare Prescription Payment Plan ( Medicare.gov Part D Costs ). (https://www.medicare.gov/health-drug-plans/part-d/basics/costs)
-- FDA Foundayo T2D & Dec 31 expirations: FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers and temporary Foundayo reductions expire December 31, 2026 ( FDA Announcement ). (https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus)
+- FDA Foundayo T2D & Dec 31 expirations: FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers expire December 31, 2026; Eli Lilly extended its Foundayo reductions through March 31, 2027 ( FDA Announcement ). (https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus)
 
 ## GLP-1 payment pathways by insurance type
 
-Legitimate United States GLP-1 payment pathways divide by insurance enrollment, FDA-approved clinical indication, and presentation format across five primary channels verified as of 2026-12-14. Cash-pay programs serve any patient with a prescription but bypass insurance deductibles, commercial savings cards exclude federal beneficiaries, standard Medicare Part D caps annual covered spending at $2,100 in 2026 and $2,400 in 2027, and the CMS Medicare GLP-1 Bridge covers weight-management beneficiaries at $50 per month through December 31, 2027.
+Legitimate United States GLP-1 payment pathways divide by insurance enrollment, FDA-approved clinical indication, and presentation format across five primary channels verified as of 2026-12-24. Cash-pay programs serve any patient with a prescription but bypass insurance deductibles, commercial savings cards exclude federal beneficiaries, standard Medicare Part D caps annual covered spending at $2,100 in 2026 and $2,400 in 2027, and the CMS Medicare GLP-1 Bridge covers weight-management beneficiaries at $50 per month through December 31, 2027.
 
-**Comparison of legitimate U.S. GLP-1 payment pathways by insurance type, eligibility rules, statutory caps and exclusions, and primary sources (verified 2026-12-14)**
+**Comparison of legitimate U.S. GLP-1 payment pathways by insurance type, eligibility rules, statutory caps and exclusions, and primary sources (verified 2026-12-24)**
 
 | Payment pathway | Eligibility rules | Statutory caps & exclusions | Primary source |
 | --- | --- | --- | --- |
-| Cash Direct (LillyDirect, NovoCare, TrumpRx) | Any patient with a valid prescription paying without insurance; does not count toward plan deductibles or out-of-pocket maximums. | Introductory $199 Ozempic and Wegovy starting-dose cash offers and temporary Foundayo 2.5 mg/5.5 mg reductions expire December 31, 2026; Zepbound 7.5–15 mg $449 offer requires 45-day refills. | TrumpRx · NovoCare |
-| Commercial + Savings Card | Commercial drug insurance required; strictly barred for Medicare, Medicaid, TRICARE, and VA beneficiaries. | Manufacturers publish “as little as $25” bounds with monthly and annual caps rather than fixed prices; Zepbound savings card expires December 31, 2026. | LillyDirect · NovoCare |
+| Cash Direct (LillyDirect, NovoCare, TrumpRx) | Any patient with a valid prescription paying without insurance; does not count toward plan deductibles or out-of-pocket maximums. | Introductory $199 Ozempic and Wegovy starting-dose cash offers expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027; Zepbound 7.5–15 mg $449 offer requires 45-day refills. | TrumpRx · NovoCare |
+| Commercial + Savings Card | Commercial drug insurance required; strictly barred for Medicare, Medicaid, TRICARE, and VA beneficiaries. | Manufacturers publish “as little as $25” bounds with monthly and annual caps rather than fixed prices; Zepbound savings card expires December 31, 2027. | LillyDirect · NovoCare |
 | Medicare Part D Covered Indication | Medicare Part D enrollees prescribed a GLP-1 for a Part D-covered diagnosis (such as type 2 diabetes, including Foundayo approved December 10, 2026). | $2,100 annual out-of-pocket cap ($615 max deductible) in CY 2026, rising to $2,400 ($700 max deductible) on January 1, 2027; optional $0-fee monthly smoothing via Medicare Prescription Payment Plan. | Medicare.gov |
 | CMS Medicare GLP-1 Bridge | Medicare Part D beneficiaries meeting weight-management BMI criteria who do not have T2D, moderate-to-severe sleep apnea, fatty liver disease, or Part D GLP-1 coverage. | Operates July 1, 2026 – December 31, 2027 at a $50 monthly copay; covers Foundayo, Wegovy injection/tablets, and Zepbound KwikPen ONLY (excludes single-dose Zepbound vials and pens). | CMS.gov |
 | Voluntary State Medicaid / BALANCE | Medicaid beneficiaries in states opting into federal negotiated GLP-1 terms or state-specific coverage; participation is voluntary and varies by state. | No uniform national Medicaid GLP-1 price exists; eligibility, prior authorization, and copays depend on each state Medicaid agency. | CMS.gov · Medicaid.gov |
@@ -70,7 +70,7 @@ We also tell you when we do not know. Prices in this market have moved repeatedl
 
 ## Medications and payment pathways we track
 
-GLP-1 Price Check tracks six FDA-approved brand medications across eight legitimate payment and reference pathways, excluding compounded products and telehealth funnels. Every medication page and pathway guide below links directly to its underlying manufacturer or federal government source and records whether each monthly figure is confirmed, conflicting, or unverified as of 2026-12-14.
+GLP-1 Price Check tracks six FDA-approved brand medications across eight legitimate payment and reference pathways, excluding compounded products and telehealth funnels. Every medication page and pathway guide below links directly to its underlying manufacturer or federal government source and records whether each monthly figure is confirmed, conflicting, or unverified as of 2026-12-24.
 
 ### Medications tracked
 

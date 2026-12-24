@@ -3,21 +3,21 @@ title: "Wegovy tablets cost without insurance, 2026"
 canonical_url: "https://glp1-fund.com/wegovy-pill-cost/"
 route: "/wegovy-pill-cost/"
 article_id: "wegovy-pill-cost"
-last_updated: "2026-12-14"
-content_sha256: "a5b2b2d85db9a8b90084c5fec31443234c3b8b9847e70610c4aad0b2b9486ba4"
+last_updated: "2026-12-24"
+content_sha256: "902ed8e3748a9961df325897a2b5d99017848a3f97eed874ccd194cef29f3909"
 description: "What Wegovy tablets (oral semaglutide) costs per month on every payment pathway, with a source link and verification date on every figure. No telehealth referrals."
 ---
 # Wegovy tablets cost without insurance, 2026
 
-Wegovy tablets (oral semaglutide), manufactured by Novo Nordisk for chronic weight management, has 3 of 6 tracked payment pathways confirmed from primary sources as of 2026-12-14, starting at $50 per month via Medicare GLP-1 Bridge. Unverified figures remain withheld rather than estimated.
+Wegovy tablets (oral semaglutide), manufactured by Novo Nordisk for chronic weight management, has 4 of 7 tracked payment pathways confirmed from primary sources as of 2026-12-24, starting at $50 per month via Medicare GLP-1 Bridge. Unverified figures remain withheld rather than estimated.
 
-Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
+Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
 ### Key facts
 
 ## Key facts
 
-- Verified price status: 3 of 6 tracked Wegovy tablets pathways carry a confirmed primary-source price, starting at $50 per month via Medicare GLP-1 Bridge (verified 2026-12-14) ( Medicare GLP-1 Bridge ). (https://www.medicare.gov/coverage/weight-loss-drugs)
+- Verified price status: 4 of 7 tracked Wegovy tablets pathways carry a confirmed primary-source price, starting at $50 per month via Medicare GLP-1 Bridge (verified 2026-12-14) ( Medicare GLP-1 Bridge ). (https://www.medicare.gov/coverage/weight-loss-drugs)
 - Medicare Part D statutory cap: Standard Medicare Part D caps annual covered out-of-pocket drug spending at $2,100 ($615 max deductible) in CY 2026 and $2,400 ($700 max deductible) starting January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan ( Medicare.gov Part D Costs ). (https://www.medicare.gov/health-drug-plans/part-d/basics/costs)
 - CMS Medicare GLP-1 Bridge scope: From July 1, 2026 through December 31, 2027, the Medicare GLP-1 Bridge provides a $50 monthly copay for eligible weight-management beneficiaries covering Foundayo, Wegovy injection/tablets, and Zepbound KwikPen only ( CMS Part D Bridge Guidance ). (https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans)
 - Federal savings card exclusion: Manufacturer savings cards exclude Medicare, Medicaid, TRICARE, and VA beneficiaries; check every verified figure and primary source date in our full evidence log ( Methodology & Evidence ).
@@ -26,12 +26,13 @@ Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
 
 Every Wegovy tablets monthly price listed below comes directly from a primary manufacturer or federal government source with its verification date attached. Where a manufacturer states a copay bound or range instead of a fixed price, GLP-1 Price Check withholds the number as unverified and links directly to the official page so patients can verify exact pharmacy-counter terms.
 
-**Wegovy tablets monthly payment pathways verified as of 2026-12-14**
+**Wegovy tablets monthly payment pathways verified as of 2026-12-24**
 
 | Pathway | Dose or tier | Monthly | Confidence | Source type | Verified | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| NovoCare Pharmacy | 1.5mg | $149 | Confirmed | Primary, manufacturer | 2026-12-14 | Open |
-| NovoCare Pharmacy | higher doses | $199 | Confirmed | Primary, manufacturer | 2026-12-14 | Open |
+| NovoCare Pharmacy | 1.5 mg | $149 | Confirmed | Primary, manufacturer | 2026-12-24 | Open |
+| NovoCare Pharmacy | 4 mg | $199 | Confirmed | Primary, manufacturer | 2026-12-24 | Open |
+| NovoCare Pharmacy | 9 mg, 25 mg | $299 | Confirmed | Primary, manufacturer | 2026-12-24 | Open |
 | List price, no program | any | Not verified | Not verified | Primary, manufacturer | 2026-10-29 | Open |
 | Medicare GLP-1 Bridge | any | $50 | Confirmed | Primary, government | 2026-12-14 | Open |
 | Patient assistance program | any | Not verified | Not verified | Primary, manufacturer | 2026-10-29 | Open |
@@ -39,10 +40,11 @@ Every Wegovy tablets monthly price listed below comes directly from a primary ma
 
 ## How Wegovy tablets is priced by dose
 
-Wegovy tablets is priced across multiple strength tiers rather than at a single flat monthly rate, so the specific dose written on your prescription determines which verified cash-pay tier applies to you. Because headline promotional figures often apply only to starter strengths or introductory fills expiring December 31, 2026, always match the table tier to your exact prescribed strength.
+Wegovy tablets is priced across multiple strength tiers rather than at a single flat monthly rate, so the specific dose written on your prescription determines which verified cash-pay tier applies to you. Because headline promotional figures often apply only to starter strengths, first fills or a limited period, always match the row below to your exact prescribed strength.
 
-- 1.5mg : 1.5mg
-- higher doses : 4mg, 9mg, 25mg
+- 1.5 mg , NovoCare Pharmacy: $149 per month
+- 4 mg , NovoCare Pharmacy: $199 per month
+- 9 mg, 25 mg , NovoCare Pharmacy: $299 per month
 
 ## Eligibility rules that apply to Wegovy tablets
 
@@ -74,7 +76,7 @@ These additional eligibility notes and program conditions clarify deductible exc
 
 ## Questions people ask about Wegovy tablets pricing
 
-The answers below are generated directly from the same verified pricing dataset powering the Wegovy tablets tables above and match the page FAQPage structured data verbatim as of 2026-12-14. For a personalized ranking across your insurance category and prescribed dose, run the GLP-1 Price Check pathway selector .
+The answers below are generated directly from the same verified pricing dataset powering the Wegovy tablets tables above and match the page FAQPage structured data verbatim as of 2026-12-24. For a personalized ranking across your insurance category and prescribed dose, run the GLP-1 Price Check pathway selector .
 
 ### How much does Wegovy tablets cost per month without insurance in 2026?
 
@@ -98,4 +100,4 @@ Yes. Wegovy tablets is priced in tiers rather than at one flat rate, so the dose
 
 ### Is this Wegovy tablets price up to date?
 
-Every figure carries the date we last verified it. A figure older than 30 days is flagged as possibly outdated, and one older than 60 days raises a prominent warning. Prices in this category have moved repeatedly, so we publish a changelog of every change we record. Current data is as of 2026-12-14.
+Every figure carries the date we last verified it. A figure older than 30 days is flagged as possibly outdated, and one older than 60 days raises a prominent warning. Prices in this category have moved repeatedly, so we publish a changelog of every change we record. Current data is as of 2026-12-24.

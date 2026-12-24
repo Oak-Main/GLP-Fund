@@ -1,0 +1,18 @@
+SHA-256: 686007620151e4a0fb3113285c16deeaba89384fb2254d641d2166f043de67e8
+URL: https://www.lilly.com/lillydirect/medicines/foundayo/foundayo-full-terms-conditions
+Final-URL: https://www.lilly.com/lillydirect/medicines/foundayo/foundayo-full-terms-conditions
+HTTP-Status: 200
+Fetched-At-UTC: 2026-12-24T12:21:34Z (rendered in a remote browser)
+Read-By: 2026-12-24 verification pass
+Hash-Covers: every byte after the first line of this file
+Capture: excerpt. The paragraphs that state a price, a date or a refill condition, verbatim; the rest of the page is not reproduced.
+
+Pay $299 for each 1-month supply of the 14.5 mg and 17.2 mg Foundayo dosages. You will automatically receive the $299 purchase offer on your first purchase of the 14.5 mg and 17.2 mg Foundayo dosages.
+
+To remain eligible for this purchase offer, you must complete your refill purchase of Foundayo within 45 days of the delivery/receipt date of your previous Foundayo prescription. Offer valid for 14.5 mg and 17.2 mg dosages of Foundayo only. New and existing patients are eligible. A 1-month supply is defined as 30 days. If a refill purchase is completed more than 45 days after delivery/receipt of your previous Foundayo prescription, the purchase offer will not apply.
+
+Separately, for a limited time, through March 31, 2027, the self-pay price of the 2.5 mg dose is temporarily reduced to $149 per month, and the price of the 5.5 mg dosage is temporarily reduced to $199 per month.
+
+Regular pricing for a 1-month supply of Foundayo: $149 (0.8 mg), $199 (2.5 mg), $299 (5.5 mg), $299 (9 mg), $349 (14.5 mg), $349 (17.2 mg). Additional taxes and fees may apply. This purchase offer may be terminated, rescinded, revoked, or amended by Lilly at any time, with or without notice, for any reason. Eligibility required and restrictions apply.
+
+Subject to Lilly's right to terminate, rescind, revoke or amend Card eligibility criteria and/or Card terms and conditions which may occur at Lilly's sole discretion, without notice, and for any reason. Card expires and savings end on 12/31/2027.

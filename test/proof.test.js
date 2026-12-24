@@ -23,7 +23,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { rankPathways } from '../public/engine/pricing.js';
+import { rankPathways, formatLongDate } from '../public/engine/pricing.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const FIXTURES = join(ROOT, 'test', 'fixtures', 'sources');
@@ -123,6 +123,12 @@ function valueAppears(text, value) {
   return false;
 }
 
+/** Is this end date stated in this frozen page, in either form the sources use? */
+function dateAppears(text, date) {
+  const [year, month, day] = date.split('-').map(Number);
+  return text.includes(formatLongDate(date)) || text.includes(`${month}/${day}/${year}`);
+}
+
 /** The fixtures that claim to be this source, by URL or Final-URL. */
 function evidenceFor(fixtures, sourceUrl) {
   const key = normaliseUrl(sourceUrl);
@@ -180,7 +186,7 @@ function strengthsForTier(drug, tier) {
 function caveatFigureOffenders(rows, find) {
   const offenders = [];
   for (const row of rows) {
-    for (const caveat of row.caveats ?? []) {
+    for (const caveat of [...(row.caveats ?? []), ...(row.offer?.caveats ?? [])]) {
       for (const match of String(caveat).matchAll(/\$([0-9][0-9,]*(?:\.\d+)?)/g)) {
         const figure = Number(match[1].replace(/,/g, ''));
         const evidence = find(row.source_url);
@@ -216,8 +222,13 @@ test('every confirmed figure is visible in the frozen evidence for its source', 
       unproven.push(`${id} cites ${row.source_url}, and no fixture was frozen for that URL`);
       continue;
     }
-    if (!evidence.some((f) => valueAppears(f.text, row.value))) {
-      unproven.push(`${id} states ${row.value}, and that figure does not appear in any fixture for ${row.source_url}`);
+    for (const value of [row.value, row.offer?.value].filter((v) => v !== undefined)) {
+      if (!evidence.some((f) => valueAppears(f.text, value))) {
+        unproven.push(`${id} states ${value}, and that figure does not appear in any fixture for ${row.source_url}`);
+      }
+    }
+    if (row.offer && !evidence.some((f) => dateAppears(f.text, row.offer.endsOn))) {
+      unproven.push(`${id} ends its offer on ${row.offer.endsOn}, and that date does not appear in any fixture for ${row.source_url}`);
     }
   }
   assert.deepEqual(unproven, [], 'Every published figure must be visible in the page it was read from.');
@@ -248,11 +259,19 @@ test('a dose tier is priced as the payload prices that dose', () => {
       const offered = prices.get(strength);
       if (!offered) {
         wrong.push(`${row.drug}|${row.dose_or_tier}|${row.pathway}: the payload does not state a price for ${strength} mg`);
-      } else if (!offered.has(row.value)) {
-        wrong.push(
-          `${row.drug}|${row.dose_or_tier}|${row.pathway}: the payload prices ${strength} mg at ` +
-            `${[...offered].join(' or ')}, not ${row.value}`
-        );
+      } else {
+        // With an offer running, the payload's current price is the offer price.
+        // It states the later price too only for a first-fills offer; a dated
+        // reduction gives its regular price in the page text instead.
+        const claimed = [row.offer?.value ?? row.value];
+        if (row.offer?.fills) claimed.push(row.value);
+        for (const value of claimed) {
+          if (offered.has(value)) continue;
+          wrong.push(
+            `${row.drug}|${row.dose_or_tier}|${row.pathway}: the payload prices ${strength} mg at ` +
+              `${[...offered].join(' or ')}, not ${value}`
+          );
+        }
       }
     }
   }
@@ -265,7 +284,7 @@ test('the proof gate rejects a figure that is not in the evidence', () => {
   // The negative control. If this stops failing, the gate above is not
   // running and the two assertions before it are meaningless.
   const ozempic = SHIPPED.prices.find(
-    (p) => p.drug === 'ozempic' && p.dose_or_tier === 'any' && p.pathway === 'trumprx'
+    (p) => p.drug === 'ozempic' && p.dose_or_tier === '2mg' && p.pathway === 'trumprx'
   );
   assert.ok(ozempic, 'the Ozempic TrumpRx row exists');
 

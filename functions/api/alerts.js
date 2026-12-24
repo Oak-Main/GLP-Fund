@@ -22,9 +22,11 @@
  *   KV namespace `ALERTS`.
  *   Secret `ALERTS_SECRET` -- signs unsubscribe tokens so a link cannot be
  *   forged and a stranger cannot remove someone else's address. Without it,
- *   unsubscribe fails closed and signup is unaffected.
+ *   unsubscribe fails closed, so FLAGS.ALERT_CAPTURE_ENABLED must stay off.
  *   wrangler.toml, or Pages project settings, Functions, KV namespace bindings.
  */
+
+import { FLAGS } from '../../public/engine/config.js';
 
 const MAX_BODY_BYTES = 2048;
 
@@ -79,8 +81,12 @@ function normaliseEmail(email) {
   return email.trim().toLowerCase();
 }
 
-export async function onRequestPost(context) {
+export async function onRequestPost(context, { captureEnabled = FLAGS.ALERT_CAPTURE_ENABLED } = {}) {
   const { request, env } = context;
+
+  if (!captureEnabled) {
+    return json({ error: 'Alert sign-ups are paused. Nothing was saved.' }, 503);
+  }
 
   if (!env.ALERTS) {
     // Fail loudly in logs, vaguely to the visitor. A misconfigured binding is an

@@ -77,10 +77,15 @@ test('the shipped dataset publishes numbers only from the verified allowlist, by
     'zepbound|5mg|trumprx',
     'zepbound|all_other_doses|trumprx',
     'zepbound|any|medicare_bridge',
-    'ozempic|any|novocare_self_pay',
-    'ozempic|any|trumprx',
+    'ozempic|low_doses|novocare_self_pay',
+    'ozempic|1mg|novocare_self_pay',
+    'ozempic|2mg|novocare_self_pay',
+    'ozempic|low_doses|trumprx',
+    'ozempic|1mg|trumprx',
+    'ozempic|2mg|trumprx',
     'wegovy_pill|1.5mg|novocare_self_pay',
-    'wegovy_pill|higher_doses|novocare_self_pay',
+    'wegovy_pill|4mg|novocare_self_pay',
+    'wegovy_pill|high_doses|novocare_self_pay',
     'mounjaro|any|lillydirect_self_pay',
     'mounjaro|any|list_price',
     'wegovy_injection|low_doses|novocare_self_pay',
@@ -89,9 +94,14 @@ test('the shipped dataset publishes numbers only from the verified allowlist, by
     'wegovy_pill|any|medicare_bridge',
     'foundayo|0.8mg|lillydirect_self_pay',
     'foundayo|2.5mg|lillydirect_self_pay',
-    'foundayo|mid_doses|lillydirect_self_pay',
+    'foundayo|5.5mg|lillydirect_self_pay',
+    'foundayo|9mg|lillydirect_self_pay',
     'foundayo|top_doses|lillydirect_self_pay',
-    'foundayo|any|trumprx',
+    'foundayo|0.8mg|trumprx',
+    'foundayo|2.5mg|trumprx',
+    'foundayo|5.5mg|trumprx',
+    'foundayo|9mg|trumprx',
+    'foundayo|top_doses|trumprx',
     'foundayo|any|medicare_bridge',
     'foundayo|any|list_price',
     'wegovy_injection|low_doses|trumprx',
@@ -351,19 +361,21 @@ test('vector 5, shipped data: the 149-vs-199 conflict is RESOLVED by direct read
   );
   assert.equal(datum.confidence, 'confirmed');
   assert.equal(datum.value, 149);
-  // Re-read on 2026-12-14, so the date moved. The runbook is explicit that
+  // Re-read on 2026-12-24, so the date moved. The runbook is explicit that
   // re-confirming is a verification event and the date must move, even where
   // the figure did not change.
-  assert.equal(datum.verified_date, '2026-12-14');
+  assert.equal(datum.verified_date, '2026-12-24');
   assert.equal(datum.candidate, undefined);
-  assert.ok(datum.caveats.some((c) => /9 mg and 25 mg strengths are verified at/i.test(c) || /higher still/i.test(c)));
+  assert.ok(datum.caveats.some((c) => /\$299 per month for 9 mg and 25 mg/.test(c)));
 
-  const higher = SHIPPED.prices.find(
-    (p) => p.drug === 'wegovy_pill' && p.dose_or_tier === 'higher_doses' && p.pathway === 'novocare_self_pay'
-  );
-  assert.equal(higher.confidence, 'confirmed');
-  assert.equal(higher.value, 199);
-  assert.ok(higher.caveats.some((c) => /\$299/i.test(c)));
+  // 4 mg and the two highest strengths have different prices, so each has a row.
+  for (const [tier, value] of [['4mg', 199], ['high_doses', 299]]) {
+    const row = SHIPPED.prices.find(
+      (p) => p.drug === 'wegovy_pill' && p.dose_or_tier === tier && p.pathway === 'novocare_self_pay'
+    );
+    assert.equal(row.confidence, 'confirmed');
+    assert.equal(row.value, value);
+  }
 
   const results = rankPathways({ drug: 'wegovy_pill', dose: '1.5mg', insurance: 'none' }, SHIPPED, at);
   const novo = find(results, 'novocare_self_pay');
@@ -556,6 +568,7 @@ test('the introductory-pricing trap reaches the user as a caveat', () => {
   const checks = [
     { drug: 'wegovy_injection', dose: '0.25mg', pathway: 'novocare_self_pay' },
     { drug: 'wegovy_injection', dose: 'any', pathway: 'trumprx' },
+    { drug: 'ozempic', dose: '0.5mg', pathway: 'novocare_self_pay' },
     { drug: 'ozempic', dose: 'any', pathway: 'trumprx' },
     { drug: 'ozempic', dose: 'any', pathway: 'novocare_self_pay' },
   ];

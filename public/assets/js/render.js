@@ -81,6 +81,11 @@ export function renderVerifiedStamp(result, today) {
     </p>`;
 }
 
+/** Capitalise the first letter, for a phrase shown on its own line. */
+function sentence(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /**
  * One result card.
  *
@@ -105,7 +110,12 @@ export function renderCard(result, index, today) {
          </a>
        </p>`
     : `<p class="card__cost">${esc(result.displayCost)}<span class="visually-hidden"> per month</span></p>
-       <p class="card__annual">${esc(result.displayAnnualCost)} per year</p>`;
+       ${
+         result.priceTerms
+           ? `<p class="card__terms">${esc(sentence(result.priceTerms))}.</p>
+       <p class="card__annual">About ${esc(result.displayAnnualCost)} over the next 12 months</p>`
+           : `<p class="card__annual">${esc(result.displayAnnualCost)} per year</p>`
+       }`;
 
   const notes = [
     ...result.eligibilityNotes.map(
@@ -180,7 +190,7 @@ export function renderSavings(summary, drugMeta) {
       </p>
       <p class="savings__figure">${esc(summary.displayMonthlyDelta)} a month</p>
       <p>
-        That is <strong>${esc(summary.displayAnnualDelta)} a year</strong>${
+        That is <strong>${esc(summary.displayAnnualDelta)} over the next 12 months</strong>${
           summary.percentReduction !== null
             ? `, a ${esc(summary.percentReduction)} percent reduction`
             : ''

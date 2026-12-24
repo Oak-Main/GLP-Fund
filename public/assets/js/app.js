@@ -85,7 +85,7 @@ function render() {
 
   const results = rankPathways(input, dataset, options);
   const hidden = suppressedPathways(input, dataset, options);
-  const summary = savingsSummary(results, dataset, { drug: selection.drug });
+  const summary = savingsSummary(results, dataset, { drug: selection.drug, today: options.today });
 
   el.results.innerHTML = renderResults({
     results,
@@ -139,7 +139,7 @@ function buildAgentResponse(input) {
   const options = { today: evaluatedOn };
   const results = rankPathways(input, dataset, options);
   const hidden = suppressedPathways(input, dataset, options);
-  const summary = savingsSummary(results, dataset, { drug: input.drug });
+  const summary = savingsSummary(results, dataset, { drug: input.drug, today: evaluatedOn });
   const drugMeta = dataset.drugs[input.drug];
   return {
     status: 'ok',
@@ -163,6 +163,9 @@ function buildAgentResponse(input) {
       annualCost: r.annualCost,
       displayCost: r.displayCost,
       displayAnnualCost: r.displayAnnualCost,
+      priceTerms: r.priceTerms,
+      ongoingMonthlyCost: r.ongoingMonthlyCost,
+      offerEndsOn: r.offerEndsOn,
       confidence: r.confidence,
       verifiedDate: r.verifiedDate,
       staleness: r.staleness,

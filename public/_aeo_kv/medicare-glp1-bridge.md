@@ -3,15 +3,15 @@ title: "The Medicare GLP-1 Bridge"
 canonical_url: "https://glp1-fund.com/medicare-glp1-bridge/"
 route: "/medicare-glp1-bridge/"
 article_id: "medicare-glp1-bridge"
-last_updated: "2026-12-14"
-content_sha256: "b08983c5c76fef92c16d08119655c35927c82c8205b12e2d9beb1c11a491cd71"
+last_updated: "2026-12-24"
+content_sha256: "5935e7bbb2ecb8a57dc8dae10619c3c77336cc60527d4a9d0dd5bfe99cbe7329"
 description: "CMS Medicare GLP-1 Bridge (July 1, 2026 to December 31, 2027): $50 monthly copay, Foundayo/Wegovy/Zepbound KwikPen-only scope, and CY 2026-2027 Medicare Part D caps."
 ---
 # The Medicare GLP-1 Bridge
 
 Medicare’s GLP-1 Bridge is a temporary program that covers certain GLP-1 drugs for eligible people who have Medicare drug coverage. This page sets out what medicare.gov states, and the date we read it.
 
-Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
+Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
 ### Key facts
 
@@ -24,7 +24,7 @@ Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
 
 ## Who can use this, and what to watch for
 
-Every eligibility exclusion, prescription condition, and coverage warning listed below is generated directly from the structured rules table that drives the GLP-1 Price Check ranking engine as of 2026-12-14. Holding these rules as structured data ensures the written pathway guide and the interactive tool apply the exact same exclusions and caveats.
+Every eligibility exclusion, prescription condition, and coverage warning listed below is generated directly from the structured rules table that drives the GLP-1 Price Check ranking engine as of 2026-12-24. Holding these rules as structured data ensures the written pathway guide and the interactive tool apply the exact same exclusions and caveats.
 
 ### You cannot use this pathway if
 
@@ -41,7 +41,7 @@ Every eligibility exclusion, prescription condition, and coverage warning listed
 - Ozempic is approved for type 2 diabetes, not for weight management. Coverage and program eligibility follow the diabetes indication.
 - This programme requires a BMI of 35 or higher, or a BMI of 30 or higher with diastolic heart failure, uncontrolled high blood pressure, or chronic kidney disease at stage 3a or higher, or a BMI of 27 or higher with prediabetes, a previous heart attack or stroke, or peripheral artery disease with symptoms. It covers Foundayo tablets, Wegovy injection and tablets, and the Zepbound KwikPen specifically rather than Zepbound vials, and it is available nationwide. Read from medicare.gov on 2026-10-28.
 - Medicaid GLP-1 coverage is state-by-state. A federal program for 2026 negotiates terms on behalf of state Medicaid agencies, but participation is voluntary and what you pay depends on your own state. There is no national Medicaid price for these medications and this site does not publish one.
-- The programme covers the Zepbound KwikPen only. The page states: "Zepbound® (KwikPen® only. The program doesn’t cover single-dose Zepbound® vials or pens)." If you have been prescribed single-dose vials or a pen, this pathway does not apply to you. Check which presentation your prescription is for before you count on it.
+- Zepbound: The programme covers the Zepbound KwikPen only. The page states: "Zepbound® (KwikPen® only. The program doesn’t cover single-dose Zepbound® vials or pens)." If you have been prescribed single-dose vials or a pen, this pathway does not apply to you. Check which presentation your prescription is for before you count on it.
 
 ## What CMS and Medicare state
 
@@ -61,7 +61,7 @@ Manufacturer copay and savings cards exclude anyone enrolled in a federal health
 
 ## Questions people ask about The Medicare GLP-1 Bridge
 
-The frequently asked questions below summarize the verified eligibility rules, deductible treatment, and primary-source pricing terms documented for The Medicare GLP-1 Bridge as of 2026-12-14. Every answer matches the page FAQPage structured data verbatim and links back to the interactive comparator for side-by-side ranking against alternative pathways.
+The frequently asked questions below summarize the verified eligibility rules, deductible treatment, and primary-source pricing terms documented for The Medicare GLP-1 Bridge as of 2026-12-24. Every answer matches the page FAQPage structured data verbatim and links back to the interactive comparator for side-by-side ranking against alternative pathways.
 
 ### Who is eligible for the Medicare GLP-1 Bridge?
 
@@ -77,9 +77,9 @@ No. Manufacturer copay and savings cards exclude anyone enrolled in a federal he
 
 ## Every figure we hold for The Medicare GLP-1 Bridge
 
-Every monthly figure below for The Medicare GLP-1 Bridge carries its exact dose tier, verification status, primary source classification, verification date, and outbound primary link as of 2026-12-14. Use the GLP-1 Price Check tool to rank The Medicare GLP-1 Bridge against every other eligible pathway for your medication, insurance coverage, and prescribed strength.
+Every monthly figure below for The Medicare GLP-1 Bridge carries its exact dose tier, verification status, primary source classification, verification date, and outbound primary link as of 2026-12-24. Use the GLP-1 Price Check tool to rank The Medicare GLP-1 Bridge against every other eligible pathway for your medication, insurance coverage, and prescribed strength.
 
-**The Medicare GLP-1 Bridge monthly GLP-1 pricing rows verified as of 2026-12-14**
+**The Medicare GLP-1 Bridge monthly GLP-1 pricing rows verified as of 2026-12-24**
 
 | Medication | Pathway | Dose or tier | Monthly | Confidence | Source type | Verified | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |

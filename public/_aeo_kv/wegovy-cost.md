@@ -3,15 +3,15 @@ title: "Wegovy cost without insurance, 2026"
 canonical_url: "https://glp1-fund.com/wegovy-cost/"
 route: "/wegovy-cost/"
 article_id: "wegovy-cost"
-last_updated: "2026-12-14"
-content_sha256: "19bd917dd804bdd8cfadecd56a7d5c71939675c6188defe733287b90961272a1"
+last_updated: "2026-12-24"
+content_sha256: "8159cc4b51af76322af56085edb497ce21db03dfc38ab74587e6103f8194d472"
 description: "What Wegovy (semaglutide) costs per month on every payment pathway, with a source link and verification date on every figure. No telehealth referrals."
 ---
 # Wegovy cost without insurance, 2026
 
-Wegovy (semaglutide), manufactured by Novo Nordisk for chronic weight management, has 5 of 9 tracked payment pathways confirmed from primary sources as of 2026-12-14, starting at $50 per month via Medicare GLP-1 Bridge. Unverified figures remain withheld rather than estimated.
+Wegovy (semaglutide), manufactured by Novo Nordisk for chronic weight management, has 5 of 9 tracked payment pathways confirmed from primary sources as of 2026-12-24, starting at $50 per month via Medicare GLP-1 Bridge. Unverified figures remain withheld rather than estimated.
 
-Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
+Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
 ### Key facts
 
@@ -26,35 +26,35 @@ Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
 
 ## A low advertised price may not be your ongoing price
 
-This is an INTRODUCTORY price for the two starting doses only, and only for the first two monthly fills. The manufacturer states the offer runs through December 31, 2026, and that patients new to the Wegovy Savings Offer and NovoCare home delivery pay this figure for each month of 0.25 mg and 0.5 mg. After those fills the ongoing price is the standard-doses figure on this pathway. Do not budget the introductory figure as your ongoing cost. One month equals one box of four pens.
+This is an INTRODUCTORY price for the two starting doses only. The manufacturer states that patients new to the Wegovy Savings Offer and NovoCare home delivery pay $199 for each month of 0.25 mg and 0.5 mg, for 2 monthly fills through December 31, 2026. After that the price is $349 per month. Do not budget the introductory figure as your ongoing cost.
 
 This is the ongoing non-introductory price for the 0.25 mg through 2.4 mg strengths. The manufacturer states $349 per month for those strengths and $399 per month for Wegovy HD at 7.2 mg. One month equals one box of four pens.
 
-This is an INTRODUCTORY price. The platform states that new patients pay this figure for the first two monthly fills of the 0.25 mg and 0.5 mg strengths, and that the offer runs only between 11/17/2025 and 12/31/2026. Do not budget it as your ongoing cost.
+This is an INTRODUCTORY price. The platform states that new patients pay $199 for the first two monthly fills of the 0.25 mg and 0.5 mg strengths, and only for fills between 11/17/2025 and 12/31/2026. After that the price is $349 per month. Do not budget the introductory figure as your ongoing cost.
 
-This applies to: NovoCare Pharmacy, TrumpRx. We have not been able to confirm the ongoing figure against a primary source, which is why no number renders for it here. See what we found and what would confirm it .
+This applies to: NovoCare Pharmacy, TrumpRx. The price tool shows the introductory price only until its end date, then the ongoing price. See the evidence table .
 
 ## What Wegovy costs on each pathway
 
 Every Wegovy monthly price listed below comes directly from a primary manufacturer or federal government source with its verification date attached. Where a manufacturer states a copay bound or range instead of a fixed price, GLP-1 Price Check withholds the number as unverified and links directly to the official page so patients can verify exact pharmacy-counter terms.
 
-**Wegovy monthly payment pathways verified as of 2026-12-14 (part 1 of 2)**
+**Wegovy monthly payment pathways verified as of 2026-12-24 (part 1 of 2)**
 
 | Pathway | Dose or tier | Monthly | Confidence | Source type | Verified | Source |
 | --- | --- | --- | --- | --- | --- | --- |
 | Manufacturer savings card | any | Not verified | Not verified | Primary, manufacturer | 2026-10-29 | Open |
 | List price, no program | any | Not verified | Not verified | Primary, manufacturer | 2026-10-29 | Open |
-| NovoCare Pharmacy | low doses | $199 | Confirmed | Primary, manufacturer | 2026-12-14 | Open |
-| NovoCare Pharmacy | standard doses | $349 | Confirmed | Primary, manufacturer | 2026-12-14 | Open |
+| NovoCare Pharmacy | 0.25 mg, 0.5 mg | $199 first 2 monthly fills for new patients through December 31, 2026, then $349 per month | Confirmed | Primary, manufacturer | 2026-12-24 | Open |
+| NovoCare Pharmacy | 1 mg, 1.7 mg, 2.4 mg | $349 | Confirmed | Primary, manufacturer | 2026-12-24 | Open |
 | Medicare GLP-1 Bridge | any | $50 | Confirmed | Primary, government | 2026-12-14 | Open |
-| TrumpRx | low doses | $199 | Confirmed | Primary, government | 2026-12-14 | Open |
-| TrumpRx | standard doses | $349 | Confirmed | Primary, government | 2026-12-14 | Open |
+| TrumpRx | 0.25 mg, 0.5 mg | $199 first 2 monthly fills for new patients through December 31, 2026, then $349 per month | Confirmed | Primary, government | 2026-12-24 | Open |
+| TrumpRx | 1 mg, 1.7 mg, 2.4 mg | $349 | Confirmed | Primary, government | 2026-12-24 | Open |
 
 ## Wegovy insurance, Medicare, and assistance pathways
 
-Additional Wegovy payment pathways below cover federal Medicare programs, manufacturer patient assistance, commercial savings card bounds, and statutory list-price references verified against primary government or manufacturer documentation as of 2026-12-14. Each row shows its exact confidence state and direct verification link.
+Additional Wegovy payment pathways below cover federal Medicare programs, manufacturer patient assistance, commercial savings card bounds, and statutory list-price references verified against primary government or manufacturer documentation as of 2026-12-24. Each row shows its exact confidence state and direct verification link.
 
-**Wegovy monthly payment pathways verified as of 2026-12-14 (part 2 of 2)**
+**Wegovy monthly payment pathways verified as of 2026-12-24 (part 2 of 2)**
 
 | Pathway | Dose or tier | Monthly | Confidence | Source type | Verified | Source |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -63,10 +63,12 @@ Additional Wegovy payment pathways below cover federal Medicare programs, manufa
 
 ## How Wegovy is priced by dose
 
-Wegovy is priced across multiple strength tiers rather than at a single flat monthly rate, so the specific dose written on your prescription determines which verified cash-pay tier applies to you. Because headline promotional figures often apply only to starter strengths or introductory fills expiring December 31, 2026, always match the table tier to your exact prescribed strength.
+Wegovy is priced across multiple strength tiers rather than at a single flat monthly rate, so the specific dose written on your prescription determines which verified cash-pay tier applies to you. Because headline promotional figures often apply only to starter strengths, first fills or a limited period, always match the row below to your exact prescribed strength.
 
-- low doses : 0.25mg, 0.5mg
-- standard doses : 1mg, 1.7mg, 2.4mg
+- 0.25 mg, 0.5 mg , NovoCare Pharmacy: $199 per month (first 2 monthly fills for new patients through December 31, 2026, then $349 per month)
+- 1 mg, 1.7 mg, 2.4 mg , NovoCare Pharmacy: $349 per month
+- 0.25 mg, 0.5 mg , TrumpRx: $199 per month (first 2 monthly fills for new patients through December 31, 2026, then $349 per month)
+- 1 mg, 1.7 mg, 2.4 mg , TrumpRx: $349 per month
 
 ## Eligibility rules that apply to Wegovy
 
@@ -92,7 +94,7 @@ These additional eligibility notes and program conditions clarify deductible exc
 | Pathway | Effect | Rule | Verified |
 | --- | --- | --- | --- |
 | Patient assistance program | Required to qualify | Patient assistance is limited to applicants below an income threshold. | Quoted |
-| TrumpRx | Adds a caveat | Figures for this pathway were read directly from trumprx.gov on 2026-10-28, so they are no longer hand-curated from an unreachable page. They still carry the date they were read, and prices in this market move without announcement, so check trumprx.gov directly before relying on a price. | Editorial |
+| TrumpRx | Adds a caveat | Figures for this pathway were read directly from trumprx.gov. They carry the date they were read, and prices in this market move without announcement, so check trumprx.gov directly before relying on a price. | Editorial |
 | Medicare GLP-1 Bridge | Removes pathway | Medicare states that you are not eligible for this program if you already get GLP-1 drugs covered through your Medicare Part D plan, or if you have type 2 diabetes, moderate-to-severe sleep apnea, or fatty liver disease. Your Part D plan might cover your GLP-1 instead. Confirm your own position with Medicare. | Quoted |
 | Medicare GLP-1 Bridge | Adds a note | This programme requires a BMI of 35 or higher, or a BMI of 30 or higher with diastolic heart failure, uncontrolled high blood pressure, or chronic kidney disease at stage 3a or higher, or a BMI of 27 or higher with prediabetes, a previous heart attack or stroke, or peripheral artery disease with symptoms. It covers Foundayo tablets, Wegovy injection and tablets, and the Zepbound KwikPen specifically rather than Zepbound vials, and it is available nationwide. Read from medicare.gov on 2026-10-28. | Editorial |
 | All pathways | Adds a note | Medicaid GLP-1 coverage is state-by-state. A federal program for 2026 negotiates terms on behalf of state Medicaid agencies, but participation is voluntary and what you pay depends on your own state. There is no national Medicaid price for these medications and this site does not publish one. | Editorial |
@@ -110,7 +112,7 @@ These additional eligibility notes and program conditions clarify deductible exc
 
 ## Questions people ask about Wegovy pricing
 
-The answers below are generated directly from the same verified pricing dataset powering the Wegovy tables above and match the page FAQPage structured data verbatim as of 2026-12-14. For a personalized ranking across your insurance category and prescribed dose, run the GLP-1 Price Check pathway selector .
+The answers below are generated directly from the same verified pricing dataset powering the Wegovy tables above and match the page FAQPage structured data verbatim as of 2026-12-24. For a personalized ranking across your insurance category and prescribed dose, run the GLP-1 Price Check pathway selector .
 
 ### How much does Wegovy cost per month without insurance in 2026?
 
@@ -134,4 +136,4 @@ Yes. Wegovy is priced in tiers rather than at one flat rate, so the dose you are
 
 ### Is this Wegovy price up to date?
 
-Every figure carries the date we last verified it. A figure older than 30 days is flagged as possibly outdated, and one older than 60 days raises a prominent warning. Prices in this category have moved repeatedly, so we publish a changelog of every change we record. Current data is as of 2026-12-14.
+Every figure carries the date we last verified it. A figure older than 30 days is flagged as possibly outdated, and one older than 60 days raises a prominent warning. Prices in this category have moved repeatedly, so we publish a changelog of every change we record. Current data is as of 2026-12-24.

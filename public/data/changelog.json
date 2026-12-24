@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "Prices by strength, offers that end on their dates, and corrected Eli Lilly dates",
+    "summary": "Correction. For eight strengths the price tool headlined the figure for a lower strength, and it did not remove a temporary price after its end date. Both are fixed. Eli Lilly also moved several end dates into 2027, and those are corrected. Thirty-six of fifty-seven tracked figures are now confirmed; the count rose because prices that shared a row are now listed separately.",
+    "changes": [
+      "Corrected strengths: Ozempic 1 mg is $349 and 2 mg is $499, not $199. Wegovy tablets 9 mg and 25 mg are $299, not $199. Foundayo on TrumpRx is $199 for 5.5 mg and $299 for 9 mg, 14.5 mg and 17.2 mg, not $149. Foundayo 5.5 mg on LillyDirect is $199 through March 31, 2027, not $299.",
+      "Temporary prices now carry an end date and the price that follows. The tool changes on the day after the offer ends, and the 12-month total counts only the fills the offer covers.",
+      "Eli Lilly end dates, read on 2026-12-24: the Foundayo 2.5 mg and 5.5 mg reductions on LillyDirect run through March 31, 2027, and the Zepbound and Foundayo commercial savings cards expire December 31, 2027. We had listed December 31, 2026 for these. TrumpRx still gave December 31, 2026 for its own Foundayo reductions on the same day.",
+      "NovoCare and TrumpRx $199 introductory offers for Ozempic and Wegovy 0.25 mg and 0.5 mg were re-read on 2026-12-24 and still end December 31, 2026.",
+      "Email alerts: new sign-ups are paused, because no alerts were being sent and unsubscribe links could not be processed."
+    ],
+    "sources": [
+      "https://www.lilly.com/lillydirect/medicines/foundayo/foundayo-full-terms-conditions",
+      "https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions",
+      "https://www.novocare.com/delivery.html",
+      "https://trumprx.gov/p/ozempic",
+      "https://trumprx.gov/p/wegovy",
+      "https://trumprx.gov/p/foundayo"
+    ]
+  },
+  {
     "date": "2026-12-14",
     "title": "Verification pass 2026-12-14: FDA Foundayo T2D approval, CY 2027 Part D cap, CMS Bridge KwikPen-only scope, and year-end cash offer expirations",
     "summary": "Direct primary-source verification pass on December 14, 2026 across FDA, CMS, Medicare.gov, TrumpRx, NovoCare, and Eli Lilly endpoints. Twenty-six of forty-seven tracked figures remain confirmed, one remains conflicting, and twenty remain unverified. TrumpRx, Medicare GLP-1 Bridge, Medicare Part D, and NovoCare self-pay rows were re-confirmed directly on 2026-12-14; Eli Lilly direct pages refused automated HTTP reads (403 on lilly.com; JS shell on pricinginfo.lilly.com) and therefore retain their 2026-10-29 browser-read verification date (within the 60-day urgent threshold). Added December 10, 2026 FDA Foundayo type 2 diabetes approval guidance, CMS Medicare GLP-1 Bridge July 1, 2026 to December 31, 2027 KwikPen-only rules, CY 2026/2027 Part D statutory caps, December 31, 2026 introductory offer expiration notices, and reconciled the stale launch-era sentence on /about/.",

@@ -136,6 +136,22 @@ test('removeSubscriber sweeps every per-drug index, not just the recorded one', 
   assert.deepEqual(JSON.parse(env.ALERTS.store.get('index:ozempic')), ['other@example.com']);
 });
 
+test('sign-ups are paused: the endpoint refuses and stores nothing', async () => {
+  const env = { ALERTS: fakeKV() };
+  const res = await onRequest({
+    request: new Request('https://glp1-fund.com/api/alerts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'reader@example.com', drug: 'zepbound' }),
+    }),
+    env,
+  });
+
+  assert.equal(res.status, 503);
+  assert.match((await res.json()).error, /paused/);
+  assert.equal(env.ALERTS.store.size, 0);
+});
+
 test('a request with no unsubscribe parameter and no body is still method-checked', async () => {
   const res = await onRequest({
     request: new Request('https://glp1-fund.com/api/alerts', { method: 'GET' }),

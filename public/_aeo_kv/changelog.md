@@ -3,23 +3,23 @@ title: "GLP-1 price changes"
 canonical_url: "https://glp1-fund.com/changelog/"
 route: "/changelog/"
 article_id: "changelog"
-last_updated: "2026-12-14"
-content_sha256: "878b34be60b5381cec9a734bd4c6ad950cde4d30c6c86fa769d1586e93da1576"
+last_updated: "2026-12-24"
+content_sha256: "da0a2025165dab960ef84837a7c81f4464f0c5f70a0dbdd47c011a976f007eb9"
 description: "Every price change we record, with the date and the source. Proof that this site updates rather than a claim that it does."
 ---
 # GLP-1 price changes
 
-This changelog records every primary-source GLP-1 price update, statutory Medicare parameter change, and editorial correction on glp1-fund.com with its exact verification date and source URL, updated 2026-12-14.
+This changelog records every primary-source GLP-1 price update, statutory Medicare parameter change, and editorial correction on glp1-fund.com with its exact verification date and source URL, updated 2026-12-24.
 
-Last updated: 2026-12-14 · Pricing data as of 2026-12-14 .
+Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
 ### Key facts
 
 ## Key facts
 
-- Latest verification pass: Completed 2026-12-14 across FDA, CMS, Medicare.gov, TrumpRx, NovoCare, and Eli Lilly; 26 of 47 figures confirmed and 21 withheld ( Methodology & Tally ).
+- Latest verification pass: Completed 2026-12-24 across FDA, CMS, Medicare.gov, TrumpRx, NovoCare, and Eli Lilly; 36 of 57 figures confirmed and 21 withheld ( Methodology & Tally ).
 - December 10, 2026 FDA milestone: FDA approved Foundayo (orforglipron) tablets for type 2 diabetes mellitus, routing Medicare T2D beneficiaries to standard Part D rather than the Medicare GLP-1 Bridge ( FDA Announcement ). (https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus)
-- December 31, 2026 cash offer expirations: NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers, temporary Foundayo 2.5 mg/5.5 mg reductions, and the Zepbound savings card expire December 31, 2026 ( NovoCare Delivery ). (https://www.novocare.com/delivery.html)
+- December 31, 2026 cash offer expirations: NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers expire December 31, 2026; Eli Lilly extended its Foundayo 2.5 mg/5.5 mg reductions through March 31, 2027 ( NovoCare Delivery ). (https://www.novocare.com/delivery.html)
 - January 1, 2027 Part D cap increase: Standard Medicare Part D out-of-pocket cap rises from $2,100 ($615 max deductible) in CY 2026 to $2,400 ($700 max deductible) on January 1, 2027 ( Medicare.gov Part D Costs ). (https://www.medicare.gov/health-drug-plans/part-d/basics/costs)
 
 ## December 14, 2026 verification pass and regulatory updates
@@ -29,21 +29,33 @@ On December 14, 2026, GLP-1 Price Check re-verified TrumpRx, Medicare.gov, CMS, 
 - FDA Foundayo T2D approval (2026-12-10): Documented that a type 2 diabetes diagnosis routes Medicare beneficiaries to standard Part D rather than the Medicare GLP-1 Bridge.
 - CMS Medicare GLP-1 Bridge (July 1, 2026 – December 31, 2027): Confirmed $50 monthly copay covers Foundayo, Wegovy injection/tablets, and Zepbound KwikPen ONLY (excluding single-dose Zepbound vials and pens).
 - Medicare Part D CY 2026 vs CY 2027: Confirmed $2,100 cap ($615 max deductible) in CY 2026 rising to $2,400 ($700 max deductible) on January 1, 2027, with $0-fee smoothing via the Medicare Prescription Payment Plan.
-- About page reconciliation: Replaced the stale launch-era sentence on /about/ with the live 26-of-47 confirmed figure tally.
+- About page reconciliation: Replaced the stale launch-era sentence on /about/ with the live 36-of-57 confirmed figure tally.
 
-## Introductory offers expiring December 31, 2026
+## When each temporary offer ends
 
-Several manufacturer and federal cash-pay GLP-1 discounts verified during 2026 carry an explicit December 31, 2026 expiration date in primary terms. Patients budgeting for 2027 refills should compare both the promotional rate and the published regular price below before filling a prescription at the pharmacy counter.
+Several manufacturer and federal cash-pay GLP-1 discounts carry an explicit end date in their primary terms. We read each date below on December 24, 2026. Eli Lilly has moved its dates into 2027, while TrumpRx had not. Patients budgeting for 2027 refills should compare both the promotional rate and the published regular price below before filling a prescription at the pharmacy counter.
 
-**GLP-1 promotional cash and savings offers scheduled to expire December 31, 2026**
+**GLP-1 temporary cash and savings offers with their end dates**
 
-| Medication & tier | Pathway | Through Dec 31, 2026 | Regular / post-expiry terms | Primary source |
-| --- | --- | --- | --- | --- |
-| Ozempic 0.25 mg, 0.5 mg | NovoCare & TrumpRx | $199 (first 2 fills) | $349/month (0.25–1 mg); $499/month (2 mg) | NovoCare |
-| Wegovy injection 0.25 mg, 0.5 mg | NovoCare & TrumpRx | $199 (first 2 fills) | $349/month (0.25–2.4 mg); $399/month (7.2 mg HD) | TrumpRx |
-| Foundayo 2.5 mg tablet | LillyDirect & TrumpRx | $149/month | Reverts to $199/month regular price | TrumpRx |
-| Foundayo 5.5 mg tablet | LillyDirect & TrumpRx | $199/month | Reverts to $299/month regular price | TrumpRx |
-| Zepbound commercial savings card | Manufacturer savings card | Bound (unverified) | Card terms state savings expire December 31, 2026 | LillyDirect |
+| Medication & tier | Pathway | Offer price | Ends | Regular / post-expiry terms | Primary source |
+| --- | --- | --- | --- | --- | --- |
+| Ozempic 0.25 mg, 0.5 mg | NovoCare & TrumpRx | $199 (first 2 fills) | December 31, 2026 | $349/month (0.25–1 mg); $499/month (2 mg) | NovoCare |
+| Wegovy injection 0.25 mg, 0.5 mg | NovoCare & TrumpRx | $199 (first 2 fills) | December 31, 2026 | $349/month (0.25–2.4 mg); $399/month (7.2 mg HD) | TrumpRx |
+| Foundayo 2.5 mg tablet | LillyDirect & TrumpRx | $149/month | LillyDirect: March 31, 2027. TrumpRx: December 31, 2026 | Reverts to $199/month regular price | TrumpRx |
+| Foundayo 5.5 mg tablet | LillyDirect & TrumpRx | $199/month | LillyDirect: March 31, 2027. TrumpRx: December 31, 2026 | Reverts to $299/month regular price | TrumpRx |
+| Zepbound commercial savings card | Manufacturer savings card | Bound (unverified) | December 31, 2027 | Savings end when the card expires | LillyDirect |
+
+## 2026-12-24 — Prices by strength, offers that end on their dates, and corrected Eli Lilly dates
+
+Correction. For eight strengths the price tool headlined the figure for a lower strength, and it did not remove a temporary price after its end date. Both are fixed. Eli Lilly also moved several end dates into 2027, and those are corrected. Thirty-six of fifty-seven tracked figures are now confirmed; the count rose because prices that shared a row are now listed separately.
+
+- Corrected strengths: Ozempic 1 mg is $349 and 2 mg is $499, not $199. Wegovy tablets 9 mg and 25 mg are $299, not $199. Foundayo on TrumpRx is $199 for 5.5 mg and $299 for 9 mg, 14.5 mg and 17.2 mg, not $149. Foundayo 5.5 mg on LillyDirect is $199 through March 31, 2027, not $299.
+- Temporary prices now carry an end date and the price that follows. The tool changes on the day after the offer ends, and the 12-month total counts only the fills the offer covers.
+- Eli Lilly end dates, read on 2026-12-24: the Foundayo 2.5 mg and 5.5 mg reductions on LillyDirect run through March 31, 2027, and the Zepbound and Foundayo commercial savings cards expire December 31, 2027. We had listed December 31, 2026 for these. TrumpRx still gave December 31, 2026 for its own Foundayo reductions on the same day.
+- NovoCare and TrumpRx $199 introductory offers for Ozempic and Wegovy 0.25 mg and 0.5 mg were re-read on 2026-12-24 and still end December 31, 2026.
+- Email alerts: new sign-ups are paused, because no alerts were being sent and unsubscribe links could not be processed.
+
+Sources: www.lilly.com , www.lilly.com , www.novocare.com , trumprx.gov , trumprx.gov , trumprx.gov
 
 ## 2026-12-14 — Verification pass 2026-12-14: FDA Foundayo T2D approval, CY 2027 Part D cap, CMS Bridge KwikPen-only scope, and year-end cash offer expirations
 
@@ -143,7 +155,3 @@ The tool, the engine and the full source manifest go live. No price renders as a
 - Applied the reported Medicare Bridge sleep-apnea exclusion despite being unable to confirm it, on the grounds that omitting a real exclusion would quote a price to a beneficiary who cannot obtain it.
 
 Sources: trumprx.gov , www.cms.gov , lillydirect.lilly.com , www.novocare.com
-
-## Get told when a price moves
-
-Because GLP-1 cash offers and federal coverage rules shift across calendar years, you can join the price-change alert list and choose the specific medication you want monitored. You receive an email only when a verified figure for that medication changes, carrying the exact date and primary source link.
