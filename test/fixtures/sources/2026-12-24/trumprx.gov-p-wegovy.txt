@@ -1,0 +1,10 @@
+SHA-256: a8b8cf71dcfd2ab80aae6067362bd9893306009faee2fb80f0d450c355d30398
+URL: https://trumprx.gov/p/wegovy
+Final-URL: https://trumprx.gov/p/wegovy
+HTTP-Status: 200
+Fetched-At-UTC: 2026-12-24T12:22:09Z (rendered in a remote browser)
+Read-By: 2026-12-24 verification pass
+Hash-Covers: every byte after the first line of this file
+Capture: excerpt. The paragraphs that state a price, a date or a refill condition, verbatim; the rest of the page is not reproduced.
+
+Limited Time Offer – New patients pay $199* for the first two monthly fills of Wegovy® (semaglutide) injection 0.25mg and 0.5mg, then $349/month. Only available for 2 monthly fills between 11/17/2025- 12/31/2026. For each fill after, pay $349/month for Wegovy® 0.25mg, 0.5mg, 1mg, 1.7mg, or 2.4mg and $399/month for Wegovy® HD 7.2mg.

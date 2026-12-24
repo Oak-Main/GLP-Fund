@@ -1,0 +1,14 @@
+SHA-256: edf4f39941c2d23833b5675b956c562f1d294f8e726973d9c53d8cdab8996e45
+URL: https://www.novocare.com/delivery.html
+Final-URL: https://www.novocare.com/delivery.html
+HTTP-Status: 200
+Fetched-At-UTC: 2026-12-24T12:22:00Z (rendered in a remote browser)
+Read-By: 2026-12-24 verification pass
+Hash-Covers: every byte after the first line of this file
+Capture: excerpt. The paragraphs that state a price, a date or a refill condition, verbatim; the rest of the page is not reproduced.
+
+aSelf-pay pricing varies by dose. Patients pay $149 for each month of 1.5 mg, $199 per month for 4 mg and $299 per month for 9 mg and 25 mg. One month is defined as 1 bottle of 30 tablets. Eligibility and restrictions apply. Novo Nordisk reserves the right to modify or cancel this program at any time. See full terms at WegovyTerms.com and NovocareDeliveryTerms.com.
+
+bPatients new to the Wegovy® Savings Offer and Novocare® home delivery pay $199 for each month of 0.25 mg and 0.5 mg. Offer is for 2 monthly fills through December 31, 2026, then $349 per month for Wegovy® 0.25 mg, 0.5 mg, 1 mg, 1.7 mg or 2.4 mg and $399 per month for Wegovy® HD (semaglutide) injection 7.2 mg. One month is defined as 1 box of 4 pens of Wegovy®. Eligibility and restrictions apply. Novo Nordisk reserves the right to modify or cancel this program at any time. See full terms at WegovyTerms.com and NovocareDeliveryTerms.com.
+
+dPatients new to the Ozempic® Savings Offer and Novocare® home delivery pay $199 for each month of 0.25 mg and 0.5 mg. Offer for 2 monthly fills through December 31, 2026 then $349 per month for Ozempic® 0.25 mg, 0.5 mg or 1 mg and $499 per month for Ozempic® 2 mg. One month is defined as 1 box of 1 Ozempic® pen. Novo Nordisk reserves the right to modify or cancel these offers at any time. See full terms at SavingsCardEligibility and NovocareDeliveryTerms.com.

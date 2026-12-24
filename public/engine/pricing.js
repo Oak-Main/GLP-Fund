@@ -13,7 +13,8 @@
  *
  * There is exactly ONE function in this codebase that may produce a numeric
  * monthlyCost: `resolveMonthlyCost`. It returns null unless the datum's
- * confidence is precisely "confirmed". Nothing else reads `datum.value`.
+ * confidence is precisely "confirmed". Every other function
+ * here asks it first and stops on null.
  *
  * That single chokepoint is deliberate. The alternative -- copying `value`
  * through and filtering later -- means every future edit is one forgotten
@@ -24,7 +25,9 @@
  * ---------------------------------------------------------------------------
  */
 
-import { annualize, formatUsd, isUsableAmount, cheapestOf, delta, percentReduction } from './savings.js';
+import {
+  MONTHS_PER_YEAR, annualize, formatUsd, isUsableAmount, cheapestOf, delta, percentReduction, roundCents,
+} from './savings.js';
 import { classify, worstOf } from './staleness.js';
 import { toContext, evaluatePathway, validateRules } from './eligibility.js';
 
@@ -44,16 +47,94 @@ function displayPrice(datum, amount) {
   const text = formatUsd(amount, UNVERIFIED_DISPLAY);
   return datum?.startingPrice ? `From ${text}` : text;
 }
+/** Is this row's temporary price still running on `today`? The end date is included. */
+function offerIsActive(datum, today) {
+  return Boolean(datum?.offer) && today <= datum.offer.endsOn;
+}
+
 /**
  * THE CHOKEPOINT. The only function permitted to yield a numeric monthly cost.
  *
- * @param {{value: number|null, confidence: string}} datum
+ * `value` is the price that applies once any temporary price has ended. A row
+ * with an `offer` yields the offer price up to and including `offer.endsOn`,
+ * and `value` from the next day, with no data change needed on that date.
+ *
+ * @param {{value: number|null, confidence: string, offer?: {value: number, endsOn: string}}} datum
+ * @param {string} today YYYY-MM-DD
  * @returns {number|null}
  */
-function resolveMonthlyCost(datum) {
+function resolveMonthlyCost(datum, today) {
   if (!datum || datum.confidence !== 'confirmed') return null;
   if (!isUsableAmount(datum.value)) return null;
-  return datum.value;
+  return offerIsActive(datum, today) ? datum.offer.value : datum.value;
+}
+
+/**
+ * How many of the next 12 monthly fills the temporary price covers, for someone
+ * who fills today and on the same day of each month after.
+ *
+ * @param {{endsOn: string, fills?: number}} offer
+ * @param {string} today YYYY-MM-DD
+ * @returns {number}
+ */
+function offerFillsInYear(offer, today) {
+  const [year, month, day] = today.split('-').map(Number);
+  const limit = Math.min(offer.fills ?? MONTHS_PER_YEAR, MONTHS_PER_YEAR);
+  let fills = 0;
+  while (fills < limit) {
+    const lastDay = new Date(Date.UTC(year, month + fills, 0)).getUTCDate();
+    const fillDate = new Date(Date.UTC(year, month - 1 + fills, Math.min(day, lastDay)));
+    if (fillDate.toISOString().slice(0, 10) > offer.endsOn) break;
+    fills += 1;
+  }
+  return fills;
+}
+
+/** The cost of the next 12 monthly fills, moving to the later price when the offer ends. */
+function resolveAnnualCost(datum, today) {
+  const monthlyCost = resolveMonthlyCost(datum, today);
+  if (monthlyCost === null || !offerIsActive(datum, today)) return annualize(monthlyCost);
+  const offerFills = offerFillsInYear(datum.offer, today);
+  return roundCents(offerFills * datum.offer.value + (MONTHS_PER_YEAR - offerFills) * datum.value);
+}
+
+/** Render YYYY-MM-DD as "December 31, 2026" without depending on the local time zone. */
+export function formatLongDate(date) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+  });
+}
+
+/**
+ * What a confirmed row costs on a given day. The page generator uses this too,
+ * so a static page and the tool cannot disagree about a temporary price.
+ *
+ * `terms` is null unless a temporary price is running. It then states who gets
+ * the price, when it ends and what follows.
+ *
+ * @param {object} datum
+ * @param {string} today YYYY-MM-DD
+ * @returns {{monthlyCost: number|null, terms: string|null, ongoingMonthlyCost: number|null, endsOn: string|null, caveats: string[]}}
+ */
+export function priceOn(datum, today) {
+  const monthlyCost = resolveMonthlyCost(datum, today);
+  const active = monthlyCost !== null && offerIsActive(datum, today);
+  const caveats = datum.caveats ?? [];
+  if (!active) {
+    return { monthlyCost, terms: null, ongoingMonthlyCost: monthlyCost, endsOn: null, caveats };
+  }
+  const { fills, newPatientsOnly, endsOn } = datum.offer;
+  const terms =
+    (fills ? `first ${fills} monthly fills ` : '') +
+    (newPatientsOnly ? 'for new patients ' : '') +
+    `through ${formatLongDate(endsOn)}, then ${formatUsd(datum.value)} per month`;
+  return {
+    monthlyCost,
+    terms,
+    ongoingMonthlyCost: datum.value,
+    endsOn,
+    caveats: [...(datum.offer.caveats ?? []), ...caveats],
+  };
 }
 
 /**
@@ -119,9 +200,10 @@ function isTiered(dataset, drug) {
  * @param {object[]} data
  * @param {string[]} acceptableTiers
  * @param {boolean} doseSpecified
+ * @param {string} today
  * @returns {object}
  */
-function selectDatum(data, acceptableTiers, doseSpecified) {
+function selectDatum(data, acceptableTiers, doseSpecified, today) {
   if (data.length === 1) return data[0];
 
   if (doseSpecified) {
@@ -133,8 +215,8 @@ function selectDatum(data, acceptableTiers, doseSpecified) {
   }
 
   return data.reduce((best, candidate) => {
-    const bestCost = resolveMonthlyCost(best);
-    const candidateCost = resolveMonthlyCost(candidate);
+    const bestCost = resolveMonthlyCost(best, today);
+    const candidateCost = resolveMonthlyCost(candidate, today);
     if (candidateCost === null && bestCost === null) {
       return String(candidate.dose_or_tier) < String(best.dose_or_tier) ? candidate : best;
     }
@@ -158,7 +240,8 @@ function buildResult(datum, dataset, ctx, today, extraCaveats = []) {
   const pathwayMeta = dataset.pathways?.[datum.pathway] ?? {};
   const evaluation = evaluatePathway(datum.pathway, ctx, dataset.eligibilityRules ?? []);
 
-  const monthlyCost = resolveMonthlyCost(datum);
+  const { monthlyCost, terms, ongoingMonthlyCost, endsOn, caveats } = priceOn(datum, today);
+  const annualCost = resolveAnnualCost(datum, today);
   const staleness = classify(datum.verified_date, today);
 
   return {
@@ -168,13 +251,17 @@ function buildResult(datum, dataset, ctx, today, extraCaveats = []) {
     doseOrTier: datum.dose_or_tier,
 
     monthlyCost,
-    annualCost: annualize(monthlyCost),
+    annualCost,
     displayCost: displayPrice(datum, monthlyCost),
-    displayAnnualCost: displayPrice(datum, annualize(monthlyCost)),
+    displayAnnualCost: displayPrice(datum, annualCost),
+    // Set only while a temporary price is running.
+    priceTerms: terms,
+    ongoingMonthlyCost,
+    offerEndsOn: endsOn,
     isStartingPrice: Boolean(datum?.startingPrice),
 
     eligibilityNotes: [...evaluation.eligibilityNotes, ...(datum.eligibilityNotes ?? [])],
-    caveats: [...evaluation.caveats, ...(datum.caveats ?? []), ...extraCaveats],
+    caveats: [...evaluation.caveats, ...caveats, ...extraCaveats],
 
     sourceUrl: datum.source_url,
     sourceType: datum.source_type,
@@ -266,7 +353,7 @@ export function rankPathways(input, dataset, options = {}) {
 
   return [...grouped.values()]
     .map((group) => {
-      const datum = selectDatum(group, acceptableTiers, doseSpecified);
+      const datum = selectDatum(group, acceptableTiers, doseSpecified, today);
       const extraCaveats =
         !doseSpecified && tiered && group.length > 1
           ? [
@@ -330,7 +417,7 @@ export function overallStaleness(results) {
  *
  * @param {object[]} results ranked results from rankPathways
  * @param {object} dataset
- * @param {{drug: string, currentPathway?: string}} params
+ * @param {{drug: string, currentPathway?: string, today?: string}} params
  * @returns {object}
  */
 export function savingsSummary(results, dataset, params) {
@@ -339,10 +426,12 @@ export function savingsSummary(results, dataset, params) {
     (d) => d.drug === params.drug && d.pathway === currentPathwayId
   );
 
-  const currentMonthly = resolveMonthlyCost(listDatum);
+  const currentMonthly = resolveMonthlyCost(listDatum, params.today ?? dataset.generatedAt);
   const cheapest = cheapestOf(results);
   const cheapestMonthly = cheapest ? cheapest.monthlyCost : null;
   const d = delta(currentMonthly, cheapestMonthly);
+  // Not monthlyDelta times twelve: a temporary price does not last the year.
+  const annualDelta = d.comparable ? roundCents(annualize(currentMonthly) - cheapest.annualCost) : null;
 
   return {
     currentPathway: currentPathwayId,
@@ -352,9 +441,9 @@ export function savingsSummary(results, dataset, params) {
     cheapestMonthlyCost: cheapestMonthly,
     displayCheapestMonthly: formatUsd(cheapestMonthly, UNVERIFIED_DISPLAY),
     monthlyDelta: d.monthlyDelta,
-    annualDelta: d.annualDelta,
+    annualDelta,
     displayMonthlyDelta: formatUsd(d.monthlyDelta, UNVERIFIED_DISPLAY),
-    displayAnnualDelta: formatUsd(d.annualDelta, UNVERIFIED_DISPLAY),
+    displayAnnualDelta: formatUsd(annualDelta, UNVERIFIED_DISPLAY),
     percentReduction: percentReduction(currentMonthly, cheapestMonthly),
     isSaving: d.isSaving,
     comparable: d.comparable,
@@ -406,6 +495,18 @@ export function validateDataset(dataset) {
     }
     if (datum?.value !== null && !isUsableAmount(datum?.value)) {
       problems.push(`${id}: value must be a non-negative number or null`);
+    }
+
+    if (datum?.offer) {
+      const { value, endsOn, fills } = datum.offer;
+      if (!isUsableAmount(value)) problems.push(`${id}: offer.value must be a non-negative number`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(endsOn ?? '')) {
+        problems.push(`${id}: offer.endsOn must be YYYY-MM-DD -- a temporary price needs its end date`);
+      }
+      if (fills !== undefined && !(Number.isInteger(fills) && fills > 0)) {
+        problems.push(`${id}: offer.fills must be a positive whole number`);
+      }
+      if (datum.confidence !== 'confirmed') problems.push(`${id}: only a confirmed row may carry an offer`);
     }
 
     // The invariant, checked at the data layer as well as the engine layer.

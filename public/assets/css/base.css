@@ -957,6 +957,20 @@ select {
   min-height: 0;
 }
 
+/* The terms of a temporary price, under the figure in a table cell. */
+td small {
+  display: inline-block;
+  min-width: 18ch;
+  white-space: normal;
+}
+
+.card__terms {
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--text);
+  margin-block: var(--gap-xs) 0;
+}
+
 .card__annual {
   font-size: var(--step-0);
   color: var(--text-muted);

@@ -1,0 +1,14 @@
+SHA-256: 53b6e176c86793c41979a5d02a68a6e3c24860ab0bf5eeb51425514f1911556f
+URL: https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions
+Final-URL: https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions
+HTTP-Status: 200
+Fetched-At-UTC: 2026-12-24T12:21:38Z (rendered in a remote browser)
+Read-By: 2026-12-24 verification pass
+Hash-Covers: every byte after the first line of this file
+Capture: excerpt. The paragraphs that state a price, a date or a refill condition, verbatim; the rest of the page is not reproduced.
+
+Pay $449 for each 1-month supply of the 7.5 mg, 10 mg, 12.5 mg, and 15 mg Zepbound® single-dose vial or Zepbound® KwikPen® for single-patient-use. You will automatically receive the $449 purchase offer on your first purchase of the 7.5 mg, 10 mg, 12.5 mg, or 15 mg Zepbound single-dose vial or KwikPen beginning February 23, 2026.
+
+Regular price for a 1-month supply of Zepbound single-dose vial or KwikPen is $299 for 2.5 mg, $399 for 5 mg, $499 for 7.5 mg, $699 for 10 mg, $699 for 12.5 mg, and $699 for 15 mg. Additional taxes and fees may apply. This Zepbound Self Pay Journey Program purchase offer may be terminated, rescinded, revoked, or amended by Lilly at any time, with or without notice, for any reason. Eligibility required and restrictions apply.
+
+Subject to Lilly’s right to terminate, rescind, revoke or amend Card eligibility criteria and/or Card terms and conditions which may occur at Lilly’s sole discretion, without notice, and for any reason. Card expires and savings end on 12/31/2027.

@@ -37,6 +37,8 @@ import {
   PUBLISHER_ADDRESS,
   DATA_RETENTION_DAYS,
 } from '../public/engine/config.js';
+import { priceOn } from '../public/engine/pricing.js';
+import { formatUsd } from '../public/engine/savings.js';
 import { esc } from '../public/assets/js/render.js';
 import { icon } from '../public/assets/js/icons.js';
 
@@ -356,8 +358,8 @@ ${body}
       pharmaceutical affiliate links and no compounding-pharmacy links. The
       price tool collects nothing: the medication, insurance situation and dose
       you select there are never stored or transmitted. The only personal data
-      we hold is what you give us if you join the price-change alert list, set
-      out in full in our <a href="/privacy/">privacy policy</a>.
+      we hold is what people gave us by joining the price-change alert list, now
+      closed to new sign-ups, set out in full in our <a href="/privacy/">privacy policy</a>.
       <a href="/methodology/">See how every figure here is sourced</a>.
     </p>
     <ul class="footer-nav">
@@ -394,11 +396,32 @@ const SOURCE_PILL = {
   secondary_aggregator: '<span class="pill pill--secondary">Secondary, aggregator</span>',
 };
 
-/** How a figure renders in a static table. Never a number unless confirmed. */
+/** How a figure renders on a static page. Never a number unless confirmed. */
 function displayValue(datum) {
-  return datum.confidence === 'confirmed' && typeof datum.value === 'number'
-    ? `${datum.startingPrice ? 'From ' : ''}$${datum.value.toLocaleString('en-US')}`
-    : 'Not verified';
+  const { monthlyCost } = priceOn(datum, BUILT_ON);
+  if (monthlyCost === null) return 'Not verified';
+  return `${datum.startingPrice ? 'From ' : ''}${formatUsd(monthlyCost)}`;
+}
+
+/** The figure in a sentence. A temporary price never appears without its end. */
+function priceSentence(datum) {
+  const { terms } = priceOn(datum, BUILT_ON);
+  return `${displayValue(datum)} per month${terms ? ` (${terms})` : ''}`;
+}
+
+/** The confirmed row with the lowest price on the build date, or null. */
+function cheapestRow(confirmed) {
+  if (!confirmed.length) return null;
+  const cost = (row) => priceOn(row, BUILT_ON).monthlyCost;
+  return confirmed.reduce((a, b) => (cost(a) <= cost(b) ? a : b));
+}
+
+/** The strengths a row covers, named rather than shown as an internal tier id. */
+function tierLabel(datum) {
+  const doses = Object.entries(DATA.drugs[datum.drug]?.doseTiers ?? {})
+    .filter(([, tier]) => tier === datum.dose_or_tier)
+    .map(([dose]) => dose.replace(/mg$/, ' mg'));
+  return doses.length ? doses.join(', ') : String(datum.dose_or_tier).replace(/_/g, ' ');
 }
 
 function pricesFor(drugId) {
@@ -417,6 +440,12 @@ function rulesFor(drugId) {
     }
     return pathwaysForDrug.has(rule.pathway);
   });
+}
+
+/** A price table cell: the figure, with its terms beneath while an offer runs. */
+function priceCell(datum) {
+  const { terms } = priceOn(datum, BUILT_ON);
+  return `${displayValue(datum)}${terms ? `<br><small>${esc(terms)}</small>` : ''}`;
 }
 
 function priceTable(rows, { showDrug = false, caption = 'Verified and unverified GLP-1 monthly cost pathways', maxRows = 9 } = {}) {
@@ -447,8 +476,8 @@ function priceTable(rows, { showDrug = false, caption = 'Verified and unverified
             <tr>
               ${showDrug ? `<td>${esc(DATA.drugs[p.drug]?.label ?? p.drug)}</td>` : ''}
               <td>${esc(DATA.pathways[p.pathway]?.label ?? p.pathway)}</td>
-              <td>${esc(String(p.dose_or_tier).replace(/_/g, ' '))}</td>
-              <td class="num">${displayValue(p)}</td>
+              <td>${esc(tierLabel(p))}</td>
+              <td class="num">${priceCell(p)}</td>
               <td>${CONFIDENCE_PILL[p.confidence] ?? esc(p.confidence)}</td>
               <td>${SOURCE_PILL[p.source_type] ?? esc(p.source_type)}</td>
               <td class="num">${esc(p.verified_date)}</td>
@@ -473,16 +502,14 @@ function faqFor(drugId) {
   const confirmed = rows.filter((r) => r.confidence === 'confirmed' && typeof r.value === 'number');
   const pathwayNames = [...new Set(rows.map((p) => DATA.pathways[p.pathway]?.label ?? p.pathway))];
 
-  const cheapest = confirmed.length
-    ? confirmed.reduce((a, b) => (a.value <= b.value ? a : b))
-    : null;
+  const cheapest = cheapestRow(confirmed);
 
   const qa = [];
 
   qa.push({
     q: `How much does ${meta.label} cost per month without insurance in 2026?`,
     a: cheapest
-      ? `The lowest verified cash price we hold for ${meta.label} is ${cheapest.startingPrice ? 'From ' : ''}$${cheapest.value.toLocaleString('en-US')} per month via ${DATA.pathways[cheapest.pathway]?.label}, verified ${cheapest.verified_date}.`
+      ? `The lowest verified cash price we hold for ${meta.label} is ${priceSentence(cheapest)} via ${DATA.pathways[cheapest.pathway]?.label}, verified ${cheapest.verified_date}.`
       : `We do not currently publish a verified monthly price for ${meta.label}. Every figure in circulation failed our verification standard, which requires confirmation against a primary manufacturer or government source. We show the pathways and link you to each official page rather than printing a number we cannot stand behind. Data as of ${BUILT_ON}.`,
   });
 
@@ -587,7 +614,7 @@ function introPricingWarning(match) {
   const texts = new Set();
   for (const row of DATA.prices) {
     if (!match(row)) continue;
-    for (const caveat of row.caveats ?? []) {
+    for (const caveat of priceOn(row, BUILT_ON).caveats) {
       if (/INTRODUCTORY/i.test(caveat)) texts.add(caveat);
     }
   }
@@ -595,7 +622,7 @@ function introPricingWarning(match) {
 
   const pathways = new Set(
     DATA.prices
-      .filter((r) => match(r) && (r.caveats ?? []).some((c) => /INTRODUCTORY/i.test(c)))
+      .filter((r) => match(r) && priceOn(r, BUILT_ON).caveats.some((c) => /INTRODUCTORY/i.test(c)))
       .map((r) => DATA.pathways[r.pathway]?.label)
       .filter(Boolean)
   );
@@ -609,9 +636,9 @@ function introPricingWarning(match) {
     ${[...texts].map((t) => `<p>${esc(t)}</p>`).join('\n    ')}
     <p class="intro-warning__scope">
       This applies to: ${esc([...pathways].join(', '))}.
-      We have not been able to confirm the ongoing figure against a primary
-      source, which is why no number renders for it here.
-      <a href="/methodology/">See what we found and what would confirm it</a>.
+      The price tool shows the introductory price only until its end date, then
+      the ongoing price.
+      <a href="/methodology/">See the evidence table</a>.
     </p>
   </aside>`;
 }
@@ -632,7 +659,7 @@ function buildIndex() {
     },
     {
       q: 'Which GLP-1 manufacturer cash offers expire on December 31, 2026?',
-      a: 'NovoCare and TrumpRx $199 introductory cash offers for Ozempic and Wegovy starting doses (0.25 mg and 0.5 mg, first two monthly fills), temporary Foundayo cash reductions (2.5 mg at $149 and 5.5 mg at $199), and the Zepbound commercial savings card are scheduled to expire on December 31, 2026.',
+      a: 'NovoCare and TrumpRx $199 introductory cash offers for Ozempic and Wegovy starting doses (0.25 mg and 0.5 mg, first two monthly fills) are scheduled to expire on December 31, 2026. TrumpRx gives the same date for its Foundayo reductions (2.5 mg at $149 and 5.5 mg at $199), but Eli Lilly now runs those reductions through March 31, 2027 on LillyDirect. The Zepbound and Foundayo commercial savings cards now run through December 31, 2027.',
     },
   ];
 
@@ -659,7 +686,7 @@ function buildIndex() {
     },
     {
       label: 'FDA Foundayo T2D & Dec 31 expirations',
-      text: 'FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers and temporary Foundayo reductions expire December 31, 2026',
+      text: 'FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers expire December 31, 2026; Eli Lilly extended its Foundayo reductions through March 31, 2027',
       href: FDA_FOUNDAYO_T2D_URL,
       linkLabel: 'FDA Announcement',
       external: true,
@@ -791,13 +818,13 @@ function buildIndex() {
           <tr>
             <td><strong>Cash Direct</strong> (LillyDirect, NovoCare, TrumpRx)</td>
             <td>Any patient with a valid prescription paying without insurance; does not count toward plan deductibles or out-of-pocket maximums.</td>
-            <td>Introductory $199 Ozempic and Wegovy starting-dose cash offers and temporary Foundayo 2.5 mg/5.5 mg reductions expire December 31, 2026; Zepbound 7.5&ndash;15 mg $449 offer requires 45-day refills.</td>
+            <td>Introductory $199 Ozempic and Wegovy starting-dose cash offers expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027; Zepbound 7.5&ndash;15 mg $449 offer requires 45-day refills.</td>
             <td><a href="https://trumprx.gov/" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a> &middot; <a href="https://www.novocare.com/delivery.html" rel="noopener nofollow" target="_blank">NovoCare ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
           <tr>
             <td><strong>Commercial + Savings Card</strong></td>
             <td>Commercial drug insurance required; strictly barred for Medicare, Medicaid, TRICARE, and VA beneficiaries.</td>
-            <td>Manufacturers publish &ldquo;as little as $25&rdquo; bounds with monthly and annual caps rather than fixed prices; Zepbound savings card expires December 31, 2026.</td>
+            <td>Manufacturers publish &ldquo;as little as $25&rdquo; bounds with monthly and annual caps rather than fixed prices; Zepbound savings card expires December 31, 2027.</td>
             <td><a href="https://lillydirect.lilly.com/" rel="noopener nofollow" target="_blank">LillyDirect ${icon('externalLink', { size: 12 })}</a> &middot; <a href="https://www.novocare.com/" rel="noopener nofollow" target="_blank">NovoCare ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
           <tr>
@@ -968,9 +995,7 @@ function buildIndex() {
  * ========================================================================= */
 
 function drugKeyFacts(drugId, meta, rows, confirmed) {
-  const cheapest = confirmed.length
-    ? confirmed.reduce((a, b) => (a.value <= b.value ? a : b))
-    : null;
+  const cheapest = cheapestRow(confirmed);
   const primaryHref = cheapest?.source_url ?? rows[0]?.source_url ?? `${ORIGIN}/methodology/`;
   const primaryLabel = cheapest
     ? DATA.pathways[cheapest.pathway]?.label ?? 'Primary source'
@@ -980,7 +1005,7 @@ function drugKeyFacts(drugId, meta, rows, confirmed) {
     {
       label: 'Verified price status',
       text: cheapest
-        ? `${confirmed.length} of ${rows.length} tracked ${meta.label} pathways carry a confirmed primary-source price, starting at ${displayValue(cheapest)} per month via ${DATA.pathways[cheapest.pathway]?.label} (verified ${cheapest.verified_date})`
+        ? `${confirmed.length} of ${rows.length} tracked ${meta.label} pathways carry a confirmed primary-source price, starting at ${priceSentence(cheapest)} via ${DATA.pathways[cheapest.pathway]?.label} (verified ${cheapest.verified_date})`
         : `${confirmed.length} of ${rows.length} tracked ${meta.label} pathways carry a confirmed primary-source price as of ${BUILT_ON}`,
       href: primaryHref,
       linkLabel: primaryLabel,
@@ -1004,8 +1029,8 @@ function drugKeyFacts(drugId, meta, rows, confirmed) {
       external: true,
     });
     facts.push({
-      label: 'December 31, 2026 offer expirations',
-      text: 'Temporary cash reductions on Foundayo 2.5 mg ($149 reverting to $199) and 5.5 mg ($199 reverting to $299) expire December 31, 2026; Medicare GLP-1 Bridge covers weight management at $50/month through December 31, 2027',
+      label: 'March 31, 2027 end of LillyDirect reductions',
+      text: 'Eli Lilly states its temporary Foundayo reductions, 2.5 mg ($149 reverting to $199) and 5.5 mg ($199 reverting to $299), run through March 31, 2027; TrumpRx still gives December 31, 2026 for the same doses; Medicare GLP-1 Bridge covers weight management at $50/month through December 31, 2027',
       href: 'https://trumprx.gov/p/foundayo',
       linkLabel: 'TrumpRx Foundayo',
       external: true,
@@ -1020,7 +1045,7 @@ function drugKeyFacts(drugId, meta, rows, confirmed) {
     });
     facts.push({
       label: 'Refill window & savings card expiry',
-      text: 'The $449 cash offer for 7.5 mg through 15 mg vials requires refills within 45 days; Eli Lilly states the Zepbound commercial savings card expires December 31, 2026',
+      text: 'The $449 cash offer for 7.5 mg through 15 mg vials requires refills within 45 days; Eli Lilly states the Zepbound commercial savings card expires December 31, 2027',
       href: 'https://trumprx.gov/p/zepbound',
       linkLabel: 'TrumpRx Zepbound',
       external: true,
@@ -1076,7 +1101,7 @@ function drugRegulatorySection(drugId) {
     <ul>
       <li><strong>Type 2 diabetes on Medicare:</strong> Covered through standard Medicare Part D when on your plan formulary, subject to the statutory $2,100 annual out-of-pocket cap ($615 max deductible) in CY 2026 and $2,400 cap ($700 max deductible) starting January 1, 2027, with $0-fee monthly smoothing via the Medicare Prescription Payment Plan (<a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" rel="noopener nofollow" target="_blank">Medicare.gov</a>).</li>
       <li><strong>Chronic weight management on Medicare (without T2D, moderate-to-severe sleep apnea, or fatty liver disease):</strong> Eligible beneficiaries may access Foundayo tablets through the CMS Medicare GLP-1 Bridge at a $50 monthly copay from July 1, 2026 through December 31, 2027.</li>
-      <li><strong>Cash-pay year-end deadline (December 31, 2026):</strong> Temporary self-pay reductions for Foundayo 2.5 mg ($149/month, regular $199) and 5.5 mg ($199/month, regular $299) on LillyDirect and TrumpRx expire December 31, 2026.</li>
+      <li><strong>Temporary cash prices:</strong> Foundayo 2.5 mg ($149/month, regular $199) and 5.5 mg ($199/month, regular $299) stay reduced on LillyDirect through March 31, 2027. TrumpRx still gave December 31, 2026 as its end date on December 24, 2026.</li>
     </ul>
   </section>`;
   }
@@ -1096,7 +1121,7 @@ function drugRegulatorySection(drugId) {
     <ul>
       <li><strong>Presentation check required:</strong> Confirm your prescriber writes Zepbound KwikPen if applying under the Medicare GLP-1 Bridge (<a href="${CMS_BRIDGE_PART_D_URL}" rel="noopener nofollow" target="_blank">CMS Part D Bridge Guidance</a>).</li>
       <li><strong>Standard Part D parameters:</strong> CY 2026 cap is $2,100 ($615 max deductible), rising to $2,400 ($700 max deductible) on January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan (<a href="https://www.medicare.gov/health-drug-plans/part-d/basics/costs" rel="noopener nofollow" target="_blank">Medicare.gov</a>).</li>
-      <li><strong>December 31, 2026 commercial card expiration:</strong> Eli Lilly states the current Zepbound commercial savings card expires December 31, 2026.</li>
+      <li><strong>Commercial card expiration:</strong> Eli Lilly states the current Zepbound commercial savings card expires December 31, 2027.</li>
     </ul>
   </section>`;
   }
@@ -1109,9 +1134,7 @@ function buildDrugPage(drugId) {
   const rules = rulesFor(drugId);
   const confirmed = rows.filter((r) => r.confidence === 'confirmed' && typeof r.value === 'number');
   const tiered = Object.keys(meta.doseTiers ?? {}).length > 0;
-  const cheapest = confirmed.length
-    ? confirmed.reduce((a, b) => (a.value <= b.value ? a : b))
-    : null;
+  const cheapest = cheapestRow(confirmed);
 
   const priceRowChunks = chunkArray(rows, 7);
   const ruleChunks = chunkArray(rules, 6);
@@ -1126,7 +1149,7 @@ function buildDrugPage(drugId) {
       for ${esc(meta.indication)}, has ${confirmed.length} of ${rows.length} tracked payment
       pathways confirmed from primary sources as of ${BUILT_ON}${
         cheapest
-          ? `, starting at ${displayValue(cheapest)} per month via ${esc(DATA.pathways[cheapest.pathway]?.label ?? cheapest.pathway)}`
+          ? `, starting at ${priceSentence(cheapest)} via ${esc(DATA.pathways[cheapest.pathway]?.label ?? cheapest.pathway)}`
           : ''
       }. Unverified figures remain withheld rather than estimated.
     </p>
@@ -1188,21 +1211,15 @@ function buildDrugPage(drugId) {
       ${esc(meta.label)} is priced across multiple strength tiers rather than at a
       single flat monthly rate, so the specific dose written on your prescription
       determines which verified cash-pay tier applies to you. Because headline
-      promotional figures often apply only to starter strengths or introductory
-      fills expiring December 31, 2026, always match the table tier to your exact
-      prescribed strength.
+      promotional figures often apply only to starter strengths, first fills or a
+      limited period, always match the row below to your exact prescribed strength.
     </p>
     <ul>
-      ${Object.entries(
-        Object.entries(meta.doseTiers).reduce((acc, [dose, tier]) => {
-          acc[tier] = acc[tier] ?? [];
-          acc[tier].push(dose);
-          return acc;
-        }, {})
-      )
+      ${confirmed
+        .filter((r) => r.dose_or_tier !== 'any')
         .map(
-          ([tier, doses]) =>
-            `<li><strong>${esc(String(tier).replace(/_/g, ' '))}</strong>: ${esc(doses.join(', '))}</li>`
+          (r) =>
+            `<li><strong>${esc(tierLabel(r))}</strong>, ${esc(DATA.pathways[r.pathway]?.label ?? r.pathway)}: ${esc(priceSentence(r))}</li>`
         )
         .join('\n      ')}
     </ul>`
@@ -1336,7 +1353,7 @@ function buildDrugPage(drugId) {
 // buries the exact query phrases these pages rank on.
 const PATHWAY_DESCRIPTIONS = {
   lillydirect:
-    'LillyDirect Self Pay cash prices for Zepbound, Mounjaro, and Foundayo: verified dose tiers, 45-day refill terms, December 31, 2026 temporary reductions, and deductible trade-offs.',
+    'LillyDirect Self Pay cash prices for Zepbound, Mounjaro, and Foundayo: verified dose tiers, 45-day refill terms, temporary reductions through March 31, 2027, and deductible trade-offs.',
   novocare:
     'NovoCare Pharmacy cash prices for Wegovy injection, Wegovy tablets, and Ozempic: verified per-strength tiers, December 31, 2026 introductory terms, and deductible trade-offs.',
   'medicare-glp1-bridge':
@@ -1449,7 +1466,7 @@ const PATHWAY_PAGES = [
         h: 'Priced in tiers, not at one rate',
         p: [
           'Zepbound single-dose vials are filed in tiers rather than at a flat price, so the starter dose and the maintenance doses are different figures. Any page quoting one Zepbound price is wrong for most readers.',
-          'A refill-window condition attaches at the higher doses, and it is a stated condition rather than a reported one: we read on the manufacturer\u2019s own terms on 2026-10-29 that the purchase offer continues only while you complete your refill within 45 days of the delivery or receipt date of your previous prescription, and that if you miss that window the offer does not apply and the regular price is charged instead. At the two higher tiers that difference is material, so it sits on the card beside the figure.',
+          'A refill-window condition attaches at the higher doses, and it is a stated condition rather than a reported one: we read on the manufacturer\u2019s own terms on 2026-12-24 that the purchase offer continues only while you complete your refill within 45 days of the delivery or receipt date of your previous prescription, and that if you miss that window the offer does not apply and the regular price is charged instead. At the two higher tiers that difference is material, so it sits on the card beside the figure.',
         ],
       },
       {
@@ -1470,7 +1487,7 @@ const PATHWAY_PAGES = [
       'NovoCare Pharmacy is Novo Nordisk’s direct-to-patient channel, selling Wegovy and Ozempic for cash without insurance. This page explains the structure and the open questions.',
     sections: [
       {
-        h: 'Flat pricing, with one unresolved question',
+        h: 'Priced by strength, with a short introductory offer',
         p: [
           'NovoCare Pharmacy publishes direct self-pay cash prices for Wegovy injection, Wegovy tablets, and Ozempic without insurance, with verified starting-dose $199 introductory offers on Wegovy and Ozempic injections running through December 31, 2026 before reverting to $349 standard monthly pricing ($399 for Wegovy HD 7.2 mg and $499 for Ozempic 2 mg).',
           'For Wegovy tablets, NovoCare publishes distinct per-strength pricing ($149 for 1.5 mg, $199 for 4 mg, and $299 for 9 mg and 25 mg) rather than a single flat oral price, resolving earlier secondary confusion by reading the manufacturer delivery page directly.',
@@ -1601,8 +1618,8 @@ function pathwayKeyFacts(page, rows) {
       external: officialUrl.startsWith('https://'),
     },
     {
-      label: 'Year-end 2026 offer deadlines',
-      text: 'Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx, temporary Foundayo 2.5 mg/5.5 mg reductions, and the Zepbound savings card expire December 31, 2026',
+      label: 'Offer deadlines',
+      text: 'Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027',
       href: '/changelog/',
       linkLabel: 'Price changelog',
     },
@@ -1629,9 +1646,9 @@ function eligibilityAndCaveats(pathwayId, slug) {
   const caveats = new Set();
   for (const row of DATA.prices) {
     if (row.pathway !== pathwayId) continue;
-    for (const caveat of row.caveats ?? []) {
+    for (const caveat of priceOn(row, BUILT_ON).caveats) {
       // The introductory-pricing warning renders as its own block above.
-      if (!/INTRODUCTORY/i.test(caveat)) caveats.add(caveat);
+      if (!/INTRODUCTORY/i.test(caveat)) caveats.add(`${DATA.drugs[row.drug].label}: ${caveat}`);
     }
   }
 
@@ -1641,7 +1658,7 @@ function eligibilityAndCaveats(pathwayId, slug) {
   const required = rules.filter((r) => r.effect === 'require');
   const notes = rules.filter((r) => r.effect === 'note' || r.effect === 'caveat');
   // Keep caveats concise so the section stays under the 400-word AEO ceiling.
-  const worthKnowing = [...notes.map((r) => r.reason), ...[...caveats].slice(0, 1)];
+  const worthKnowing = [...notes.map((r) => r.reason), ...[...caveats].sort((a, b) => /IMPORTANT/.test(b) - /IMPORTANT/.test(a)).slice(0, 1)];
 
   const block = (heading, items) =>
     items.length === 0
@@ -2000,11 +2017,11 @@ function buildMethodology() {
       </span>
     </div>
     <p>
-      We also flag introductory manufacturer cash offers expiring December 31, 2026
-      (NovoCare and TrumpRx $199 starting-dose offers for Ozempic and Wegovy,
-      temporary Foundayo 2.5 mg and 5.5 mg reductions, and the Zepbound commercial
-      savings card) so readers do not budget a temporary promotional rate as an
-      ongoing 2027 cost.
+      A temporary price is stored with its end date and the price that follows it.
+      The tool shows the later price from the day after the offer ends, and its
+      12-month total uses both. NovoCare and TrumpRx $199 starting-dose offers for
+      Ozempic and Wegovy end December 31, 2026; LillyDirect Foundayo 2.5 mg and
+      5.5 mg reductions end March 31, 2027.
     </p>
   </section>
 
@@ -2271,7 +2288,7 @@ function buildChangelog() {
     },
     {
       label: 'December 31, 2026 cash offer expirations',
-      text: 'NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers, temporary Foundayo 2.5 mg/5.5 mg reductions, and the Zepbound savings card expire December 31, 2026',
+      text: 'NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers expire December 31, 2026; Eli Lilly extended its Foundayo 2.5 mg/5.5 mg reductions through March 31, 2027',
       href: 'https://www.novocare.com/delivery.html',
       linkLabel: 'NovoCare Delivery',
       external: true,
@@ -2317,22 +2334,24 @@ function buildChangelog() {
   </section>
 
   <section id="year-end-2026-offer-expirations">
-    <h2>Introductory offers expiring December 31, 2026</h2>
+    <h2>When each temporary offer ends</h2>
     <p>
-      Several manufacturer and federal cash-pay GLP-1 discounts verified during 2026
-      carry an explicit December 31, 2026 expiration date in primary terms. Patients
+      Several manufacturer and federal cash-pay GLP-1 discounts carry an explicit end
+      date in their primary terms. We read each date below on December 24, 2026. Eli
+      Lilly has moved its dates into 2027, while TrumpRx had not. Patients
       budgeting for 2027 refills should compare both the promotional rate and the
       published regular price below before filling a prescription at the pharmacy
       counter.
     </p>
     <div class="table-scroll">
       <table>
-        <caption>GLP-1 promotional cash and savings offers scheduled to expire December 31, 2026</caption>
+        <caption>GLP-1 temporary cash and savings offers with their end dates</caption>
         <thead>
           <tr>
             <th scope="col">Medication &amp; tier</th>
             <th scope="col">Pathway</th>
-            <th scope="col">Through Dec 31, 2026</th>
+            <th scope="col">Offer price</th>
+            <th scope="col">Ends</th>
             <th scope="col">Regular / post-expiry terms</th>
             <th scope="col">Primary source</th>
           </tr>
@@ -2342,6 +2361,7 @@ function buildChangelog() {
             <td>Ozempic 0.25 mg, 0.5 mg</td>
             <td>NovoCare &amp; TrumpRx</td>
             <td class="num">$199 (first 2 fills)</td>
+            <td>December 31, 2026</td>
             <td>$349/month (0.25&ndash;1 mg); $499/month (2 mg)</td>
             <td><a href="https://www.novocare.com/delivery.html" rel="noopener nofollow" target="_blank">NovoCare ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
@@ -2349,6 +2369,7 @@ function buildChangelog() {
             <td>Wegovy injection 0.25 mg, 0.5 mg</td>
             <td>NovoCare &amp; TrumpRx</td>
             <td class="num">$199 (first 2 fills)</td>
+            <td>December 31, 2026</td>
             <td>$349/month (0.25&ndash;2.4 mg); $399/month (7.2 mg HD)</td>
             <td><a href="https://trumprx.gov/p/wegovy" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
@@ -2356,6 +2377,7 @@ function buildChangelog() {
             <td>Foundayo 2.5 mg tablet</td>
             <td>LillyDirect &amp; TrumpRx</td>
             <td class="num">$149/month</td>
+            <td>LillyDirect: March 31, 2027. TrumpRx: December 31, 2026</td>
             <td>Reverts to $199/month regular price</td>
             <td><a href="https://trumprx.gov/p/foundayo" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
@@ -2363,6 +2385,7 @@ function buildChangelog() {
             <td>Foundayo 5.5 mg tablet</td>
             <td>LillyDirect &amp; TrumpRx</td>
             <td class="num">$199/month</td>
+            <td>LillyDirect: March 31, 2027. TrumpRx: December 31, 2026</td>
             <td>Reverts to $299/month regular price</td>
             <td><a href="https://trumprx.gov/p/foundayo" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
@@ -2370,7 +2393,8 @@ function buildChangelog() {
             <td>Zepbound commercial savings card</td>
             <td>Manufacturer savings card</td>
             <td class="num">Bound (unverified)</td>
-            <td>Card terms state savings expire December 31, 2026</td>
+            <td>December 31, 2027</td>
+            <td>Savings end when the card expires</td>
             <td><a href="https://lillydirect.lilly.com/" rel="noopener nofollow" target="_blank">LillyDirect ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
         </tbody>
@@ -2402,17 +2426,6 @@ function buildChangelog() {
   </div>
 
   ${adSlot('inline')}
-
-  <section id="price-change-alerts-cta">
-    <h2>Get told when a price moves</h2>
-    <p>
-      Because GLP-1 cash offers and federal coverage rules shift across calendar
-      years, you can <a href="/alerts/">join the price-change alert list</a> and
-      choose the specific medication you want monitored. You receive an email only
-      when a verified figure for that medication changes, carrying the exact date
-      and primary source link.
-    </p>
-  </section>
 `;
 
   return write(
@@ -2438,15 +2451,17 @@ function buildAlerts() {
   <header class="page-header">
     <h1>Price-change alerts</h1>
     <p class="lede aeo-bluf">
-      GLP-1 prices have moved repeatedly and without warning. Tell us which medication
-      you want watched and we will email you when a verified primary-source figure
-      for it changes, with the source and date.
+      GLP-1 prices have moved repeatedly and without warning. Email alerts are
+      paused: we are not taking new sign-ups and no alert emails are going out. Every
+      change we record is on the <a href="/changelog/">price changes page</a>.
     </p>
     ${dataStamp()}
   </header>
   ${adSlot('leaderboard')}
 
-  <form class="alerts-form" data-alerts-form novalidate>
+${
+    FLAGS.ALERT_CAPTURE_ENABLED
+      ? `<form class="alerts-form" data-alerts-form novalidate>
     <div class="field">
       <label class="field__label" for="email">Your email</label>
       <input type="email" id="email" name="email" required autocomplete="email"
@@ -2463,51 +2478,49 @@ function buildAlerts() {
     </div>
     <button class="btn" type="submit">Send me price changes</button>
     <p class="form-status" data-alerts-status role="status" aria-live="polite"></p>
-  </form>
+  </form>`
+      : `<div class="banner banner--warn" role="note">
+    ${icon('alertTriangle', { size: 20 })}
+    <span>
+      <strong>Sign-ups are paused.</strong>
+      If you joined earlier and want your address deleted, write to
+      <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a> and we
+      will remove it by hand.
+    </span>
+  </div>`
+  }
 
   <section id="alerts-terms-and-privacy">
-    <h2>What you are signing up for</h2>
+    <h2>If you already joined the list</h2>
     <p>
-      Price-change alerts send a plain-text notification only when a verified
-      primary-source figure for your chosen GLP-1 medication changes, carrying the
-      source link and verification date. We send no newsletters, telehealth offers,
-      or partner emails, and we store only the five minimal fields detailed in our
-      <a href="/privacy/">privacy policy</a>.
+      People who joined before the pause gave us an email address and the medication
+      they wanted watched. We are not emailing that list, and we do not sell, rent or
+      share it with anyone. The <a href="/privacy/">privacy policy</a> lists every
+      field we hold and how to have your record deleted.
     </p>
     <ul>
-      <li>An email when a price for your medication changes, with the source and the date.</li>
-      <li>Nothing else. No newsletter, no product recommendations, no telehealth offers, no partner emails, ever.</li>
-      <li>We store five things: your email address, the medication you want watched, the date you
+      <li>We hold five things: your email address, the medication you wanted watched, the date you
           signed up, the fact that you signed up here rather than anywhere else, and a country code
-          our edge network supplies so the list stays US-scoped. We never ask for or store your
-          insurance situation, dose, prescriber, or diagnosis.</li>
-      <li>One-click unsubscribe in every email.</li>
+          our edge network supplied. We never asked for or stored your insurance situation, dose,
+          prescriber, or diagnosis.</li>
+      <li>To see price changes without an account, check the <a href="/changelog/">price changes page</a>.</li>
     </ul>
-  </section>
-
-  <section id="alerts-roadmap">
-    <h2>Coming later: dose-level alerts</h2>
-    <p>
-      We intend to offer an optional paid tier with dose-level and pathway-level
-      alerts, eligibility change notifications, and a monthly summary of what moved
-      across approved GLP-1 products. That tier is not built today and there is
-      nothing to buy; this disclosure ensures we are never quietly putting a paywall
-      behind a free product.
-    </p>
   </section>
 `;
 
   return write(
     'alerts/index.html',
     layout({
-      title: 'GLP-1 price-change alerts: get told when your medication changes price',
+      title: 'GLP-1 price-change alerts: sign-ups are paused',
       description:
-        'Email alerts when the price of your GLP-1 medication changes, with the source. No newsletter, no product offers.',
+        'Email alerts for GLP-1 price changes are paused. See every recorded price change with its date and source, or ask us to delete your address.',
       path: '/alerts/',
       articleId: 'alerts',
       body,
       jsonLd: [crumbs('Price-change alerts', '/alerts/')],
-      script: '<script type="module" src="/assets/js/alerts.js"></script>',
+      script: FLAGS.ALERT_CAPTURE_ENABLED
+        ? '<script type="module" src="/assets/js/alerts.js"></script>'
+        : '',
     })
   );
 }
@@ -2677,8 +2690,8 @@ function buildPrivacy() {
     <p class="lede aeo-bluf">
       ${esc(SITE_NAME)} is published by ${esc(PUBLISHER.legalName)}. The interactive
       price tool collects zero health PII, never persists or transmits your
-      medication, insurance, or dose, and stores only five minimal fields if you
-      explicitly join the email alert list.
+      medication, insurance, or dose. The email alert list, which stored five minimal
+      fields per person, is closed to new sign-ups.
     </p>
     ${dataStamp()}
   </header>
@@ -2695,12 +2708,11 @@ function buildPrivacy() {
   </section>
 
   <section id="privacy-alert-list-fields">
-    <h2>What the price-change alert list collects</h2>
+    <h2>What the price-change alert list holds</h2>
     <p>
-      If, and only if, you explicitly submit the price-change alerts form, our edge
-      function stores five minimal fields needed to send US-scoped medication price
-      updates and honor our ${DATA_RETENTION_DAYS}-day retention limit. We never
-      store IP addresses, device fingerprints, insurance details, dose selections,
+      The list is paused and takes no new sign-ups. For people who submitted the
+      form earlier, we hold the five fields below and nothing else. We never
+      stored IP addresses, device fingerprints, insurance details, dose selections,
       or clinical diagnoses.
     </p>
     <div class="table-scroll">
@@ -2724,8 +2736,8 @@ function buildPrivacy() {
     <h2>Storage, sharing, and your privacy rights</h2>
     <p>
       Subscriber alert records are stored in Cloudflare Workers KV for up to
-      ${DATA_RETENTION_DAYS} days after your last interaction and deleted immediately
-      upon unsubscribe. We never sell, rent, trade, or share the alert list with any
+      ${DATA_RETENTION_DAYS} days after your last interaction. While the list is
+      paused, deletion is done by hand: write to us and we remove your record. We never sell, rent, trade, or share the alert list with any
       pharmaceutical, telehealth, or compounding party; California (CCPA/CPRA), EEA,
       and UK residents may request access or deletion via
       <a href="mailto:${esc(PUBLISHER.email)}">${esc(PUBLISHER.email)}</a>.

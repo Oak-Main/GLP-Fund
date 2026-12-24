@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-24",
   "verification": {
     "status": "partially_verified",
-    "summary": "Verification pass 2026-12-14: 26 of 47 figures are confirmed from a direct read of a primary source, 1 remains conflicting and 20 remain unverified. On 2026-12-14 we re-read trumprx.gov, medicare.gov, cms.gov, fda.gov and novocare.com directly via HTTP 200, confirming all published TrumpRx, Medicare GLP-1 Bridge, and NovoCare self-pay figures plus the December 10, 2026 FDA approval of Foundayo for type 2 diabetes and CY 2026/2027 Part D statutory caps. Automated reads of lilly.com returned HTTP 403 and pricinginfo.lilly.com returned a client-rendered shell, so Eli Lilly rows retain their 2026-10-29 browser-read verification date. Introductory cash offers expiring December 31, 2026 are flagged. Any figure not marked confirmed still renders no price.",
+    "summary": "Verification pass 2026-12-24: 36 of 57 figures are confirmed from a direct read of a primary source, 1 remains conflicting and 20 remain unverified. On 2026-12-24 we re-read, in a browser, the NovoCare home delivery page, the TrumpRx pages for Ozempic and Wegovy, and the Eli Lilly self-pay pages for Zepbound, Foundayo and Mounjaro. Prices are now held per strength, and a temporary price carries its end date and the price that follows it. Every other row keeps the date it was last read. Any figure not marked confirmed still renders no price.",
     "candidateFieldMeaning": "Each datum may carry a `candidate` block: the figure research located, with the provenance actually held for it. The engine NEVER reads `candidate`. It exists so /methodology/ can show its work and so a single verification pass can promote a figure with no code change.",
     "promotionProcedure": "docs/ops-runbook.md, section 'Promoting a candidate figure'",
     "discrepancyReport": "docs/discrepancy-report.md"
@@ -143,7 +143,12 @@
         "1mg",
         "2mg"
       ],
-      "doseTiers": {}
+      "doseTiers": {
+        "0.25mg": "low_doses",
+        "0.5mg": "low_doses",
+        "1mg": "1mg",
+        "2mg": "2mg"
+      }
     },
     "wegovy_pill": {
       "label": "Wegovy tablets",
@@ -160,9 +165,9 @@
       ],
       "doseTiers": {
         "1.5mg": "1.5mg",
-        "4mg": "higher_doses",
-        "9mg": "higher_doses",
-        "25mg": "higher_doses"
+        "4mg": "4mg",
+        "9mg": "high_doses",
+        "25mg": "high_doses"
       }
     },
     "foundayo": {
@@ -183,8 +188,8 @@
       "doseTiers": {
         "0.8mg": "0.8mg",
         "2.5mg": "2.5mg",
-        "5.5mg": "mid_doses",
-        "9mg": "mid_doses",
+        "5.5mg": "5.5mg",
+        "9mg": "9mg",
         "14.5mg": "top_doses",
         "17.2mg": "top_doses"
       }
@@ -290,7 +295,7 @@
       "pathway": "trumprx",
       "effect": "caveat",
       "when": true,
-      "reason": "Figures for this pathway were read directly from trumprx.gov on 2026-10-28, so they are no longer hand-curated from an unreachable page. They still carry the date they were read, and prices in this market move without announcement, so check trumprx.gov directly before relying on a price."
+      "reason": "Figures for this pathway were read directly from trumprx.gov. They carry the date they were read, and prices in this market move without announcement, so check trumprx.gov directly before relying on a price."
     },
     {
       "id": "mounjaro-diabetes-indication",
@@ -396,14 +401,14 @@
       "pathway": "lillydirect_self_pay",
       "source_url": "https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the manufacturer self-pay terms on 2026-10-29. The manufacturer states this as the regular price for a one-month supply, not as a promotional offer.",
+      "notes": "Direct read of the manufacturer self-pay terms on 2026-12-24. The manufacturer states this as the regular price for a one-month supply, not as a promotional offer.",
       "caveats": [
         "This is the regular price for the 2.5 mg single-dose vial and for the single-patient-use KwikPen, with no condition attached. The 5 mg strength is $399, the 7.5 mg strength $499, and the 10 mg, 12.5 mg and 15 mg strengths $699.",
         "One month is 28 days and four single-dose vials, or one single-patient-use KwikPen."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": 399,
@@ -413,14 +418,14 @@
       "pathway": "lillydirect_self_pay",
       "source_url": "https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the manufacturer self-pay terms on 2026-10-29. The manufacturer states this as the regular price for a one-month supply, not as a promotional offer.",
+      "notes": "Direct read of the manufacturer self-pay terms on 2026-12-24. The manufacturer states this as the regular price for a one-month supply, not as a promotional offer.",
       "caveats": [
         "This is the regular price for the 5 mg single-dose vial and for the single-patient-use KwikPen, with no condition attached. The 2.5 mg strength is $299, the 7.5 mg strength $499, and the 10 mg, 12.5 mg and 15 mg strengths $699.",
         "One month is 28 days and four single-dose vials, or one single-patient-use KwikPen."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": 449,
@@ -430,14 +435,14 @@
       "pathway": "lillydirect_self_pay",
       "source_url": "https://www.lilly.com/lillydirect/zepbound/zepbound-tirzepatide-full-terms-conditions",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the manufacturer self-pay terms on 2026-10-29. This is the purchase offer for the 7.5 mg, 10 mg, 12.5 mg and 15 mg single-dose vial or single-patient-use KwikPen, and it is conditional: the manufacturer states that the offer continues only while the refill is completed within 45 days of the previous delivery or receipt.",
+      "notes": "Direct read of the manufacturer self-pay terms on 2026-12-24. This is the purchase offer for the 7.5 mg, 10 mg, 12.5 mg and 15 mg single-dose vial or single-patient-use KwikPen, and it is conditional: the manufacturer states that the offer continues only while the refill is completed within 45 days of the previous delivery or receipt.",
       "caveats": [
         "IMPORTANT: this figure holds only while you keep the refill window. The manufacturer states that you must complete your refill purchase within 45 days of the delivery or receipt date of your previous prescription, and that if you miss that window the purchase offer does not apply. The regular price is $499 for 7.5 mg and $699 for 10 mg, 12.5 mg and 15 mg.",
         "One month is 28 days and four single-dose vials, or one single-patient-use KwikPen. The manufacturer states that new and existing patients are eligible for the offer."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": 299,
@@ -587,37 +592,118 @@
       }
     },
     {
-      "value": 199,
+      "value": 349,
       "unit": "USD/month",
       "drug": "ozempic",
-      "dose_or_tier": "any",
+      "dose_or_tier": "low_doses",
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/delivery.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-12-14",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct cash-pay price for the type 2 diabetes indication, read on the NovoCare Pharmacy page on 2026-10-28 (https://www.novocare.com/pharmacy.html now redirects to /delivery.html).",
+      "notes": "Read on the NovoCare home delivery page on 2026-12-24. The page states a separate ongoing price for each strength.",
       "caveats": [
-        "This is an INTRODUCTORY price. The manufacturer states that patients new to the Ozempic Savings Offer and NovoCare home delivery pay this figure for each month of 0.25 mg and 0.5 mg, for two monthly fills through December 31, 2026. Afterward the ongoing price is $349 per month for the 0.25 mg, 0.5 mg and 1 mg strengths, and $499 per month for the 2 mg strength. One month is one box of one pen. Do not budget the introductory figure as your ongoing cost."
+        "The ongoing price for the 0.25 mg and 0.5 mg strengths is $349 per month. One month is one box of one pen."
       ],
-      "reverifyBy": "2027-01-01"
+      "reverifyBy": "2027-01-01",
+      "offer": {
+        "value": 199,
+        "endsOn": "2026-12-31",
+        "fills": 2,
+        "newPatientsOnly": true,
+        "caveats": [
+          "This is an INTRODUCTORY price. The manufacturer states that patients new to the Ozempic Savings Offer and NovoCare home delivery pay $199 for each month of 0.25 mg and 0.5 mg, for 2 monthly fills through December 31, 2026. After that the price is $349 per month. Do not budget the introductory figure as your ongoing cost."
+        ]
+      }
     },
     {
-      "value": 199,
+      "value": 349,
       "unit": "USD/month",
       "drug": "ozempic",
-      "dose_or_tier": "any",
+      "dose_or_tier": "1mg",
+      "pathway": "novocare_self_pay",
+      "source_url": "https://www.novocare.com/delivery.html",
+      "source_type": "primary_manufacturer",
+      "verified_date": "2026-12-24",
+      "confidence": "confirmed",
+      "notes": "Read on the NovoCare home delivery page on 2026-12-24. The page states a separate ongoing price for each strength.",
+      "caveats": [
+        "This is the price from your first fill at 1 mg. The introductory offer covers only the 0.25 mg and 0.5 mg strengths. One month is one box of one pen."
+      ],
+      "reverifyBy": "2027-01-23"
+    },
+    {
+      "value": 499,
+      "unit": "USD/month",
+      "drug": "ozempic",
+      "dose_or_tier": "2mg",
+      "pathway": "novocare_self_pay",
+      "source_url": "https://www.novocare.com/delivery.html",
+      "source_type": "primary_manufacturer",
+      "verified_date": "2026-12-24",
+      "confidence": "confirmed",
+      "notes": "Read on the NovoCare home delivery page on 2026-12-24. The page states a separate ongoing price for each strength.",
+      "caveats": [
+        "This is the price from your first fill at 2 mg, the highest strength. The introductory offer covers only the 0.25 mg and 0.5 mg strengths. One month is one box of one pen."
+      ],
+      "reverifyBy": "2027-01-23"
+    },
+    {
+      "value": 349,
+      "unit": "USD/month",
+      "drug": "ozempic",
+      "dose_or_tier": "low_doses",
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/ozempic",
       "source_type": "primary_government",
-      "verified_date": "2026-12-14",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the federal TrumpRx platform, 2026-10-28. The platform states the price per strength and the introductory terms.",
+      "notes": "Read on the federal TrumpRx platform on 2026-12-24. The platform states the price per strength and the introductory terms.",
       "caveats": [
-        "This is an INTRODUCTORY price, and the platform states its terms: new self-pay patients pay this figure for the first two monthly fills of the 0.25 mg or 0.5 mg strengths, and the offer runs only between 11/17/2025 and 12/31/2026. Do not budget it as your ongoing cost.",
-        "The platform states that after those fills the price is $349 per month for the 0.25 mg, 0.5 mg and 1 mg strengths, and $499 per month for the 2 mg strength. One month is one box of one pen."
+        "The ongoing price for the 0.25 mg and 0.5 mg strengths is $349 per month. One month is one box of one pen."
       ],
-      "reverifyBy": "2027-01-01"
+      "reverifyBy": "2027-01-01",
+      "offer": {
+        "value": 199,
+        "endsOn": "2026-12-31",
+        "fills": 2,
+        "newPatientsOnly": true,
+        "caveats": [
+          "This is an INTRODUCTORY price. The platform states that new self-pay patients pay $199 for the first two monthly fills of the 0.25 mg or 0.5 mg strengths, and only for fills between 11/17/2025 and 12/31/2026. For each fill after, the price is $349 per month. Do not budget the introductory figure as your ongoing cost."
+        ]
+      }
+    },
+    {
+      "value": 349,
+      "unit": "USD/month",
+      "drug": "ozempic",
+      "dose_or_tier": "1mg",
+      "pathway": "trumprx",
+      "source_url": "https://trumprx.gov/p/ozempic",
+      "source_type": "primary_government",
+      "verified_date": "2026-12-24",
+      "confidence": "confirmed",
+      "notes": "Read on the federal TrumpRx platform on 2026-12-24. The platform states the price per strength and the introductory terms.",
+      "caveats": [
+        "This is the price from your first fill at 1 mg. The introductory offer covers only the 0.25 mg and 0.5 mg strengths. One month is one box of one pen."
+      ],
+      "reverifyBy": "2027-01-23"
+    },
+    {
+      "value": 499,
+      "unit": "USD/month",
+      "drug": "ozempic",
+      "dose_or_tier": "2mg",
+      "pathway": "trumprx",
+      "source_url": "https://trumprx.gov/p/ozempic",
+      "source_type": "primary_government",
+      "verified_date": "2026-12-24",
+      "confidence": "confirmed",
+      "notes": "Read on the federal TrumpRx platform on 2026-12-24. The platform states the price per strength and the introductory terms.",
+      "caveats": [
+        "This is the price from your first fill at 2 mg, the highest strength. The introductory offer covers only the 0.25 mg and 0.5 mg strengths. One month is one box of one pen."
+      ],
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": null,
@@ -664,29 +750,45 @@
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/pharmacy.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-12-14",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Oral starting strength, verified on the NovoCare Pharmacy page. Higher strengths carry higher verified figures on the same page.",
+      "notes": "Oral starting strength, read on the NovoCare home delivery page on 2026-12-24.",
       "caveats": [
-        "This figure is the verified 1.5 mg starting strength only. The manufacturer states $199 per month for the 4 mg strength, and the 9 mg and 25 mg strengths are verified at a higher figure, roughly $299 per month, on the same pharmacy page. Budget the figure for your exact strength."
+        "This figure is for the 1.5 mg starting strength only. The manufacturer states $199 per month for 4 mg and $299 per month for 9 mg and 25 mg. One month is one bottle of 30 tablets."
       ],
-      "reverifyBy": "2027-01-13"
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": 199,
       "unit": "USD/month",
       "drug": "wegovy_pill",
-      "dose_or_tier": "higher_doses",
+      "dose_or_tier": "4mg",
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/pharmacy.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-12-14",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Oral doses above the starting strength. This row holds the verified 4 mg strength figure; the two highest strengths are verified higher on the same page.",
+      "notes": "Read on the NovoCare home delivery page on 2026-12-24. The page states a separate price for each strength.",
       "caveats": [
-        "This is the verified 4 mg strength figure. The 9 mg and 25 mg strengths are verified at roughly $299 per month on the same pharmacy page. If you take one of those strengths, budget the higher figure."
+        "This figure is for the 4 mg strength only. The manufacturer states $299 per month for 9 mg and 25 mg. One month is one bottle of 30 tablets."
       ],
-      "reverifyBy": "2027-01-13"
+      "reverifyBy": "2027-01-23"
+    },
+    {
+      "value": 299,
+      "unit": "USD/month",
+      "drug": "wegovy_pill",
+      "dose_or_tier": "high_doses",
+      "pathway": "novocare_self_pay",
+      "source_url": "https://www.novocare.com/pharmacy.html",
+      "source_type": "primary_manufacturer",
+      "verified_date": "2026-12-24",
+      "confidence": "confirmed",
+      "notes": "Read on the NovoCare home delivery page on 2026-12-24. The page states a separate price for each strength.",
+      "caveats": [
+        "This figure is for the 9 mg and 25 mg strengths. One month is one bottle of 30 tablets."
+      ],
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": null,
@@ -714,10 +816,10 @@
       "pathway": "lillydirect_self_pay",
       "source_url": "https://www.lilly.com/lillydirect/medicines/mounjaro",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the manufacturer LillyDirect page on 2026-10-29. The page shows a self-pay price for every strength, from 2.5 mg to 15 mg.",
-      "reverifyBy": "2026-11-30",
+      "notes": "Direct read of the manufacturer LillyDirect page on 2026-12-24. The page shows a self-pay price for every strength, from 2.5 mg to 15 mg.",
+      "reverifyBy": "2027-01-23",
       "caveats": [
         "The page shows the same figure at every strength, 2.5 mg through 15 mg, so no strength is shown at a lower price. The manufacturer states it as a starting price.",
         "Self-pay only, prescription required, and additional taxes and fees may apply. One fill is a month supply, which the manufacturer defines as four pens."
@@ -761,20 +863,29 @@
       "reverifyBy": "2026-11-30"
     },
     {
-      "value": 199,
+      "value": 349,
       "unit": "USD/month",
       "drug": "wegovy_injection",
       "dose_or_tier": "low_doses",
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/pharmacy.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-12-14",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Lowest two doses (0.25 mg and 0.5 mg). Verified introductory self-pay price on the NovoCare Pharmacy page.",
+      "notes": "Lowest two doses (0.25 mg and 0.5 mg), read on the NovoCare home delivery page on 2026-12-24.",
       "caveats": [
-        "This is an INTRODUCTORY price for the two starting doses only, and only for the first two monthly fills. The manufacturer states the offer runs through December 31, 2026, and that patients new to the Wegovy Savings Offer and NovoCare home delivery pay this figure for each month of 0.25 mg and 0.5 mg. After those fills the ongoing price is the standard-doses figure on this pathway. Do not budget the introductory figure as your ongoing cost. One month equals one box of four pens."
+        "The ongoing price for the 0.25 mg and 0.5 mg strengths is $349 per month. One month is one box of four pens."
       ],
-      "reverifyBy": "2027-01-01"
+      "reverifyBy": "2027-01-01",
+      "offer": {
+        "value": 199,
+        "endsOn": "2026-12-31",
+        "fills": 2,
+        "newPatientsOnly": true,
+        "caveats": [
+          "This is an INTRODUCTORY price for the two starting doses only. The manufacturer states that patients new to the Wegovy Savings Offer and NovoCare home delivery pay $199 for each month of 0.25 mg and 0.5 mg, for 2 monthly fills through December 31, 2026. After that the price is $349 per month. Do not budget the introductory figure as your ongoing cost."
+        ]
+      }
     },
     {
       "value": 349,
@@ -784,13 +895,13 @@
       "pathway": "novocare_self_pay",
       "source_url": "https://www.novocare.com/pharmacy.html",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-12-14",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
       "notes": "Doses from 1 mg upward. Verified ongoing self-pay price on the NovoCare Pharmacy page.",
       "caveats": [
         "This is the ongoing non-introductory price for the 0.25 mg through 2.4 mg strengths. The manufacturer states $349 per month for those strengths and $399 per month for Wegovy HD at 7.2 mg. One month equals one box of four pens."
       ],
-      "reverifyBy": "2027-01-13"
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": 50,
@@ -838,49 +949,76 @@
       "pathway": "lillydirect_self_pay",
       "source_url": "https://www.lilly.com/lillydirect/medicines/foundayo/foundayo-full-terms-conditions",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the manufacturer self-pay terms on 2026-10-29. The manufacturer states this as the regular price for a one-month supply, not as a promotional offer.",
+      "notes": "Direct read of the manufacturer self-pay terms on 2026-12-24. The manufacturer states this as the regular price for a one-month supply, not as a promotional offer.",
       "caveats": [
         "This is the regular price for the 0.8 mg tablet, with no condition attached. The manufacturer states the regular price of a one-month supply as $149 for 0.8 mg, $199 for 2.5 mg, $299 for 5.5 mg and 9 mg, and $349 for 14.5 mg and 17.2 mg.",
         "One month is 30 days."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-23"
     },
     {
-      "value": 149,
+      "value": 199,
       "unit": "USD/month",
       "drug": "foundayo",
       "dose_or_tier": "2.5mg",
       "pathway": "lillydirect_self_pay",
       "source_url": "https://www.lilly.com/lillydirect/medicines/foundayo/foundayo-full-terms-conditions",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the manufacturer self-pay terms on 2026-10-29. The manufacturer states that through December 31, 2026 the self-pay price of this dose is temporarily reduced.",
+      "notes": "Direct read of the manufacturer self-pay terms on 2026-12-24.",
       "caveats": [
-        "IMPORTANT: this price is temporary. The manufacturer states that through December 31, 2026 the self-pay price of the 2.5 mg dose is temporarily reduced to $149 per month, and that the regular price for the 2.5 mg dose is $199.",
-        "One month is 30 days. The 0.8 mg dose is the one this card carries, and it is not part of the temporary reduction."
+        "This is the self-pay price for the 2.5 mg tablet. One month is 30 days."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-01",
+      "offer": {
+        "value": 149,
+        "endsOn": "2027-03-31",
+        "caveats": [
+          "IMPORTANT: this price is temporary. The manufacturer states that through March 31, 2027 the self-pay price of the 2.5 mg dose is temporarily reduced to $149 per month. The regular price is $199. TrumpRx still gave December 31, 2026 as the end date for its own reduction when we read it on 2026-12-24, so the two may differ from January 1."
+        ]
+      }
     },
     {
       "value": 299,
       "unit": "USD/month",
       "drug": "foundayo",
-      "dose_or_tier": "mid_doses",
+      "dose_or_tier": "5.5mg",
       "pathway": "lillydirect_self_pay",
       "source_url": "https://www.lilly.com/lillydirect/medicines/foundayo/foundayo-full-terms-conditions",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the manufacturer self-pay terms on 2026-10-29. This tier covers the 5.5 mg and 9 mg doses, whose regular price is the same figure.",
+      "notes": "Direct read of the manufacturer self-pay terms on 2026-12-24.",
       "caveats": [
-        "This card covers the 5.5 mg and 9 mg doses. The manufacturer states the regular price of a one-month supply for both as $299.",
-        "IMPORTANT: through December 31, 2026 the self-pay price of the 5.5 mg dose is temporarily reduced to $199 per month. Until then a 5.5 mg prescription costs less than the figure on this card, and from 2027-01-01 the two are the same.",
-        "One month is 30 days."
+        "This is the self-pay price for the 5.5 mg tablet. One month is 30 days."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-01",
+      "offer": {
+        "value": 199,
+        "endsOn": "2027-03-31",
+        "caveats": [
+          "IMPORTANT: this price is temporary. The manufacturer states that through March 31, 2027 the self-pay price of the 5.5 mg dose is temporarily reduced to $199 per month. The regular price is $299. TrumpRx still gave December 31, 2026 as the end date for its own reduction when we read it on 2026-12-24, so the two may differ from January 1."
+        ]
+      }
+    },
+    {
+      "value": 299,
+      "unit": "USD/month",
+      "drug": "foundayo",
+      "dose_or_tier": "9mg",
+      "pathway": "lillydirect_self_pay",
+      "source_url": "https://www.lilly.com/lillydirect/medicines/foundayo/foundayo-full-terms-conditions",
+      "source_type": "primary_manufacturer",
+      "verified_date": "2026-12-24",
+      "confidence": "confirmed",
+      "notes": "Direct read of the manufacturer self-pay terms on 2026-12-24.",
+      "caveats": [
+        "The manufacturer states this as the regular price for the 9 mg tablet, with no temporary reduction. One month is 30 days."
+      ],
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": 299,
@@ -890,14 +1028,14 @@
       "pathway": "lillydirect_self_pay",
       "source_url": "https://www.lilly.com/lillydirect/medicines/foundayo/foundayo-full-terms-conditions",
       "source_type": "primary_manufacturer",
-      "verified_date": "2026-10-29",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the manufacturer self-pay terms on 2026-10-29. This is the purchase offer for the 14.5 mg and 17.2 mg doses, and it is conditional.",
+      "notes": "Direct read of the manufacturer self-pay terms on 2026-12-24. This is the purchase offer for the 14.5 mg and 17.2 mg doses, and it is conditional.",
       "caveats": [
         "IMPORTANT: this figure holds only while you keep the refill window. The manufacturer states that you must complete your refill purchase within 45 days of the delivery or receipt date of your previous prescription, and that if you miss that window the purchase offer does not apply. The regular price for the 14.5 mg and 17.2 mg doses is $349.",
         "One month is 30 days."
       ],
-      "reverifyBy": "2026-11-30"
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": null,
@@ -922,17 +1060,93 @@
       "value": 149,
       "unit": "USD/month",
       "drug": "foundayo",
-      "dose_or_tier": "any",
+      "dose_or_tier": "0.8mg",
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/foundayo",
       "source_type": "primary_government",
       "verified_date": "2026-12-14",
       "confidence": "confirmed",
-      "notes": "Direct read of the federal TrumpRx platform, 2026-10-28. This is the starting-strength figure, shared by the 0.8 mg and 2.5 mg tablets.",
+      "notes": "Direct read of the federal TrumpRx platform on 2026-12-14. The platform states the price per strength.",
       "caveats": [
-        "This row holds the 0.8 mg and 2.5 mg tablet figures. The platform also states $199 for the 5.5 mg strength, and $299 for the 9 mg, 14.5 mg and 17.2 mg strengths. One bottle of 30 tablets is the fill quantity.",
-        "The platform states that the 2.5 mg price is temporarily reduced through December 31, 2026 and that the regular price is $199, and that the 5.5 mg price is temporarily reduced through December 31, 2026 and that the regular price is $299. Those are year-end changes, not permanent prices.",
-        "At the 14.5 mg and 17.2 mg strengths the platform states a refill condition: if more than 45 days pass since your last delivery or receipt of the product, the price becomes $349."
+        "This figure is for the 0.8 mg strength. One bottle of 30 tablets is the fill quantity."
+      ],
+      "reverifyBy": "2027-01-01"
+    },
+    {
+      "value": 199,
+      "unit": "USD/month",
+      "drug": "foundayo",
+      "dose_or_tier": "2.5mg",
+      "pathway": "trumprx",
+      "source_url": "https://trumprx.gov/p/foundayo",
+      "source_type": "primary_government",
+      "verified_date": "2026-12-14",
+      "confidence": "confirmed",
+      "notes": "Direct read of the federal TrumpRx platform on 2026-12-14. The platform states the price per strength.",
+      "caveats": [
+        "This figure is for the 2.5 mg strength. One bottle of 30 tablets is the fill quantity."
+      ],
+      "reverifyBy": "2027-01-01",
+      "offer": {
+        "value": 149,
+        "endsOn": "2026-12-31",
+        "caveats": [
+          "IMPORTANT: this price is temporary. The platform states that the 2.5 mg price is temporarily reduced through December 31, 2026 and that the regular price is $199. We read that date again on 2026-12-24. The manufacturer's own page now runs its reduction through March 31, 2027, so check both."
+        ]
+      }
+    },
+    {
+      "value": 299,
+      "unit": "USD/month",
+      "drug": "foundayo",
+      "dose_or_tier": "5.5mg",
+      "pathway": "trumprx",
+      "source_url": "https://trumprx.gov/p/foundayo",
+      "source_type": "primary_government",
+      "verified_date": "2026-12-14",
+      "confidence": "confirmed",
+      "notes": "Direct read of the federal TrumpRx platform on 2026-12-14. The platform states the price per strength.",
+      "caveats": [
+        "This figure is for the 5.5 mg strength. One bottle of 30 tablets is the fill quantity."
+      ],
+      "reverifyBy": "2027-01-01",
+      "offer": {
+        "value": 199,
+        "endsOn": "2026-12-31",
+        "caveats": [
+          "IMPORTANT: this price is temporary. The platform states that the 5.5 mg price is temporarily reduced through December 31, 2026 and that the regular price is $299. We read that date again on 2026-12-24. The manufacturer's own page now runs its reduction through March 31, 2027, so check both."
+        ]
+      }
+    },
+    {
+      "value": 299,
+      "unit": "USD/month",
+      "drug": "foundayo",
+      "dose_or_tier": "9mg",
+      "pathway": "trumprx",
+      "source_url": "https://trumprx.gov/p/foundayo",
+      "source_type": "primary_government",
+      "verified_date": "2026-12-14",
+      "confidence": "confirmed",
+      "notes": "Direct read of the federal TrumpRx platform on 2026-12-14. The platform states the price per strength.",
+      "caveats": [
+        "This figure is for the 9 mg strength. One bottle of 30 tablets is the fill quantity."
+      ],
+      "reverifyBy": "2027-01-01"
+    },
+    {
+      "value": 299,
+      "unit": "USD/month",
+      "drug": "foundayo",
+      "dose_or_tier": "top_doses",
+      "pathway": "trumprx",
+      "source_url": "https://trumprx.gov/p/foundayo",
+      "source_type": "primary_government",
+      "verified_date": "2026-12-14",
+      "confidence": "confirmed",
+      "notes": "Direct read of the federal TrumpRx platform on 2026-12-14. The platform states the price per strength.",
+      "caveats": [
+        "This figure is for the 14.5 mg and 17.2 mg strengths. The platform states a refill condition: if more than 45 days pass since your last delivery or receipt of the product, the price becomes $349. One bottle of 30 tablets is the fill quantity."
       ],
       "reverifyBy": "2027-01-01"
     },
@@ -973,21 +1187,29 @@
       "reverifyBy": "2026-11-30"
     },
     {
-      "value": 199,
+      "value": 349,
       "unit": "USD/month",
       "drug": "wegovy_injection",
       "dose_or_tier": "low_doses",
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/wegovy",
       "source_type": "primary_government",
-      "verified_date": "2026-12-14",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
-      "notes": "Direct read of the federal TrumpRx platform, 2026-10-28. The platform states the price per strength and the introductory terms.",
+      "notes": "Read on the federal TrumpRx platform on 2026-12-24. The platform states the price per strength and the introductory terms.",
       "caveats": [
-        "This is an INTRODUCTORY price. The platform states that new patients pay this figure for the first two monthly fills of the 0.25 mg and 0.5 mg strengths, and that the offer runs only between 11/17/2025 and 12/31/2026. Do not budget it as your ongoing cost.",
-        "The platform states that after those fills the price is $349 per month for the 0.25 mg, 0.5 mg, 1 mg, 1.7 mg and 2.4 mg strengths, and $399 per month for the 7.2 mg Wegovy HD strength. One month is one box of four pens."
+        "The ongoing price for the 0.25 mg and 0.5 mg strengths is $349 per month. One month is one box of four pens."
       ],
-      "reverifyBy": "2027-01-01"
+      "reverifyBy": "2027-01-01",
+      "offer": {
+        "value": 199,
+        "endsOn": "2026-12-31",
+        "fills": 2,
+        "newPatientsOnly": true,
+        "caveats": [
+          "This is an INTRODUCTORY price. The platform states that new patients pay $199 for the first two monthly fills of the 0.25 mg and 0.5 mg strengths, and only for fills between 11/17/2025 and 12/31/2026. After that the price is $349 per month. Do not budget the introductory figure as your ongoing cost."
+        ]
+      }
     },
     {
       "value": 349,
@@ -997,14 +1219,14 @@
       "pathway": "trumprx",
       "source_url": "https://trumprx.gov/p/wegovy",
       "source_type": "primary_government",
-      "verified_date": "2026-12-14",
+      "verified_date": "2026-12-24",
       "confidence": "confirmed",
       "notes": "Direct read of the federal TrumpRx platform, 2026-10-28. The platform states this figure for the 1 mg, 1.7 mg and 2.4 mg strengths.",
       "caveats": [
         "IMPORTANT: the lower figure advertised for this pathway does NOT apply to this dose. It covers only the two starting strengths, and only for the first two monthly fills. At this dose the higher price applies from your FIRST fill, not after a promotional period. Arriving at the counter expecting the advertised figure could mean a difference of roughly 150 dollars on day one. Confirm your dose price before you fill.",
         "The platform also states $399 per month for the 7.2 mg Wegovy HD strength, which is a separate tier from this one."
       ],
-      "reverifyBy": "2027-01-13"
+      "reverifyBy": "2027-01-23"
     },
     {
       "value": null,

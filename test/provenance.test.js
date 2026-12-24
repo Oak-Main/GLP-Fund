@@ -126,7 +126,7 @@ test('the warning does not appear on pages whose data does not carry it', () => 
   const unaffected = Object.values(DATA.drugs)
     .filter((d) => !DATA.prices.some(
       (r) => r.drug === Object.keys(DATA.drugs).find((k) => DATA.drugs[k] === d) &&
-        (r.caveats ?? []).some((c) => /INTRODUCTORY/i.test(c))
+        [...(r.caveats ?? []), ...(r.offer?.caveats ?? [])].some((c) => /INTRODUCTORY/i.test(c))
     ))
     .map((d) => d.slug);
 
