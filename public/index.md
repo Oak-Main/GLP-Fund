@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/"
 route: "/"
 article_id: "glp1-price-check"
 last_updated: "2026-12-24"
-content_sha256: "1a32cb09af92da79fba4d973c853b772021b98e22268eab3b5658d35001bcc67"
+content_sha256: "827b27b0461741a37d4a172b3b36d9a6f755c8340a4968c999dc1fd8286297bf"
 description: "Compare every legitimate way to pay for Zepbound, Wegovy, Ozempic, Mounjaro and oral GLP-1s, ranked by real monthly cost. Every figure carries a source link and a verification date. Sells nothing."
 ---
 # Every legal way to pay for your GLP-1, with the receipts
@@ -28,7 +28,7 @@ Choose your medication and your insurance situation to see every pathway ranked 
 - Primary-source verification: 36 of 57 tracked GLP-1 figures are confirmed from direct reads as of 2026-12-24, and 21 remain withheld as unverified or conflicting ( Methodology ).
 - Medicare GLP-1 Bridge (2026-2027): CMS covers Foundayo tablets, Wegovy injection/tablets, and Zepbound KwikPen only (excluding single-dose vials and pens) at a $50 monthly copay from July 1, 2026 through December 31, 2027 ( CMS Part D Bridge Guidance ). (https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans)
 - Medicare Part D statutory caps: Standard Part D caps annual out-of-pocket costs at $2,100 ($615 max deductible) in CY 2026 and $2,400 ($700 max deductible) on January 1, 2027, with $0-fee monthly smoothing via the Medicare Prescription Payment Plan ( Medicare.gov Part D Costs ). (https://www.medicare.gov/health-drug-plans/part-d/basics/costs)
-- FDA Foundayo T2D & Dec 31 expirations: FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers expire December 31, 2026; Eli Lilly extended its Foundayo reductions through March 31, 2027 ( FDA Announcement ). (https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus)
+- FDA Foundayo T2D & offer end dates: FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers run through December 31, 2026; Eli Lilly extended its Foundayo reductions through March 31, 2027 ( FDA Announcement ). (https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus)
 
 ## GLP-1 payment pathways by insurance type
 
@@ -38,7 +38,7 @@ Legitimate United States GLP-1 payment pathways divide by insurance enrollment, 
 
 | Payment pathway | Eligibility rules | Statutory caps & exclusions | Primary source |
 | --- | --- | --- | --- |
-| Cash Direct (LillyDirect, NovoCare, TrumpRx) | Any patient with a valid prescription paying without insurance; does not count toward plan deductibles or out-of-pocket maximums. | Introductory $199 Ozempic and Wegovy starting-dose cash offers expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027; Zepbound 7.5–15 mg $449 offer requires 45-day refills. | TrumpRx · NovoCare |
+| Cash Direct (LillyDirect, NovoCare, TrumpRx) | Any patient with a valid prescription paying without insurance; does not count toward plan deductibles or out-of-pocket maximums. | Introductory $199 Ozempic and Wegovy starting-dose cash offers run through December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027; Zepbound 7.5–15 mg $449 offer requires 45-day refills. | TrumpRx · NovoCare |
 | Commercial + Savings Card | Commercial drug insurance required; strictly barred for Medicare, Medicaid, TRICARE, and VA beneficiaries. | Manufacturers publish “as little as $25” bounds with monthly and annual caps rather than fixed prices; Zepbound savings card expires December 31, 2027. | LillyDirect · NovoCare |
 | Medicare Part D Covered Indication | Medicare Part D enrollees prescribed a GLP-1 for a Part D-covered diagnosis (such as type 2 diabetes, including Foundayo approved December 10, 2026). | $2,100 annual out-of-pocket cap ($615 max deductible) in CY 2026, rising to $2,400 ($700 max deductible) on January 1, 2027; optional $0-fee monthly smoothing via Medicare Prescription Payment Plan. | Medicare.gov |
 | CMS Medicare GLP-1 Bridge | Medicare Part D beneficiaries meeting weight-management BMI criteria who do not have T2D, moderate-to-severe sleep apnea, fatty liver disease, or Part D GLP-1 coverage. | Operates July 1, 2026 – December 31, 2027 at a $50 monthly copay; covers Foundayo, Wegovy injection/tablets, and Zepbound KwikPen ONLY (excludes single-dose Zepbound vials and pens). | CMS.gov |
@@ -52,7 +52,7 @@ GLP-1 Price Check (glp1-fund.com) is an independent software reference published
 
 - You want side-by-side verified cash prices across LillyDirect, NovoCare, and TrumpRx with source links and check dates.
 - You need to check whether Medicare, Medicaid, TRICARE, or VA enrollment bars a manufacturer savings card before reaching the pharmacy counter.
-- You want to track December 31, 2026 introductory offer expirations, 45-day refill windows, and CY 2026–2027 Medicare Part D vs Bridge rules without sharing health PII.
+- You want to track introductory offer end dates, 45-day refill windows, and CY 2026–2027 Medicare Part D vs Bridge rules without sharing health PII.
 
 ### Consult your prescribing clinician, pharmacist, or plan formulary directly if
 

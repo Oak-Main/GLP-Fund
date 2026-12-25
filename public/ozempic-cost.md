@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/ozempic-cost/"
 route: "/ozempic-cost/"
 article_id: "ozempic-cost"
 last_updated: "2026-12-24"
-content_sha256: "5b96469c46b1e8b94ff0e20eaa5c3eefd6ef9a2a7336dc49955c6ef0d2c71123"
+content_sha256: "72237aaf7e562089b59466b67243d14ea3f9e9c470316ec065e38304b872ad2c"
 description: "What Ozempic (semaglutide) costs per month on every payment pathway, with a source link and verification date on every figure. No telehealth referrals."
 ---
 # Ozempic cost without insurance, 2026
@@ -19,7 +19,7 @@ Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
 - Verified price status: 6 of 10 tracked Ozempic pathways carry a confirmed primary-source price, starting at $199 per month (first 2 monthly fills for new patients through December 31, 2026, then $349 per month) via NovoCare Pharmacy (verified 2026-12-24) ( NovoCare Pharmacy ). (https://www.novocare.com/delivery.html)
 - Medicare Part D statutory cap: Standard Medicare Part D caps annual covered out-of-pocket drug spending at $2,100 ($615 max deductible) in CY 2026 and $2,400 ($700 max deductible) starting January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan ( Medicare.gov Part D Costs ). (https://www.medicare.gov/health-drug-plans/part-d/basics/costs)
-- December 31, 2026 introductory expiry: NovoCare and TrumpRx $199 introductory cash offers for Ozempic starting strengths (0.25 mg and 0.5 mg, first two monthly fills) expire December 31, 2026 and revert to standard ongoing pricing ( NovoCare Delivery ). (https://www.novocare.com/delivery.html)
+- December 31, 2026 introductory expiry: NovoCare and TrumpRx $199 introductory cash offers for Ozempic starting strengths (0.25 mg and 0.5 mg, first two monthly fills) run through December 31, 2026, then revert to standard ongoing pricing ( NovoCare Delivery ). (https://www.novocare.com/delivery.html)
 - Federal savings card exclusion: Manufacturer savings cards for Ozempic strictly exclude Medicare, Medicaid, TRICARE, and VA beneficiaries; CMS Medicare GLP-1 Bridge covers Wegovy for weight management at $50/month through December 31, 2027 ( CMS Bridge Guidance ). (https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans)
 
 ### Key Facts

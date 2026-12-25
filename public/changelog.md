@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/changelog/"
 route: "/changelog/"
 article_id: "changelog"
 last_updated: "2026-12-24"
-content_sha256: "da0a2025165dab960ef84837a7c81f4464f0c5f70a0dbdd47c011a976f007eb9"
+content_sha256: "28f20f9179951569694b9b4b1ce489e76438f2daec64e848a22007d3079f2806"
 description: "Every price change we record, with the date and the source. Proof that this site updates rather than a claim that it does."
 ---
 # GLP-1 price changes
@@ -19,7 +19,7 @@ Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
 - Latest verification pass: Completed 2026-12-24 across FDA, CMS, Medicare.gov, TrumpRx, NovoCare, and Eli Lilly; 36 of 57 figures confirmed and 21 withheld ( Methodology & Tally ).
 - December 10, 2026 FDA milestone: FDA approved Foundayo (orforglipron) tablets for type 2 diabetes mellitus, routing Medicare T2D beneficiaries to standard Part D rather than the Medicare GLP-1 Bridge ( FDA Announcement ). (https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus)
-- December 31, 2026 cash offer expirations: NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers expire December 31, 2026; Eli Lilly extended its Foundayo 2.5 mg/5.5 mg reductions through March 31, 2027 ( NovoCare Delivery ). (https://www.novocare.com/delivery.html)
+- December 31, 2026 cash offer end dates: NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers run through December 31, 2026; Eli Lilly extended its Foundayo 2.5 mg/5.5 mg reductions through March 31, 2027 ( NovoCare Delivery ). (https://www.novocare.com/delivery.html)
 - January 1, 2027 Part D cap increase: Standard Medicare Part D out-of-pocket cap rises from $2,100 ($615 max deductible) in CY 2026 to $2,400 ($700 max deductible) on January 1, 2027 ( Medicare.gov Part D Costs ). (https://www.medicare.gov/health-drug-plans/part-d/basics/costs)
 
 ## December 14, 2026 verification pass and regulatory updates

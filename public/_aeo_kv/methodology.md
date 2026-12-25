@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/methodology/"
 route: "/methodology/"
 article_id: "methodology"
 last_updated: "2026-12-24"
-content_sha256: "dcc0b1742f0963cb12bb2ba7f7bd2ab751608e1a2e94a1091f2db7dcd9776222"
+content_sha256: "44d8bafcd3fcaf0e848b13057652812d486ccd4582607025bdb643d4d972bef3"
 description: "Every price figure, its source, its source type, its verification date and its confidence level. The complete evidence table, including what we could not confirm."
 ---
 # Methodology
@@ -48,7 +48,7 @@ Any figure we cannot confirm against a primary source does not render as a numbe
 
 As of 2026-12-24, 36 of 57 tracked GLP-1 figures are confirmed from direct reads of primary manufacturer or federal government pages, while 21 figures remain withheld as unverified or conflicting. On 2026-12-24, automated HTTP 200 reads re-confirmed TrumpRx, Medicare.gov, CMS, FDA, and NovoCare; Eli Lilly pages refused automated reads and therefore preserve their 2026-10-29 browser-read verification date.
 
-A temporary price is stored with its end date and the price that follows it. The tool shows the later price from the day after the offer ends, and its 12-month total uses both. NovoCare and TrumpRx $199 starting-dose offers for Ozempic and Wegovy end December 31, 2026; LillyDirect Foundayo 2.5 mg and 5.5 mg reductions end March 31, 2027.
+A temporary price is stored with its end date and the price that follows it. The tool shows the later price from the day after the offer ends, and its 12-month total uses both. NovoCare and TrumpRx $199 starting-dose offers for Ozempic and Wegovy run through December 31, 2026; LillyDirect Foundayo 2.5 mg and 5.5 mg reductions run through March 31, 2027.
 
 ## December 2026 regulatory and Medicare Part D updates
 

@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/novocare/"
 route: "/novocare/"
 article_id: "novocare"
 last_updated: "2026-12-24"
-content_sha256: "127d1a3bbed5c591142122fc775f792c010ea992a2ad8b4086c0b3c3ac1279c2"
+content_sha256: "f98941aebe3e3b158f02689f84a9ef2746419362c111c3ea62f216eb324f0d09"
 description: "NovoCare Pharmacy cash prices for Wegovy injection, Wegovy tablets, and Ozempic: verified per-strength tiers, December 31, 2026 introductory terms, and deductible trade-offs."
 ---
 # NovoCare Pharmacy
@@ -18,7 +18,7 @@ Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 ## Key facts
 
 - Confirmed figures on this pathway: 8 of 8 tracked rows on NovoCare Pharmacy carry a confirmed primary-source price as of 2026-12-24 ( NovoCare Pharmacy official page ). (https://www.novocare.com/)
-- Offer deadlines: Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027 ( Price changelog ).
+- Offer deadlines: Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx run through December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027 ( Price changelog ).
 - Medicare Part D & Bridge context: CMS Medicare GLP-1 Bridge runs July 1, 2026 to December 31, 2027 at $50/month (Foundayo, Wegovy, Zepbound KwikPen only); standard Part D caps are $2,100 in CY 2026 and $2,400 in CY 2027 ( CMS Part D Bridge Guidance ). (https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans)
 - Independent verification standard: Every published figure requires a direct read of a primary manufacturer or federal government page with its check date attached ( Methodology ).
 
