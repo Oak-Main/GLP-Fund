@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/lillydirect/"
 route: "/lillydirect/"
 article_id: "lillydirect"
 last_updated: "2026-12-24"
-content_sha256: "e93f7e8f48dd4c066b1710a819339823257e1a55b267994aa82a1f7cec9e2516"
+content_sha256: "46a47884da61e2fc01e7458bb3f999a4215f81f70aa700d8919e5ee3a06692df"
 description: "LillyDirect Self Pay cash prices for Zepbound, Mounjaro, and Foundayo: verified dose tiers, 45-day refill terms, temporary reductions through March 31, 2027, and deductible trade-offs."
 ---
 # LillyDirect Self Pay
@@ -18,7 +18,7 @@ Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 ## Key facts
 
 - Confirmed figures on this pathway: 9 of 9 tracked rows on LillyDirect Self Pay carry a confirmed primary-source price as of 2026-12-24 ( LillyDirect Self Pay official page ). (https://lillydirect.lilly.com/)
-- Offer deadlines: Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027 ( Price changelog ).
+- Offer deadlines: Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx run through December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027 ( Price changelog ).
 - Medicare Part D & Bridge context: CMS Medicare GLP-1 Bridge runs July 1, 2026 to December 31, 2027 at $50/month (Foundayo, Wegovy, Zepbound KwikPen only); standard Part D caps are $2,100 in CY 2026 and $2,400 in CY 2027 ( CMS Part D Bridge Guidance ). (https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans)
 - Independent verification standard: Every published figure requires a direct read of a primary manufacturer or federal government page with its check date attached ( Methodology ).
 

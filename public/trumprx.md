@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/trumprx/"
 route: "/trumprx/"
 article_id: "trumprx"
 last_updated: "2026-12-24"
-content_sha256: "b9c4f4053206d72cc608d7b0729a3ad3cf0ce642755fb6e96037b72254f9a099"
+content_sha256: "29323c20e29e1162540a0eba6e3471e8b1bcf100ab78dc79dab5e2905a3856c3"
 description: "TrumpRx GLP-1 prices: verified per-strength federal platform figures, December 31, 2026 introductory expirations, and 45-day refill conditions."
 ---
 # TrumpRx and GLP-1 pricing
@@ -18,7 +18,7 @@ Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 ## Key facts
 
 - Confirmed figures on this pathway: 13 of 13 tracked rows on TrumpRx and GLP-1 pricing carry a confirmed primary-source price as of 2026-12-24 ( TrumpRx and GLP-1 pricing official page ). (https://trumprx.gov/)
-- Offer deadlines: Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027 ( Price changelog ).
+- Offer deadlines: Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx run through December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027 ( Price changelog ).
 - Medicare Part D & Bridge context: CMS Medicare GLP-1 Bridge runs July 1, 2026 to December 31, 2027 at $50/month (Foundayo, Wegovy, Zepbound KwikPen only); standard Part D caps are $2,100 in CY 2026 and $2,400 in CY 2027 ( CMS Part D Bridge Guidance ). (https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans)
 - Independent verification standard: Every published figure requires a direct read of a primary manufacturer or federal government page with its check date attached ( Methodology ).
 

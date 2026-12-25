@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/wegovy-cost/"
 route: "/wegovy-cost/"
 article_id: "wegovy-cost"
 last_updated: "2026-12-24"
-content_sha256: "8159cc4b51af76322af56085edb497ce21db03dfc38ab74587e6103f8194d472"
+content_sha256: "d0552a93a61a9cd0d105dd1d6dd0e24c48d0116ae5892e37c78a6bdd310bb277"
 description: "What Wegovy (semaglutide) costs per month on every payment pathway, with a source link and verification date on every figure. No telehealth referrals."
 ---
 # Wegovy cost without insurance, 2026
@@ -19,7 +19,7 @@ Last updated: 2026-12-24 · Pricing data as of 2026-12-24 .
 
 - Verified price status: 5 of 9 tracked Wegovy pathways carry a confirmed primary-source price, starting at $50 per month via Medicare GLP-1 Bridge (verified 2026-12-14) ( Medicare GLP-1 Bridge ). (https://www.medicare.gov/coverage/weight-loss-drugs)
 - Medicare Part D statutory cap: Standard Medicare Part D caps annual covered out-of-pocket drug spending at $2,100 ($615 max deductible) in CY 2026 and $2,400 ($700 max deductible) starting January 1, 2027, with optional $0-fee monthly smoothing via the Medicare Prescription Payment Plan ( Medicare.gov Part D Costs ). (https://www.medicare.gov/health-drug-plans/part-d/basics/costs)
-- December 31, 2026 introductory expiry: NovoCare and TrumpRx $199 introductory cash offers for Wegovy starting strengths (0.25 mg and 0.5 mg, first two monthly fills) expire December 31, 2026 and revert to standard ongoing pricing ( NovoCare Delivery ). (https://www.novocare.com/delivery.html)
+- December 31, 2026 introductory expiry: NovoCare and TrumpRx $199 introductory cash offers for Wegovy starting strengths (0.25 mg and 0.5 mg, first two monthly fills) run through December 31, 2026, then revert to standard ongoing pricing ( NovoCare Delivery ). (https://www.novocare.com/delivery.html)
 - Federal savings card exclusion: Manufacturer savings cards for Wegovy strictly exclude Medicare, Medicaid, TRICARE, and VA beneficiaries; CMS Medicare GLP-1 Bridge covers Wegovy for weight management at $50/month through December 31, 2027 ( CMS Bridge Guidance ). (https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-part-d-plans)
 
 ### Key Facts

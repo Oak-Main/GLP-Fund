@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/mounjaro-cost/"
 route: "/mounjaro-cost/"
 article_id: "mounjaro-cost"
 last_updated: "2026-12-24"
-content_sha256: "76958b1f6cfb1ebb5d70fb2ea66000afc12c9d83ec9a700218b2b3bc2af4f1f2"
+content_sha256: "a46a5512649801a8394616e2c8446ef3d4e80afb401fd33b0f83ebdddd564027"
 description: "What Mounjaro (tirzepatide) costs per month on every payment pathway, with a source link and verification date on every figure. No telehealth referrals."
 ---
 # Mounjaro cost without insurance, 2026
@@ -38,7 +38,7 @@ Every Mounjaro monthly price listed below comes directly from a primary manufact
 
 ## How Mounjaro is priced by dose
 
-In the direct payment pathways tracked on GLP-1 Price Check as of 2026-12-24, Mounjaro is filed under one primary pathway row across its approved doses (2.5mg, 5mg, 7.5mg, 10mg, 12.5mg, 15mg), although introductory offers or higher strengths may carry separate ongoing rates documented in the caveats above. Check our price changelog for every dated pricing revision and December 31, 2026 offer expiration.
+In the direct payment pathways tracked on GLP-1 Price Check as of 2026-12-24, Mounjaro is filed under one primary pathway row across its approved doses (2.5mg, 5mg, 7.5mg, 10mg, 12.5mg, 15mg), although introductory offers or higher strengths may carry separate ongoing rates documented in the caveats above. Check our price changelog for every dated pricing revision and offer end date.
 
 ## Eligibility rules that apply to Mounjaro
 

@@ -47,6 +47,8 @@ const PUBLIC = join(ROOT, 'public');
 const DATA = JSON.parse(readFileSync(join(PUBLIC, 'data/pricing.json'), 'utf8'));
 
 const BUILT_ON = DATA.generatedAt;
+/** The year in titles and questions follows the last price check, not a typed date. */
+const PRICE_YEAR = BUILT_ON.slice(0, 4);
 const ORIGIN = `https://${DOMAIN}`;
 
 /* ========================================================================= *
@@ -507,7 +509,7 @@ function faqFor(drugId) {
   const qa = [];
 
   qa.push({
-    q: `How much does ${meta.label} cost per month without insurance in 2026?`,
+    q: `How much does ${meta.label} cost per month without insurance in ${PRICE_YEAR}?`,
     a: cheapest
       ? `The lowest verified cash price we hold for ${meta.label} is ${priceSentence(cheapest)} via ${DATA.pathways[cheapest.pathway]?.label}, verified ${cheapest.verified_date}.`
       : `We do not currently publish a verified monthly price for ${meta.label}. Every figure in circulation failed our verification standard, which requires confirmation against a primary manufacturer or government source. We show the pathways and link you to each official page rather than printing a number we cannot stand behind. Data as of ${BUILT_ON}.`,
@@ -658,8 +660,8 @@ function buildIndex() {
       a: 'On December 10, 2026, the FDA approved Foundayo (orforglipron) tablets for glycemic control in adults with type 2 diabetes mellitus. Because CMS excludes beneficiaries with type 2 diabetes from the weight-management Medicare GLP-1 Bridge, a type 2 diabetes diagnosis routes Medicare beneficiaries to standard Medicare Part D coverage instead.',
     },
     {
-      q: 'Which GLP-1 manufacturer cash offers expire on December 31, 2026?',
-      a: 'NovoCare and TrumpRx $199 introductory cash offers for Ozempic and Wegovy starting doses (0.25 mg and 0.5 mg, first two monthly fills) are scheduled to expire on December 31, 2026. TrumpRx gives the same date for its Foundayo reductions (2.5 mg at $149 and 5.5 mg at $199), but Eli Lilly now runs those reductions through March 31, 2027 on LillyDirect. The Zepbound and Foundayo commercial savings cards now run through December 31, 2027.',
+      q: 'Which GLP-1 manufacturer cash offers run through December 31, 2026?',
+      a: 'NovoCare and TrumpRx $199 introductory cash offers for Ozempic and Wegovy starting doses (0.25 mg and 0.5 mg, first two monthly fills) run through December 31, 2026, and the price after that is $349 per month. TrumpRx gives the same date for its Foundayo reductions (2.5 mg at $149 and 5.5 mg at $199), but Eli Lilly now runs those reductions through March 31, 2027 on LillyDirect. The Zepbound and Foundayo commercial savings cards now run through December 31, 2027.',
     },
   ];
 
@@ -685,8 +687,8 @@ function buildIndex() {
       external: true,
     },
     {
-      label: 'FDA Foundayo T2D & Dec 31 expirations',
-      text: 'FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers expire December 31, 2026; Eli Lilly extended its Foundayo reductions through March 31, 2027',
+      label: 'FDA Foundayo T2D & offer end dates',
+      text: 'FDA approved Foundayo (orforglipron) for adults with type 2 diabetes on December 10, 2026; introductory $199 Ozempic/Wegovy cash offers run through December 31, 2026; Eli Lilly extended its Foundayo reductions through March 31, 2027',
       href: FDA_FOUNDAYO_T2D_URL,
       linkLabel: 'FDA Announcement',
       external: true,
@@ -818,7 +820,7 @@ function buildIndex() {
           <tr>
             <td><strong>Cash Direct</strong> (LillyDirect, NovoCare, TrumpRx)</td>
             <td>Any patient with a valid prescription paying without insurance; does not count toward plan deductibles or out-of-pocket maximums.</td>
-            <td>Introductory $199 Ozempic and Wegovy starting-dose cash offers expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027; Zepbound 7.5&ndash;15 mg $449 offer requires 45-day refills.</td>
+            <td>Introductory $199 Ozempic and Wegovy starting-dose cash offers run through December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027; Zepbound 7.5&ndash;15 mg $449 offer requires 45-day refills.</td>
             <td><a href="https://trumprx.gov/" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a> &middot; <a href="https://www.novocare.com/delivery.html" rel="noopener nofollow" target="_blank">NovoCare ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
           <tr>
@@ -866,7 +868,7 @@ function buildIndex() {
         <ul>
           <li>You want side-by-side verified cash prices across LillyDirect, NovoCare, and TrumpRx with source links and check dates.</li>
           <li>You need to check whether Medicare, Medicaid, TRICARE, or VA enrollment bars a manufacturer savings card before reaching the pharmacy counter.</li>
-          <li>You want to track December 31, 2026 introductory offer expirations, 45-day refill windows, and CY 2026&ndash;2027 Medicare Part D vs Bridge rules without sharing health PII.</li>
+          <li>You want to track introductory offer end dates, 45-day refill windows, and CY 2026&ndash;2027 Medicare Part D vs Bridge rules without sharing health PII.</li>
         </ul>
       </div>
       <div class="aeo-decision-card aeo-decision-card--defer">
@@ -954,7 +956,7 @@ function buildIndex() {
   return write(
     'index.html',
     layout({
-      title: `${SITE_NAME}: compare every GLP-1 payment pathway, 2026`,
+      title: `${SITE_NAME}: compare every GLP-1 payment pathway, ${PRICE_YEAR}`,
       description:
         'Compare every legitimate way to pay for Zepbound, Wegovy, Ozempic, Mounjaro and oral GLP-1s, ranked by real monthly cost. Every figure carries a source link and a verification date. Sells nothing.',
       path: '/',
@@ -1053,7 +1055,7 @@ function drugKeyFacts(drugId, meta, rows, confirmed) {
   } else if (drugId === 'wegovy_injection' || drugId === 'ozempic') {
     facts.push({
       label: 'December 31, 2026 introductory expiry',
-      text: `NovoCare and TrumpRx $199 introductory cash offers for ${meta.label} starting strengths (0.25 mg and 0.5 mg, first two monthly fills) expire December 31, 2026 and revert to standard ongoing pricing`,
+      text: `NovoCare and TrumpRx $199 introductory cash offers for ${meta.label} starting strengths (0.25 mg and 0.5 mg, first two monthly fills) run through December 31, 2026, then revert to standard ongoing pricing`,
       href: 'https://www.novocare.com/delivery.html',
       linkLabel: 'NovoCare Delivery',
       external: true,
@@ -1143,7 +1145,7 @@ function buildDrugPage(drugId) {
 
   const body = `
   <header class="page-header">
-    <h1>${esc(meta.label)} cost without insurance, 2026</h1>
+    <h1>${esc(meta.label)} cost without insurance, ${PRICE_YEAR}</h1>
     <p class="lede aeo-bluf">
       ${esc(meta.label)} (${esc(meta.genericName)}), manufactured by ${esc(meta.manufacturer)}
       for ${esc(meta.indication)}, has ${confirmed.length} of ${rows.length} tracked payment
@@ -1229,7 +1231,7 @@ function buildDrugPage(drugId) {
       doses (${esc((meta.doses ?? []).join(', '))}), although introductory offers or
       higher strengths may carry separate ongoing rates documented in the caveats
       above. Check our <a href="/changelog/">price changelog</a> for every dated
-      pricing revision and December 31, 2026 offer expiration.
+      pricing revision and offer end date.
     </p>`
     }
   </section>
@@ -1619,7 +1621,7 @@ function pathwayKeyFacts(page, rows) {
     },
     {
       label: 'Offer deadlines',
-      text: 'Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx expire December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027',
+      text: 'Introductory $199 Ozempic/Wegovy cash offers on NovoCare and TrumpRx run through December 31, 2026; LillyDirect Foundayo 2.5 mg/5.5 mg reductions run through March 31, 2027 and the Zepbound savings card through December 31, 2027',
       href: '/changelog/',
       linkLabel: 'Price changelog',
     },
@@ -2020,8 +2022,8 @@ function buildMethodology() {
       A temporary price is stored with its end date and the price that follows it.
       The tool shows the later price from the day after the offer ends, and its
       12-month total uses both. NovoCare and TrumpRx $199 starting-dose offers for
-      Ozempic and Wegovy end December 31, 2026; LillyDirect Foundayo 2.5 mg and
-      5.5 mg reductions end March 31, 2027.
+      Ozempic and Wegovy run through December 31, 2026; LillyDirect Foundayo 2.5 mg and
+      5.5 mg reductions run through March 31, 2027.
     </p>
   </section>
 
@@ -2287,8 +2289,8 @@ function buildChangelog() {
       external: true,
     },
     {
-      label: 'December 31, 2026 cash offer expirations',
-      text: 'NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers expire December 31, 2026; Eli Lilly extended its Foundayo 2.5 mg/5.5 mg reductions through March 31, 2027',
+      label: 'December 31, 2026 cash offer end dates',
+      text: 'NovoCare and TrumpRx $199 starting-dose Ozempic/Wegovy offers run through December 31, 2026; Eli Lilly extended its Foundayo 2.5 mg/5.5 mg reductions through March 31, 2027',
       href: 'https://www.novocare.com/delivery.html',
       linkLabel: 'NovoCare Delivery',
       external: true,
