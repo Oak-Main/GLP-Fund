@@ -153,6 +153,12 @@ const FDA_FOUNDAYO_T2D_URL =
   'https://www.fda.gov/drugs/news-events-human-drugs/' +
   'fda-approves-new-oral-glp-1-' +
   'treatment-type-2-diabetes-mellitus';
+const CMS_NEGOTIATED_PRICES_URL =
+  'https://www.cms.gov/initiatives/' +
+  'medicare-prescription-drug-' +
+  'affordability/' +
+  'overview/medicare-drug-price-negotiation-' +
+  'program/selected-drugs-negotiated-prices';
 const CMS_BRIDGE_PART_D_URL =
   'https://www.cms.gov/medicare/coverage/' +
   'prescription-drug-coverage/medicare-glp-1-bridge/' +
@@ -852,6 +858,8 @@ function buildIndex() {
     </div>
   </section>
 
+  ${medicareNegotiationSection().trimStart()}
+
   <section id="when-to-use-glp1-price-check">
     <h2>When to use GLP-1 Price Check</h2>
     <p>
@@ -1085,7 +1093,49 @@ function drugKeyFacts(drugId, meta, rows, confirmed) {
   return facts;
 }
 
+/**
+ * Negotiated manufacturer prices are not a beneficiary's out-of-pocket
+ * payment. Keep this editorial source note outside the pricing engine.
+ * Fixed statutory effective date keeps the copy valid on either side of Jan 1.
+ */
+function medicareNegotiationSection() {
+  return `
+  <section id="medicare-negotiated-prices-2027">
+    <h2>Medicare negotiated prices effective January 1, 2027</h2>
+    <p>
+      CMS set negotiated maximum fair prices effective January 1, 2027 for
+      15 selected Medicare Part D drugs, including the selected semaglutide
+      products Ozempic, Rybelsus and Wegovy. A maximum fair price is not a fixed
+      beneficiary copayment, uninsured cash price or commercial savings-card
+      price. It does not establish coverage for a particular diagnosis or
+      change eligibility for the separate Medicare GLP-1 Bridge.
+    </p>
+    <p>Source checked: 2026-12-29. See the
+      <a href="https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2027.pdf" rel="noopener nofollow" target="_blank">CMS negotiated prices fact sheet</a>
+      and the <a href="${CMS_NEGOTIATED_PRICES_URL}" rel="noopener nofollow" target="_blank">CMS selected drugs and negotiated prices</a>
+      for the official product and package details.
+    </p>
+  </section>`;
+}
+
 function drugRegulatorySection(drugId) {
+  if (drugId === 'mounjaro') {
+    return `
+  <section id="mounjaro-fda-label-2026-12">
+    <h2>FDA prescribing information revised December 2026</h2>
+    <p>
+      FDA's December 2026 Mounjaro prescribing information includes a warning
+      about reports of non-arteritic anterior ischemic optic neuropathy (NAION)
+      in section 5.9. The label states that available data have not established
+      a causal relationship with GLP-1 receptor agonist treatment. This
+      informational reference does not establish a change in price, insurance
+      coverage or eligibility.
+    </p>
+    <p>Source checked: 2026-12-29.
+      <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s065lbl.pdf" rel="noopener nofollow" target="_blank">FDA Mounjaro prescribing information</a>.
+    </p>
+  </section>`;
+  }
   if (drugId === 'foundayo') {
     return `
   <section id="foundayo-t2d-approval-and-medicare-routing">
@@ -1727,7 +1777,7 @@ function buildPathwayPage(page) {
     })
     .join('\n')}
 
-  ${(PATHWAY_FAQS[page.slug] ?? []).length
+  ${page.slug === 'medicare-glp1-bridge' ? medicareNegotiationSection().trimStart() + '\n\n  ' : ''}${(PATHWAY_FAQS[page.slug] ?? []).length
     ? `
   <section id="${esc(page.slug)}-faq">
     <h2>Questions people ask about ${esc(page.h1)}</h2>

@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/"
 route: "/"
 article_id: "glp1-price-check"
 last_updated: "2026-12-24"
-content_sha256: "827b27b0461741a37d4a172b3b36d9a6f755c8340a4968c999dc1fd8286297bf"
+content_sha256: "5a70af00f537c9874f8e4aa7d0a14c4c0ee64a79d18cbc03a73f68af36ed46f2"
 description: "Compare every legitimate way to pay for Zepbound, Wegovy, Ozempic, Mounjaro and oral GLP-1s, ranked by real monthly cost. Every figure carries a source link and a verification date. Sells nothing."
 ---
 # Every legal way to pay for your GLP-1, with the receipts
@@ -43,6 +43,12 @@ Legitimate United States GLP-1 payment pathways divide by insurance enrollment, 
 | Medicare Part D Covered Indication | Medicare Part D enrollees prescribed a GLP-1 for a Part D-covered diagnosis (such as type 2 diabetes, including Foundayo approved December 10, 2026). | $2,100 annual out-of-pocket cap ($615 max deductible) in CY 2026, rising to $2,400 ($700 max deductible) on January 1, 2027; optional $0-fee monthly smoothing via Medicare Prescription Payment Plan. | Medicare.gov |
 | CMS Medicare GLP-1 Bridge | Medicare Part D beneficiaries meeting weight-management BMI criteria who do not have T2D, moderate-to-severe sleep apnea, fatty liver disease, or Part D GLP-1 coverage. | Operates July 1, 2026 – December 31, 2027 at a $50 monthly copay; covers Foundayo, Wegovy injection/tablets, and Zepbound KwikPen ONLY (excludes single-dose Zepbound vials and pens). | CMS.gov |
 | Voluntary State Medicaid / BALANCE | Medicaid beneficiaries in states opting into federal negotiated GLP-1 terms or state-specific coverage; participation is voluntary and varies by state. | No uniform national Medicaid GLP-1 price exists; eligibility, prior authorization, and copays depend on each state Medicaid agency. | CMS.gov · Medicaid.gov |
+
+## Medicare negotiated prices effective January 1, 2027
+
+CMS set negotiated maximum fair prices effective January 1, 2027 for 15 selected Medicare Part D drugs, including the selected semaglutide products Ozempic, Rybelsus and Wegovy. A maximum fair price is not a fixed beneficiary copayment, uninsured cash price or commercial savings-card price. It does not establish coverage for a particular diagnosis or change eligibility for the separate Medicare GLP-1 Bridge.
+
+Source checked: 2026-12-29. See the CMS negotiated prices fact sheet and the CMS selected drugs and negotiated prices for the official product and package details.
 
 ## When to use GLP-1 Price Check
 

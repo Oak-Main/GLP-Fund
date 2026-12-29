@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/mounjaro-cost/"
 route: "/mounjaro-cost/"
 article_id: "mounjaro-cost"
 last_updated: "2026-12-24"
-content_sha256: "a46a5512649801a8394616e2c8446ef3d4e80afb401fd33b0f83ebdddd564027"
+content_sha256: "25765494a379de347a35e8184c20c8313cc5a85b99ab7e605024fc5847ad7b59"
 description: "What Mounjaro (tirzepatide) costs per month on every payment pathway, with a source link and verification date on every figure. No telehealth referrals."
 ---
 # Mounjaro cost without insurance, 2026
@@ -35,6 +35,12 @@ Every Mounjaro monthly price listed below comes directly from a primary manufact
 | List price, no program | any | $1,112.16 | Confirmed | Primary, manufacturer | 2026-10-29 | Open |
 | Patient assistance program | any | Not verified | Not verified | Primary, manufacturer | 2026-10-29 | Open |
 | Medicare Part D | any | Not verified | Not verified | Primary, government | 2026-12-14 | Open |
+
+## FDA prescribing information revised December 2026
+
+FDA's December 2026 Mounjaro prescribing information includes a warning about reports of non-arteritic anterior ischemic optic neuropathy (NAION) in section 5.9. The label states that available data have not established a causal relationship with GLP-1 receptor agonist treatment. This informational reference does not establish a change in price, insurance coverage or eligibility.
+
+Source checked: 2026-12-29. FDA Mounjaro prescribing information .
 
 ## How Mounjaro is priced by dose
 
