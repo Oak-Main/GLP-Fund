@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/medicare-glp1-bridge/"
 route: "/medicare-glp1-bridge/"
 article_id: "medicare-glp1-bridge"
 last_updated: "2026-12-24"
-content_sha256: "5935e7bbb2ecb8a57dc8dae10619c3c77336cc60527d4a9d0dd5bfe99cbe7329"
+content_sha256: "c57b5ebc402a2b87571c8c190f1ca7e7b76af5169fce71767f5ac30ea6fd6eb4"
 description: "CMS Medicare GLP-1 Bridge (July 1, 2026 to December 31, 2027): $50 monthly copay, Foundayo/Wegovy/Zepbound KwikPen-only scope, and CY 2026-2027 Medicare Part D caps."
 ---
 # The Medicare GLP-1 Bridge
@@ -58,6 +58,12 @@ Standard Medicare Part D carries a statutory $2,100 annual out-of-pocket cap and
 ## If you are on Medicare, the savings card is not an option
 
 Manufacturer copay and savings cards exclude anyone enrolled in a federal healthcare program, including Medicare, Medicaid, TRICARE, and VA coverage. Our ranking engine suppresses that pathway entirely for federal beneficiaries rather than showing a low copay you cannot claim at the pharmacy counter. What remains available is this program, standard Part D coverage where your plan covers the indication, and cash-pay direct programs.
+
+## Medicare negotiated prices effective January 1, 2027
+
+CMS set negotiated maximum fair prices effective January 1, 2027 for 15 selected Medicare Part D drugs, including the selected semaglutide products Ozempic, Rybelsus and Wegovy. A maximum fair price is not a fixed beneficiary copayment, uninsured cash price or commercial savings-card price. It does not establish coverage for a particular diagnosis or change eligibility for the separate Medicare GLP-1 Bridge.
+
+Source checked: 2026-12-29. See the CMS negotiated prices fact sheet and the CMS selected drugs and negotiated prices for the official product and package details.
 
 ## Questions people ask about The Medicare GLP-1 Bridge
 
