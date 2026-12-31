@@ -26,7 +26,7 @@
  *   wrangler.toml, or Pages project settings, Functions, KV namespace bindings.
  */
 
-import { FLAGS } from '../../public/engine/config.js';
+import { DATA_RETENTION_DAYS, FLAGS } from '../../public/engine/config.js';
 
 const MAX_BODY_BYTES = 2048;
 
@@ -119,48 +119,29 @@ export async function onRequestPost(context, { captureEnabled = FLAGS.ALERT_CAPT
   const email = normaliseEmail(body.email);
   const drug = ALLOWED_DRUGS.has(body?.drug) ? body.drug : 'all';
 
-  // Only these fields. `drug` is a preference, not a diagnosis: it says which
-  // price the person wants watched, which is exactly what a price-alert list
-  // needs and is the minimum that makes segmented sends possible.
-  const record = {
-    email,
-    drug,
-    createdAt: new Date().toISOString(),
-    source: 'web',
-    // Country is provided by the edge and is used only to keep the list
-    // US-scoped, since every price on this site is a US price. No IP address, no
-    // user agent, no fingerprint, and nothing that could identify a device.
-    country: request.headers.get('cf-ipcountry') ?? 'unknown',
-  };
+  // Only a valid submission can start or renew the clock. KV takes absolute
+  // epoch seconds. Round down so storage latency never extends the limit.
+  const submittedAt = Date.now();
+  const expiration = Math.floor(submittedAt / 1000) + DATA_RETENTION_DAYS * 86400;
 
   try {
     const key = `subscriber:${email}`;
     const existing = await env.ALERTS.get(key, { type: 'json' });
 
-    if (existing) {
-      // Idempotent: update the preference, preserve the original signup date so a
-      // re-submit does not look like a new subscriber.
-      await env.ALERTS.put(
-        key,
-        JSON.stringify({ ...existing, drug, updatedAt: record.createdAt })
-      );
-      return json({ ok: true, updated: true });
-    }
-
-    await env.ALERTS.put(key, JSON.stringify(record));
-
-    // A per-drug index so a price-change send can fetch only the affected
-    // segment. KV has no query, so the index has to be maintained on write.
-    const indexKey = `index:${drug}`;
-    const index = (await env.ALERTS.get(indexKey, { type: 'json' })) ?? [];
-    if (!index.includes(email)) {
-      index.push(email);
-      await env.ALERTS.put(indexKey, JSON.stringify(index));
-    }
-
-    return json({ ok: true, updated: false });
-  } catch (error) {
-    console.error('alerts: KV write failed', error);
+    // Keep the preference on the one expiring key. Shared email arrays cannot
+    // expire individual members and would outlive an inactive subscriber.
+    const record = {
+      email,
+      drug,
+      createdAt: existing?.createdAt ?? new Date(submittedAt).toISOString(),
+      source: 'web',
+      country: existing?.country ?? request.headers.get('cf-ipcountry') ?? 'unknown',
+    };
+    await env.ALERTS.put(key, JSON.stringify(record), { expiration });
+    return json({ ok: true, updated: Boolean(existing) });
+  } catch {
+    // Provider errors can include the subscriber key.
+    console.error('alerts: KV write failed');
     return json({ error: 'We could not save your signup. Please try again shortly.' }, 500);
   }
 }
@@ -207,8 +188,8 @@ function tokensMatch(a, b) {
 }
 
 /**
- * Remove an address from both places it is stored: its own record and every
- * per-drug index. Idempotent -- unsubscribing twice is a success, because a
+ * Remove the record and clean up any legacy shared lists on signed opt-out.
+ * Idempotent -- unsubscribing twice is a success, because a
  * person clicking twice should not see an error.
  *
  * @param {string} email already normalised

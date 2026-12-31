@@ -175,7 +175,7 @@ Boundaries are inclusive-fresh: exactly 30 days is still fresh. Malformed dates 
 | CLS regression | An ad slot height changed at runtime, or a slot moved above the fold | Heights belong in CSS, never script. Re-run `tools/qa.mjs` |
 | Emoji test fails | An emoji reached a source file | Replace it with an icon from `icons.js`. Never suppress this test |
 | Link allowlist test fails | An outbound link is not a primary source | This is the neutrality guarantee. Remove the link; do not extend the allowlist to make it pass |
-| Alert signup returns 503 | KV namespace `ALERTS` not bound | Bind it in Pages project settings |
+| Alert signup returns 503 | Expected while `ALERT_CAPTURE_ENABLED` is false | Keep capture off. A paused signup must never touch KV. |
 | Source link 403s | Likely the egress policy, not a dead link | `tools/qa.mjs` records status per URL and distinguishes blocked from broken |
 
 ---
@@ -184,19 +184,17 @@ Boundaries are inclusive-fresh: exactly 30 days is still fresh. Malformed dates 
 
 **Endpoint:** `POST /api/alerts`, `functions/api/alerts.js`. The only server-side code in the project. Do not add a second endpoint.
 
-**Accepts exactly two fields:** `email` and `drug`. Nothing else is stored. The visitor's insurance situation and dose are health information, are never transmitted from the client, and there is no field here to receive them.
+**Capture is paused.** The handler accepts only `email` and `drug` from the submission when enabled. Insurance and dose never leave the browser.
 
 **KV layout** (namespace `ALERTS`):
 
 ```
 subscriber:<email>   { email, drug, createdAt, source, country }
-index:<drug>         [ "email", ... ]        maintained on write
-index:all            [ "email", ... ]
 ```
 
-KV has no query, so the per-drug index is maintained at write time. Writes are idempotent: a resubmit updates the preference and preserves the original `createdAt`, so one person does not receive two emails on a price-change day.
+**Expiration.** The single record holds the preference. A successful signup or resubmission sets KV's absolute expiration to the server submission time rounded down to seconds plus `DATA_RETENTION_DAYS` (730 days). Resubmission preserves the original signup date. Reads, rejected requests, visits and operator activity never renew it. Signed unsubscribe still removes the record early and clears any legacy list references. Manual deletion requests remain available.
 
-**Sending:** read `index:<drug>` plus `index:all`, dedupe, send. Every email needs one-click unsubscribe. Never send anything that is not a price change for a subscribed drug -- no newsletter, no product recommendations, no partner content. Ever. That promise is made on `/alerts/` and it is the reason anyone will trust the list.
+**Legacy data and sending.** Shared `index:<drug>` arrays cannot expire individual addresses. No new signup writes those arrays. This change does not backfill old keys. The rollout assumes an empty production namespace verified by aggregate storage counts. If counts are nonzero or unknown while paused, keep capture off and escalate for a separate retention review. Never use old lists for delivery. Sending remains off. Any future sender must use only current, unexpired preferences for requested price changes and support one-click unsubscribe.
 
 **Premium tier:** documented as copy on `/alerts/` and not built. Do not build it without deciding what stays free. The free tool is the reason the list exists.
 
