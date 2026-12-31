@@ -3,35 +3,143 @@
  *
  * The unsubscribe path is legally load-bearing -- /alerts/ promises one-click
  * removal and CAN-SPAM requires it -- so it is tested against a fake KV rather
- * than trusted. The fake mirrors the two places an address is written: its own
- * record, and the per-drug index used to select recipients.
+ * than trusted. Legacy index fixtures also exercise signed removal of old data.
  */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { onRequest, signUnsubscribe, removeSubscriber } from '../functions/api/alerts.js';
+import { onRequest, onRequestPost, signUnsubscribe, removeSubscriber } from '../functions/api/alerts.js';
+import { DATA_RETENTION_DAYS, FLAGS } from '../public/engine/config.js';
 
 const SECRET = 'test-signing-secret';
 
 /** Minimal in-memory stand-in for a KV namespace. */
 function fakeKV(initial = {}) {
   const store = new Map(Object.entries(initial));
+  const deadlines = new Map();
   return {
-    store,
+    store, deadlines,
     async get(key, opts) {
+      if (Date.now() >= deadlines.get(key) * 1000) await this.delete(key);
       const raw = store.get(key);
       if (raw === undefined) return null;
       return opts?.type === 'json' ? JSON.parse(raw) : raw;
     },
-    async put(key, value) {
+    async put(key, value, options) {
+      if (options?.expiration === undefined) deadlines.delete(key);
+      else deadlines.set(key, options.expiration);
       store.set(key, value);
     },
     async delete(key) {
+      deadlines.delete(key);
       store.delete(key);
     },
   };
 }
+
+const DAY = 86400000;
+const START = Date.parse('2027-01-01T00:00:00Z');
+const reader = 'reader@example.com';
+const subscriberKey = `subscriber:${reader}`;
+
+function signup(ALERTS, body) {
+  return {
+    env: { ALERTS },
+    request: new Request('https://glp1-fund.com/api/alerts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'cf-ipcountry': 'US' },
+      body: JSON.stringify(body),
+    }),
+  };
+}
+
+// Exercise the existing test seam directly. The public router stays paused.
+const submit = (kv, body) => onRequestPost(signup(kv, body), { captureEnabled: true });
+
+test('the paused public router never reads or writes KV, even with client overrides', async () => {
+  assert.equal(FLAGS.ALERT_CAPTURE_ENABLED, false);
+  const calls = [];
+  const kv = new Proxy({}, { get(_, name) { calls.push(name); } });
+  const res = await onRequest(signup(kv, { email: reader, captureEnabled: true, expiration: 0 }));
+  assert.equal(res.status, 503);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(calls, []);
+});
+
+test('one five-field record expires at 730 days with no shared address or index left behind', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: START });
+  const kv = fakeKV();
+  const res = await submit(kv, {
+    email: ' Reader@Example.com ', drug: 'ozempic', createdAt: '2099', expiration: 9999999999,
+  });
+  assert.deepEqual(await res.json(), { ok: true, updated: false });
+  assert.equal(DATA_RETENTION_DAYS, 730);
+  assert.deepEqual([...kv.store.keys()], [subscriberKey]);
+  assert.equal(kv.deadlines.get(subscriberKey), START / 1000 + 63072000);
+  t.mock.timers.setTime(START + 729 * DAY);
+  assert.deepEqual(await kv.get(subscriberKey, { type: 'json' }), {
+    email: reader, drug: 'ozempic', createdAt: new Date(START).toISOString(), source: 'web', country: 'US',
+  });
+  t.mock.timers.setTime(START + 730 * DAY - 1);
+  assert.ok(await kv.get(subscriberKey));
+  t.mock.timers.setTime(START + 730 * DAY);
+  assert.equal(await kv.get(subscriberKey), null);
+  assert.equal(kv.store.size, 0);
+  assert.equal(kv.deadlines.size, 0);
+});
+
+test('resubmission renews only its own deadline and moves the preference without duplicates', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: START });
+  const kv = fakeKV();
+  const other = 'other@example.com';
+  for (const email of [reader, other]) {
+    assert.equal((await submit(kv, { email, drug: 'ozempic' })).status, 200);
+  }
+  t.mock.timers.setTime(START + 729 * DAY + 999);
+  const res = await submit(kv, { email: reader, drug: 'all' });
+  assert.deepEqual(await res.json(), { ok: true, updated: true });
+  assert.equal(kv.store.size, 2);
+  const renewed = (START + (729 + 730) * DAY) / 1000;
+  assert.equal(kv.deadlines.get(subscriberKey), renewed);
+  t.mock.timers.setTime(START + 730 * DAY);
+  assert.equal(await kv.get(`subscriber:${other}`), null);
+  assert.deepEqual(await kv.get(subscriberKey, { type: 'json' }), {
+    email: reader, drug: 'all', createdAt: new Date(START).toISOString(), source: 'web', country: 'US',
+  });
+  t.mock.timers.setTime(renewed * 1000);
+  assert.equal(await kv.get(subscriberKey), null);
+  assert.equal(kv.store.size, 0);
+});
+
+test('paused, invalid and failed submissions cannot extend retention or fall back to a permanent write', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: START });
+  const kv = fakeKV();
+  await submit(kv, { email: reader });
+  const deadline = kv.deadlines.get(subscriberKey);
+  t.mock.timers.setTime(START + DAY);
+  assert.equal((await onRequest(signup(kv, { email: reader }))).status, 503);
+  assert.equal((await submit(kv, { email: 'invalid' })).status, 400);
+  let attempts = 0;
+  kv.put = async () => { attempts++; throw new Error('storage unavailable'); };
+  assert.equal((await submit(kv, { email: reader })).status, 500);
+  assert.equal(attempts, 1);
+  assert.equal(kv.deadlines.get(subscriberKey), deadline);
+  assert.deepEqual([...kv.store.keys()], [subscriberKey]);
+});
+
+test('signed removal clears an expiring record before its cutoff', async () => {
+  const kv = fakeKV();
+  await submit(kv, { email: reader });
+  assert.ok(kv.deadlines.has(subscriberKey));
+  const token = await signUnsubscribe(reader, SECRET);
+  const res = await onRequest({
+    request: unsubRequest(reader, token, 'POST'), env: { ALERTS: kv, ALERTS_SECRET: SECRET },
+  });
+  assert.equal(res.status, 200);
+  assert.equal(kv.store.size, 0);
+  assert.equal(kv.deadlines.size, 0);
+});
 
 function subscribedEnv(email = 'reader@example.com', drug = 'zepbound') {
   return {
