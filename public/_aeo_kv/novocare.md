@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/novocare/"
 route: "/novocare/"
 article_id: "novocare"
 last_updated: "2026-12-24"
-content_sha256: "f98941aebe3e3b158f02689f84a9ef2746419362c111c3ea62f216eb324f0d09"
+content_sha256: "277f79484dce1c815661a922d067f6ad11d1b6d26bc8ad8e73b922f974fcdb91"
 description: "NovoCare Pharmacy cash prices for Wegovy injection, Wegovy tablets, and Ozempic: verified per-strength tiers, December 31, 2026 introductory terms, and deductible trade-offs."
 ---
 # NovoCare Pharmacy
@@ -55,6 +55,8 @@ Every eligibility exclusion, prescription condition, and coverage warning listed
 ## Priced by strength, with a short introductory offer
 
 NovoCare Pharmacy publishes direct self-pay cash prices for Wegovy injection, Wegovy tablets, and Ozempic without insurance, with verified starting-dose $199 introductory offers on Wegovy and Ozempic injections running through December 31, 2026 before reverting to $349 standard monthly pricing ($399 for Wegovy HD 7.2 mg and $499 for Ozempic 2 mg).
+
+NovoCare home-delivery terms distinguish new eligibility from qualifying prescriptions fulfilled later: prescriptions written and received by December 31, 2026 may still be shipped by January 31, 2027, with no clock cutoff time stated in published summary terms. New prescriptions after December 31, 2026 use the standard ongoing monthly price.
 
 For Wegovy tablets, NovoCare publishes distinct per-strength pricing ($149 for 1.5 mg, $199 for 4 mg, and $299 for 9 mg and 25 mg) rather than a single flat oral price, resolving earlier secondary confusion by reading the manufacturer delivery page directly.
 

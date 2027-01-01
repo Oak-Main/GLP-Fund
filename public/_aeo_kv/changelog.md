@@ -4,7 +4,7 @@ canonical_url: "https://glp1-fund.com/changelog/"
 route: "/changelog/"
 article_id: "changelog"
 last_updated: "2026-12-24"
-content_sha256: "28f20f9179951569694b9b4b1ce489e76438f2daec64e848a22007d3079f2806"
+content_sha256: "382aed5e495c9eff47698c57ad56f256e4b8b8a4ffe6e2354771f2dc915880bc"
 description: "Every price change we record, with the date and the source. Proof that this site updates rather than a claim that it does."
 ---
 # GLP-1 price changes
@@ -39,8 +39,8 @@ Several manufacturer and federal cash-pay GLP-1 discounts carry an explicit end 
 
 | Medication & tier | Pathway | Offer price | Ends | Regular / post-expiry terms | Primary source |
 | --- | --- | --- | --- | --- | --- |
-| Ozempic 0.25 mg, 0.5 mg | NovoCare & TrumpRx | $199 (first 2 fills) | December 31, 2026 | $349/month (0.25–1 mg); $499/month (2 mg) | NovoCare |
-| Wegovy injection 0.25 mg, 0.5 mg | NovoCare & TrumpRx | $199 (first 2 fills) | December 31, 2026 | $349/month (0.25–2.4 mg); $399/month (7.2 mg HD) | TrumpRx |
+| Ozempic 0.25 mg, 0.5 mg | NovoCare & TrumpRx | $199 (first 2 fills) | December 31, 2026 | $349/month (0.25–1 mg); $499/month (2 mg). NovoCare home delivery allows shipment by January 31, 2027 for prescriptions written and received by December 31, 2026. | NovoCare |
+| Wegovy injection 0.25 mg, 0.5 mg | NovoCare & TrumpRx | $199 (first 2 fills) | December 31, 2026 | $349/month (0.25–2.4 mg); $399/month (7.2 mg HD). NovoCare home delivery allows shipment by January 31, 2027 for prescriptions written and received by December 31, 2026. | TrumpRx |
 | Foundayo 2.5 mg tablet | LillyDirect & TrumpRx | $149/month | LillyDirect: March 31, 2027. TrumpRx: December 31, 2026 | Reverts to $199/month regular price | TrumpRx |
 | Foundayo 5.5 mg tablet | LillyDirect & TrumpRx | $199/month | LillyDirect: March 31, 2027. TrumpRx: December 31, 2026 | Reverts to $299/month regular price | TrumpRx |
 | Zepbound commercial savings card | Manufacturer savings card | Bound (unverified) | December 31, 2027 | Savings end when the card expires | LillyDirect |

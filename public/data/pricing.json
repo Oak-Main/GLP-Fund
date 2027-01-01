@@ -611,6 +611,8 @@
         "endsOn": "2026-12-31",
         "fills": 2,
         "newPatientsOnly": true,
+        "fulfillmentEndsOn": "2027-01-31",
+        "fulfillmentNote": "Under NovoCare home-delivery terms, qualifying prescriptions written and received by December 31, 2026 may still be shipped by January 31, 2027. New eligibility after December 31, 2026 uses the ongoing monthly price. Published summary terms do not state a specific cutoff clock time; confirm existing prescription eligibility directly with NovoCare.",
         "caveats": [
           "This is an INTRODUCTORY price. The manufacturer states that patients new to the Ozempic Savings Offer and NovoCare home delivery pay $199 for each month of 0.25 mg and 0.5 mg, for 2 monthly fills through December 31, 2026. After that the price is $349 per month. Do not budget the introductory figure as your ongoing cost."
         ]
@@ -882,6 +884,8 @@
         "endsOn": "2026-12-31",
         "fills": 2,
         "newPatientsOnly": true,
+        "fulfillmentEndsOn": "2027-01-31",
+        "fulfillmentNote": "Under NovoCare home-delivery terms, qualifying prescriptions written and received by December 31, 2026 may still be shipped by January 31, 2027. New eligibility after December 31, 2026 uses the ongoing monthly price. Published summary terms do not state a specific cutoff clock time; confirm existing prescription eligibility directly with NovoCare.",
         "caveats": [
           "This is an INTRODUCTORY price for the two starting doses only. The manufacturer states that patients new to the Wegovy Savings Offer and NovoCare home delivery pay $199 for each month of 0.25 mg and 0.5 mg, for 2 monthly fills through December 31, 2026. After that the price is $349 per month. Do not budget the introductory figure as your ongoing cost."
         ]

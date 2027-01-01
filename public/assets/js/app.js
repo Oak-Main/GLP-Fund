@@ -26,7 +26,16 @@ import {
 /** Ephemeral selection state. Never written anywhere. */
 const selection = { drug: '', insurance: '', dose: 'any' };
 
+/** Lightweight fallback poll interval in case OS sleep or tab throttling skips a midnight timer. */
+const DATE_POLL_INTERVAL_MS = 60_000;
+const MAX_MIDNIGHT_DELAY_MS = 25 * 3600 * 1000;
+
 let dataset = null;
+let loadFailed = false;
+let lastRenderedDate = null;
+let midnightTimer = null;
+let checkInterval = null;
+let lifecycleBound = false;
 
 const el = {
   form: document.querySelector('[data-tool-form]'),
@@ -37,18 +46,113 @@ const el = {
 };
 
 /**
- * Today, as YYYY-MM-DD in the visitor's own timezone.
+ * Format a Date as YYYY-MM-DD in the visitor's own timezone, or null if the
+ * clock value is invalid.
  *
- * Local rather than UTC deliberately: staleness is a claim about how old a price
- * looks to the person reading it, and a visitor in Los Angeles should not see a
- * price flip to "may be outdated" because UTC has already rolled over.
+ * Local rather than UTC deliberately: staleness and offer dates are read in
+ * the visitor's local calendar, and published summary terms do not state a
+ * universal UTC cutoff clock time.
  *
- * @returns {string}
+ * @param {Date} [now]
+ * @returns {string|null}
  */
-function today() {
-  const now = new Date();
+export function formatLocalDate(now = new Date()) {
+  if (!(now instanceof Date) || Number.isNaN(now.getTime())) return null;
   const pad = (n) => String(n).padStart(2, '0');
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+/**
+ * Milliseconds until the next local calendar midnight (DST-aware), or null if
+ * the supplied Date is invalid.
+ *
+ * @param {Date} [now]
+ * @returns {number|null}
+ */
+export function msUntilNextLocalMidnight(now = new Date()) {
+  if (!(now instanceof Date) || Number.isNaN(now.getTime())) return null;
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+  const diff = next.getTime() - now.getTime();
+  if (!Number.isFinite(diff)) return null;
+  return Math.max(1, Math.min(diff, MAX_MIDNIGHT_DELAY_MS));
+}
+
+function today() {
+  return formatLocalDate(new Date());
+}
+
+/**
+ * Fail closed if recalculation on a date change fails or the system clock is
+ * invalid: remove any previously rendered price from screen without resetting
+ * the visitor's selections or requesting new provider data.
+ */
+function invalidateStaleResults() {
+  lastRenderedDate = null;
+  if (!el.results) return;
+  el.results.innerHTML = `
+    <div class="banner banner--urgent" role="alert">
+      <span>
+        <strong>Displayed prices could not be refreshed for the current date.</strong>
+        Do not rely on a previously shown introductory or monthly price. Check
+        <a href="/methodology/">our sources</a> directly, or reload this page.
+      </span>
+    </div>`;
+}
+
+function scheduleNextMidnight() {
+  if (midnightTimer !== null) {
+    clearTimeout(midnightTimer);
+    midnightTimer = null;
+  }
+  const delay = msUntilNextLocalMidnight(new Date());
+  if (delay === null || typeof setTimeout !== 'function') return;
+  midnightTimer = setTimeout(() => {
+    midnightTimer = null;
+    refreshIfDateChanged();
+    scheduleNextMidnight();
+  }, delay);
+  midnightTimer?.unref?.();
+}
+
+/**
+ * Re-evaluate already-loaded pricing data when the local calendar date changes
+ * (midnight rollover, background/foreground return, or clock adjustment)
+ * without restarting the calculator or requesting new provider data.
+ */
+function refreshIfDateChanged() {
+  if (!dataset || loadFailed) return;
+  if (!selection.drug || !selection.insurance) return;
+  const currentDate = today();
+  if (!currentDate) {
+    invalidateStaleResults();
+    return;
+  }
+  if (lastRenderedDate === null || currentDate !== lastRenderedDate) {
+    render();
+  }
+}
+
+function onResume() {
+  refreshIfDateChanged();
+  scheduleNextMidnight();
+}
+
+function bindDateLifecycle() {
+  if (lifecycleBound) return;
+  lifecycleBound = true;
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) onResume();
+  });
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('focus', onResume);
+    window.addEventListener('pageshow', onResume);
+  }
+  scheduleNextMidnight();
+  if (typeof setInterval === 'function') {
+    checkInterval = setInterval(refreshIfDateChanged, DATE_POLL_INTERVAL_MS);
+    checkInterval?.unref?.();
+  }
 }
 
 /**
@@ -59,7 +163,7 @@ function today() {
  * impossible for a stale price to survive a re-render.
  */
 function render() {
-  if (!el.results) return;
+  if (!el.results || loadFailed) return;
 
   if (!dataset) {
     el.results.innerHTML =
@@ -68,6 +172,7 @@ function render() {
   }
 
   if (!selection.drug || !selection.insurance) {
+    lastRenderedDate = null;
     el.results.innerHTML = `
       <div class="empty">
         <p>Choose your medication and your insurance situation to see every
@@ -76,25 +181,40 @@ function render() {
     return;
   }
 
+  const currentDate = today();
+  if (!currentDate) {
+    invalidateStaleResults();
+    return;
+  }
+
   const input = {
     drug: selection.drug,
     dose: selection.dose,
     insurance: selection.insurance,
   };
-  const options = { today: today() };
+  const options = { today: currentDate };
 
-  const results = rankPathways(input, dataset, options);
-  const hidden = suppressedPathways(input, dataset, options);
-  const summary = savingsSummary(results, dataset, { drug: selection.drug, today: options.today });
+  try {
+    const results = rankPathways(input, dataset, options);
+    const hidden = suppressedPathways(input, dataset, options);
+    const summary = savingsSummary(results, dataset, { drug: selection.drug, today: options.today });
 
-  el.results.innerHTML = renderResults({
-    results,
-    hidden,
-    summary,
-    drugMeta: dataset.drugs[selection.drug],
-    staleness: overallStaleness(results),
-    today: options.today,
-  });
+    el.results.innerHTML = renderResults({
+      results,
+      hidden,
+      summary,
+      drugMeta: dataset.drugs[selection.drug],
+      staleness: overallStaleness(results),
+      today: options.today,
+    });
+    const previousDate = lastRenderedDate;
+    lastRenderedDate = currentDate;
+    if (lifecycleBound && previousDate !== currentDate) {
+      scheduleNextMidnight();
+    }
+  } catch {
+    invalidateStaleResults();
+  }
 }
 
 /** Repopulate the dose selector for the chosen drug. */
@@ -123,6 +243,24 @@ function syncDoseOptions() {
  */
 function buildAgentResponse(input) {
   const evaluatedOn = today();
+  if (!evaluatedOn) {
+    return {
+      status: 'error',
+      evaluatedOn: null,
+      message: 'Displayed prices could not be refreshed for the current date.',
+      pathways: [],
+      suppressed: [],
+    };
+  }
+  if (loadFailed) {
+    return {
+      status: 'error',
+      evaluatedOn,
+      message: 'Pricing data could not be loaded.',
+      pathways: [],
+      suppressed: [],
+    };
+  }
   if (!dataset) {
     return { status: 'loading', evaluatedOn, pathways: [], suppressed: [] };
   }
@@ -233,15 +371,19 @@ async function init() {
   if (el.insurance) el.insurance.innerHTML = renderInsuranceOptions();
 
   bind();
+  bindDateLifecycle();
   render();
 
   try {
     const response = await fetch(DATA_FILE, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     dataset = await response.json();
+    loadFailed = false;
   } catch (error) {
     // Never a blank screen and never a silent failure. A visitor standing in a
     // pharmacy must be told to go to the source rather than left guessing.
+    loadFailed = true;
+    lastRenderedDate = null;
     if (el.results) {
       el.results.innerHTML = `
         <div class="empty">

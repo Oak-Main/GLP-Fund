@@ -106,6 +106,24 @@ export function formatLongDate(date) {
 }
 
 /**
+ * Optional post-expiry fulfillment note (for example, NovoCare home delivery
+ * allowing shipment by January 31 for qualifying prescriptions written and
+ * received by December 31). Kept active through `offer.fulfillmentEndsOn` so
+ * qualified existing eligibility is never erased while new eligibility switches
+ * to the ongoing price after `offer.endsOn`.
+ *
+ * @param {object} datum
+ * @param {string} today YYYY-MM-DD
+ * @returns {string[]}
+ */
+function fulfillmentNotesFor(datum, today) {
+  const note = datum?.offer?.fulfillmentNote;
+  const until = datum?.offer?.fulfillmentEndsOn;
+  if (!note || !until) return [];
+  return today <= until ? [note] : [];
+}
+
+/**
  * What a confirmed row costs on a given day. The page generator uses this too,
  * so a static page and the tool cannot disagree about a temporary price.
  *
@@ -114,14 +132,15 @@ export function formatLongDate(date) {
  *
  * @param {object} datum
  * @param {string} today YYYY-MM-DD
- * @returns {{monthlyCost: number|null, terms: string|null, ongoingMonthlyCost: number|null, endsOn: string|null, caveats: string[]}}
+ * @returns {{monthlyCost: number|null, terms: string|null, ongoingMonthlyCost: number|null, endsOn: string|null, caveats: string[], eligibilityNotes: string[]}}
  */
 export function priceOn(datum, today) {
   const monthlyCost = resolveMonthlyCost(datum, today);
   const active = monthlyCost !== null && offerIsActive(datum, today);
   const caveats = datum.caveats ?? [];
+  const eligibilityNotes = monthlyCost !== null ? fulfillmentNotesFor(datum, today) : [];
   if (!active) {
-    return { monthlyCost, terms: null, ongoingMonthlyCost: monthlyCost, endsOn: null, caveats };
+    return { monthlyCost, terms: null, ongoingMonthlyCost: monthlyCost, endsOn: null, caveats, eligibilityNotes };
   }
   const { fills, newPatientsOnly, endsOn } = datum.offer;
   const terms =
@@ -134,6 +153,7 @@ export function priceOn(datum, today) {
     ongoingMonthlyCost: datum.value,
     endsOn,
     caveats: [...(datum.offer.caveats ?? []), ...caveats],
+    eligibilityNotes,
   };
 }
 
@@ -240,7 +260,14 @@ function buildResult(datum, dataset, ctx, today, extraCaveats = []) {
   const pathwayMeta = dataset.pathways?.[datum.pathway] ?? {};
   const evaluation = evaluatePathway(datum.pathway, ctx, dataset.eligibilityRules ?? []);
 
-  const { monthlyCost, terms, ongoingMonthlyCost, endsOn, caveats } = priceOn(datum, today);
+  const {
+    monthlyCost,
+    terms,
+    ongoingMonthlyCost,
+    endsOn,
+    caveats,
+    eligibilityNotes: offerEligibilityNotes,
+  } = priceOn(datum, today);
   const annualCost = resolveAnnualCost(datum, today);
   const staleness = classify(datum.verified_date, today);
 
@@ -260,7 +287,11 @@ function buildResult(datum, dataset, ctx, today, extraCaveats = []) {
     offerEndsOn: endsOn,
     isStartingPrice: Boolean(datum?.startingPrice),
 
-    eligibilityNotes: [...evaluation.eligibilityNotes, ...(datum.eligibilityNotes ?? [])],
+    eligibilityNotes: [
+      ...evaluation.eligibilityNotes,
+      ...(datum.eligibilityNotes ?? []),
+      ...offerEligibilityNotes,
+    ],
     caveats: [...evaluation.caveats, ...caveats, ...extraCaveats],
 
     sourceUrl: datum.source_url,
@@ -498,10 +529,17 @@ export function validateDataset(dataset) {
     }
 
     if (datum?.offer) {
-      const { value, endsOn, fills } = datum.offer;
+      const { value, endsOn, fills, fulfillmentEndsOn } = datum.offer;
       if (!isUsableAmount(value)) problems.push(`${id}: offer.value must be a non-negative number`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(endsOn ?? '')) {
         problems.push(`${id}: offer.endsOn must be YYYY-MM-DD -- a temporary price needs its end date`);
+      }
+      if (fulfillmentEndsOn !== undefined) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(fulfillmentEndsOn)) {
+          problems.push(`${id}: offer.fulfillmentEndsOn must be YYYY-MM-DD`);
+        } else if (/^\d{4}-\d{2}-\d{2}$/.test(endsOn ?? '') && fulfillmentEndsOn < endsOn) {
+          problems.push(`${id}: offer.fulfillmentEndsOn must not precede offer.endsOn`);
+        }
       }
       if (fills !== undefined && !(Number.isInteger(fills) && fills > 0)) {
         problems.push(`${id}: offer.fills must be a positive whole number`);
