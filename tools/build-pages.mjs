@@ -667,7 +667,7 @@ function buildIndex() {
     },
     {
       q: 'Which GLP-1 manufacturer cash offers run through December 31, 2026?',
-      a: 'NovoCare and TrumpRx $199 introductory cash offers for Ozempic and Wegovy starting doses (0.25 mg and 0.5 mg, first two monthly fills) run through December 31, 2026, and the price after that is $349 per month. TrumpRx gives the same date for its Foundayo reductions (2.5 mg at $149 and 5.5 mg at $199), but Eli Lilly now runs those reductions through March 31, 2027 on LillyDirect. The Zepbound and Foundayo commercial savings cards now run through December 31, 2027.',
+      a: 'NovoCare and TrumpRx $199 introductory cash offers for Ozempic and Wegovy starting doses (0.25 mg and 0.5 mg, first two monthly fills) run through December 31, 2026, and the price after that is $349 per month for new eligibility. Under NovoCare home-delivery terms, qualifying prescriptions written and received by December 31, 2026 may still be shipped by January 31, 2027. TrumpRx gives December 31, 2026 for its Foundayo reductions (2.5 mg at $149 and 5.5 mg at $199), while Eli Lilly runs those reductions through March 31, 2027 on LillyDirect. The Zepbound and Foundayo commercial savings cards run through December 31, 2027.',
     },
   ];
 
@@ -1542,6 +1542,7 @@ const PATHWAY_PAGES = [
         h: 'Priced by strength, with a short introductory offer',
         p: [
           'NovoCare Pharmacy publishes direct self-pay cash prices for Wegovy injection, Wegovy tablets, and Ozempic without insurance, with verified starting-dose $199 introductory offers on Wegovy and Ozempic injections running through December 31, 2026 before reverting to $349 standard monthly pricing ($399 for Wegovy HD 7.2 mg and $499 for Ozempic 2 mg).',
+          'NovoCare home-delivery terms distinguish new eligibility from qualifying prescriptions fulfilled later: prescriptions written and received by December 31, 2026 may still be shipped by January 31, 2027, with no clock cutoff time stated in published summary terms. New prescriptions after December 31, 2026 use the standard ongoing monthly price.',
           'For Wegovy tablets, NovoCare publishes distinct per-strength pricing ($149 for 1.5 mg, $199 for 4 mg, and $299 for 9 mg and 25 mg) rather than a single flat oral price, resolving earlier secondary confusion by reading the manufacturer delivery page directly.',
         ],
       },
@@ -2414,7 +2415,7 @@ function buildChangelog() {
             <td>NovoCare &amp; TrumpRx</td>
             <td class="num">$199 (first 2 fills)</td>
             <td>December 31, 2026</td>
-            <td>$349/month (0.25&ndash;1 mg); $499/month (2 mg)</td>
+            <td>$349/month (0.25&ndash;1 mg); $499/month (2 mg). NovoCare home delivery allows shipment by January 31, 2027 for prescriptions written and received by December 31, 2026.</td>
             <td><a href="https://www.novocare.com/delivery.html" rel="noopener nofollow" target="_blank">NovoCare ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
           <tr>
@@ -2422,7 +2423,7 @@ function buildChangelog() {
             <td>NovoCare &amp; TrumpRx</td>
             <td class="num">$199 (first 2 fills)</td>
             <td>December 31, 2026</td>
-            <td>$349/month (0.25&ndash;2.4 mg); $399/month (7.2 mg HD)</td>
+            <td>$349/month (0.25&ndash;2.4 mg); $399/month (7.2 mg HD). NovoCare home delivery allows shipment by January 31, 2027 for prescriptions written and received by December 31, 2026.</td>
             <td><a href="https://trumprx.gov/p/wegovy" rel="noopener nofollow" target="_blank">TrumpRx ${icon('externalLink', { size: 12 })}</a></td>
           </tr>
           <tr>
